@@ -233,6 +233,18 @@ func Run(ctx context.Context, cfg config.CN35Config, log *slog.Logger) error {
 					log.Info("BP 药水已下架并重发配置", "version", v, "digest", digest)
 				}
 			}
+			// 0059 迁移前的存量库：激活版本仍保留旧素材/金币掉落或旧初始 SP 时，
+			// 直接对已发布快照一次性升级并重发（走 migrate-0059 标记防回滚覆盖）。
+			if !migrated["migrate-0059"] {
+				v, digest, changed, err := st.UpgradeActiveResourceDropsAndSP("migrate-0059",
+					"素材本/金币本掉落 2.5–3 倍上调与开局初始 SP 提升至 25000（0059 存量配置升级）")
+				if err != nil {
+					return fmt.Errorf("资源副本 0059 存量升级失败: %w", err)
+				}
+				if changed {
+					log.Info("资源副本掉落与初始 SP 已升级并重发配置", "version", v, "digest", digest)
+				}
+			}
 		}
 	}
 

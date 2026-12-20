@@ -83,7 +83,7 @@ var LadderRules = struct {
 	BossPower:     300,
 	WaveLength:    3000,
 	TimeLimitSec:  300,
-	InitialPower:  1000,
+	InitialPower:  BattleMinInitialPower,
 	Exp:           25,
 	GuildAsset:    50,
 	GachaPoint:    30,

@@ -63,7 +63,8 @@ func TestGWRepeatedActionsAndConflict(t *testing.T) {
 	f := cn35game.GuildRules.Fields[cn35game.GuildActableFieldIndex(now)]
 	wantBP := gwStartBP - 2*f.HelpBP - 2*f.PrayBP
 	v, err := s.GWState(u[0], now)
-	if err != nil || v.Power != 800 || v.HelpCount != 2 || v.PrayCount != 2 || v.SeedPowerup != 1.04 || gwBP(t, s, u[0]) != wantBP {
+	// 2 次祈祷（每次 +2%）→ SeedPowerup 读面投影为百分比数值 4（对齐原服 1.mlk 与 GuildTop.cs 防御+{2}%）。
+	if err != nil || v.Power != 800 || v.HelpCount != 2 || v.PrayCount != 2 || v.SeedPowerup != 4 || gwBP(t, s, u[0]) != wantBP {
 		t.Fatalf("repeated actions: %+v bp=%d want=%d err=%v", v, gwBP(t, s, u[0]), wantBP, err)
 	}
 	if _, _, err = s.GWHelpPray(u[0], "help", "retry", now); err != nil {
@@ -200,13 +201,13 @@ func TestGWEffectsFreezeAndEmptyExtraRollback(t *testing.T) {
 	}
 	a, _, _, err := s.GWAttackOpen(u[0], g[1], []string{g[2]}, "normal", 1, 5, "retry", now)
 	// GC-04：效果等级由重建阈值曲线反解（200 point 在曲线上是 1 级，
-	// T(2)=17,700），因此初始 SP = 基础 900 + 1×25，体力加成 = 1×0.25%。
+	// T(2)=17,700），因此初始 SP = 保底 25000 + 应援 400 + 1×25，体力加成 = 1×0.25%。
 	// 期望值全部由曲线/规则常量推导，不写魔法数。
 	eqLevel := cn35game.GuildEquipLevel(200)
 	if eqLevel != 1 {
 		t.Fatalf("曲线自检: 200 point 应为 1 级，got %d", eqLevel)
 	}
-	wantSP := 900 + eqLevel*cn35game.GuildRules.EquipSPPerLevel
+	wantSP := cn35game.BattleMinInitialPower + 400 + eqLevel*cn35game.GuildRules.EquipSPPerLevel
 	wantHP := 1 + float64(eqLevel)*cn35game.GuildRules.EquipUnitBonusPerLevel
 	if err != nil || a.Effects.InitialSP != wantSP || a.Effects.UnitHP != wantHP || a.DefenseSnapshot[0].HPBonus != 0.02 {
 		t.Fatalf("effects: %+v %v", a, err)

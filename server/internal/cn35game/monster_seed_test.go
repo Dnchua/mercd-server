@@ -1,6 +1,7 @@
 package cn35game
 
 import (
+	mathrand "math/rand"
 	"path/filepath"
 	"strconv"
 	"strings"
@@ -24,6 +25,57 @@ func TestRollMonsterDropScaleBounds(t *testing.T) {
 			t.Fatalf("掉落体型越界: %q", s)
 		}
 	}
+}
+
+// TestRollMonsterDropScaleTierDistribution 固定 seed=20261206 抽样 N=100,000，
+// 验证 4 档体型分布（普通 49% / 大型 35% / 特大型 15% / 顶格规格外 1.00%）。
+func TestRollMonsterDropScaleTierDistribution(t *testing.T) {
+	const (
+		seed = 20261206
+		n    = 100000
+	)
+	rnd := mathrand.New(mathrand.NewSource(seed))
+	var normal, large, extraLarge, oversize int
+	for i := 0; i < n; i++ {
+		s := RollMonsterDropScaleWithRand(rnd)
+		f, err := strconv.ParseFloat(s, 64)
+		if err != nil {
+			t.Fatalf("parse %q: %v", s, err)
+		}
+		milli := int(f*1000 + 0.5)
+		switch {
+		case milli >= 1000 && milli <= 1350:
+			normal++
+		case milli >= 1351 && milli <= 1550:
+			large++
+		case milli >= 1551 && milli <= 1700:
+			extraLarge++
+		case milli >= 1701 && milli <= 1800:
+			oversize++
+		default:
+			t.Fatalf("scale milli out of bounds: %d (%q)", milli, s)
+		}
+	}
+	check := func(name string, got int, wantPct, tolPct float64) {
+		gotPct := float64(got) * 100 / float64(n)
+		diff := gotPct - wantPct
+		if diff < 0 {
+			diff = -diff
+		}
+		if diff > tolPct {
+			t.Fatalf("%s 占比 = %.3f%% (%d/%d), want %.2f%% ± %.2f%%", name, gotPct, got, n, wantPct, tolPct)
+		}
+	}
+	check("normal(1.000-1.350)", normal, 49.0, 0.6)
+	check("large(1.351-1.550)", large, 35.0, 0.6)
+	check("extra_large(1.551-1.700)", extraLarge, 15.0, 0.5)
+	check("oversize(1.701-1.800)", oversize, 1.0, 0.15)
+	t.Logf("seed=%d N=%d: normal=%d(%.3f%%) large=%d(%.3f%%) extra_large=%d(%.3f%%) oversize=%d(%.3f%%)",
+		seed, n,
+		normal, float64(normal)*100/n,
+		large, float64(large)*100/n,
+		extraLarge, float64(extraLarge)*100/n,
+		oversize, float64(oversize)*100/n)
 }
 
 func TestMonsterSeedSkillParse(t *testing.T) {

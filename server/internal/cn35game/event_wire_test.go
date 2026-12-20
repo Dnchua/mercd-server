@@ -519,8 +519,8 @@ func TestM8DailyQuests(t *testing.T) {
 	}
 	m8CompareCaptureExecute(t, ex, spawns)
 	goldAfter := m8Count(t, st, `SELECT amount FROM cn35_player_balances WHERE user_id=? AND currency='gacha_point'`, s.uid)
-	if gain := goldAfter - goldBefore; gain < 9985 {
-		t.Fatalf("周六特级金币入账应 ≥ 9985: %d", gain)
+	if gain := goldAfter - goldBefore; gain < 24900 {
+		t.Fatalf("周六特级金币入账（×2.5 后）应 ≥ 24900: %d", gain)
 	}
 	dq := m8Data(t, res)["daily_quests_6"].([]any)
 	if dq[3].(map[string]any)["clear_count"].(float64) != 1 {
@@ -552,8 +552,8 @@ func TestM8DailyQuests(t *testing.T) {
 		t.Fatalf("80013 结算: %v", ex)
 	}
 	itemsAfter := m8Count(t, st, `SELECT COALESCE(SUM(quantity),0) FROM cn35_player_items WHERE user_id=? AND item_key='powerup_item_15'`, s.uid)
-	if gain := itemsAfter - itemsBefore; gain < 1 || gain > 2 {
-		t.Fatalf("周一高级应掉 1–2 个暗之花: %d", gain)
+	if gain := itemsAfter - itemsBefore; gain < 3 || gain > 5 {
+		t.Fatalf("周一高级（×2.5 后）应掉 3–5 个暗之花: %d", gain)
 	}
 	for _, sp := range m8Spawns(ex["appear_table"].(map[string]any)) {
 		if sp.id != 56 && sp.id != 72 && sp.id != 80 && sp.id != 84 {

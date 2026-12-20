@@ -64,7 +64,8 @@ func dailyShopRows(dep Deps, userID, periodKey string) ([]any, error) {
 		return nil, err
 	}
 	r := DailyShopRules
-	row := map[string]any{
+	m := DailyMedalShopRules
+	diamondRow := map[string]any{
 		"id":          r.GoodsID,
 		"name":        r.Name,
 		"description": r.Description,
@@ -75,7 +76,18 @@ func dailyShopRows(dep Deps, userID, periodKey string) ([]any, error) {
 		"type_name":   "coin",
 		"content_id":  0,
 	}
-	return []any{row}, nil
+	medalRow := map[string]any{
+		"id":          m.GoodsID,
+		"name":        m.Name,
+		"description": m.Description,
+		"count":       m.Medal, // ×300 展示（领取量即行数量）
+		"bought":      claims[m.GoodsKey] >= m.DailyLimit,
+		"cost_type":   0, // 0 元购
+		"cost":        0,
+		"type_name":   "medal",
+		"content_id":  0,
+	}
+	return []any{diamondRow, medalRow}, nil
 }
 
 // dailyShopData 列表+店铺信息文档（buy/refresh 回推同构）。
@@ -227,7 +239,8 @@ func redDiamondShopBuyHandler(dep Deps) httpapi.Handler {
 		if idErr != nil || cntErr != nil {
 			return resultErr("商品参数无效。")
 		}
-		var balance int64
+		var coinBalance int64
+		var coinSet bool
 		if goodsID == ScoutBookShopRule.GoodsID {
 			if countStr == "" {
 				count = 1
@@ -245,15 +258,14 @@ func redDiamondShopBuyHandler(dep Deps) httpapi.Handler {
 				}
 				return nil, berr
 			}
-			balance = coinAfter
+			coinBalance, coinSet = coinAfter, true
 			c.Decoded["scout_book_1"] = bookAfter
 		} else if goodsID == DailyShopRules.GoodsID {
 			if count < 0 || count > DailyShopRules.DailyLimit {
 				return resultErr("商品参数无效。")
 			}
 			r := DailyShopRules
-			var err error
-			balance, err = dep.DailyShop.ClaimDailyPack(req.UserID, r.GoodsKey,
+			bal, err := dep.DailyShop.ClaimDailyPack(req.UserID, r.GoodsKey,
 				dailyShopPeriodKey(time.Now()), r.Coin, r.DailyLimit)
 			if err != nil {
 				switch {
@@ -266,6 +278,26 @@ func redDiamondShopBuyHandler(dep Deps) httpapi.Handler {
 				}
 				return nil, err
 			}
+			coinBalance, coinSet = bal, true
+		} else if goodsID == DailyMedalShopRules.GoodsID {
+			if count < 0 || count > DailyMedalShopRules.DailyLimit {
+				return resultErr("商品参数无效。")
+			}
+			m := DailyMedalShopRules
+			medalAfter, err := dep.DailyShop.ClaimDailyCurrency(req.UserID, m.GoodsKey,
+				dailyShopPeriodKey(time.Now()), "medal", m.Medal, m.DailyLimit)
+			if err != nil {
+				switch {
+				case errors.Is(err, ErrDailyShopClaimed):
+					return resultErr("今日已领取，凌晨 4 点刷新后可再来。")
+				case errors.Is(err, ErrDailyShopGoodsNotFound):
+					return resultErr("该商品当前不可购买。")
+				case errors.Is(err, ErrInvalidRequest):
+					return resultErr("购买请求不合法。")
+				}
+				return nil, err
+			}
+			c.Decoded["medal"] = medalAfter
 		} else {
 			return resultErr("商品参数无效。")
 		}
@@ -273,14 +305,17 @@ func redDiamondShopBuyHandler(dep Deps) httpapi.Handler {
 		if err != nil {
 			return nil, err
 		}
-		data["user_coin"] = map[string]any{"amount": balance}
-		data["user_red_coin"] = map[string]any{"amount": balance}
 		snap, err := dep.Accounts.Snapshot(req.UserID)
 		if err != nil {
 			return nil, err
 		}
+		if !coinSet && snap.UserCoin != nil {
+			coinBalance = int64(numOf(snap.UserCoin["amount"]))
+		}
+		data["user_coin"] = map[string]any{"amount": coinBalance}
+		data["user_red_coin"] = map[string]any{"amount": coinBalance}
 		data["user"] = snap.User
-		c.Decoded["coin"] = balance
+		c.Decoded["coin"] = coinBalance
 		return cn35wire.MarshalJSON(map[string]any{
 			"result": true, "data": data})
 	})

@@ -21,6 +21,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"math"
 	"strings"
 	"time"
 
@@ -431,7 +432,7 @@ func (s *Store) PayBattleAP(userID, battleID string) (*cn35game.BattleSession, e
 		if sess.Status != cn35game.BattlePrepared {
 			return nil // 已付/终态：幂等空转，客户端门禁 status=success
 		}
-		charged, err := s.debitAPTx(tx, userID, sess.APCost, s.clockNowUTC())
+		charged, err := s.debitAPTx(tx, userID, sess.APCost, s.clockNowUTC(), battleID)
 		if err != nil {
 			return err
 		}
@@ -460,9 +461,11 @@ func (s *Store) PayBattleAP(userID, battleID string) (*cn35game.BattleSession, e
 	return sess, nil
 }
 
-// debitAPTx 先在扣点事务中补算，再用条件更新避免 AP 透支。
+// debitAPTx 先在扣点事务中补算，再用条件更新避免 AP 透支；扣 AP 成功后按
+// 1 AP → 5 BP 同事务恢复玩家 BP，超过个人 max_bp 的溢出部分在已入会时按
+// 公会蓄水库储水率（value2 = 0.498 + 0.002*Lv）存入蓄水池（容量封顶、未入会丢弃）。
 // false,nil 表示恢复已提交但可用 AP 仍不足，调用方应提交事务并返回 ErrBattleAP。
-func (s *Store) debitAPTx(tx *sql.Tx, userID string, cost int, now time.Time) (bool, error) {
+func (s *Store) debitAPTx(tx *sql.Tx, userID string, cost int, now time.Time, opRef string) (bool, error) {
 	ap, _, _, err := s.recoverAPTx(tx, userID, now)
 	if err == sql.ErrNoRows {
 		return false, fmt.Errorf("%w: 账号 %s 无档案", cn35game.ErrBattleNotFound, userID)
@@ -486,7 +489,66 @@ func (s *Store) debitAPTx(tx *sql.Tx, userID string, cost int, now time.Time) (b
 	if n, _ := res.RowsAffected(); n != 1 {
 		return false, nil
 	}
+	if err := creditBPFromAPSpendTx(tx, userID, cost, stamp, opRef); err != nil {
+		return false, err
+	}
 	return true, nil
+}
+
+// creditBPFromAPSpendTx 消耗 AP 后的 BP 恢复与公会蓄水池分流（同事务）：
+//   - 恢复总量 = cost * BattleAPToBPRate（1 AP → 5 BP）。
+//   - 个人 BP 仅补至 max_bp（若原已因泉水等来源溢出 max_bp，保持原值不截断，
+//     本次获得全部视为溢出）。
+//   - 溢出部分：已加入公会时按蓄水库当前储水率（GuildBPStorageInjectRatio）
+//     四舍五入后经 DepositBPStorageTx 存入公会蓄水池（受容量封顶，满池丢弃）；
+//     未入会时直接丢弃。
+func creditBPFromAPSpendTx(tx *sql.Tx, userID string, apCost int, stamp, opRef string) error {
+	bpGain := int64(apCost) * cn35game.BattleAPToBPRate
+	if bpGain <= 0 {
+		return nil
+	}
+	bp, maxBP, err := profileBPTx(tx, userID)
+	if err != nil {
+		return err
+	}
+	room := maxBP - bp
+	if room < 0 {
+		room = 0
+	}
+	direct := bpGain
+	if direct > room {
+		direct = room
+	}
+	if direct > 0 {
+		if _, err := tx.Exec(`UPDATE cn35_player_profiles
+			SET bp=bp+?,updated_at=? WHERE user_id=?`,
+			direct, stamp, userID); err != nil {
+			return err
+		}
+	}
+	overflow := bpGain - direct
+	if overflow <= 0 {
+		return nil
+	}
+	guildID, _, err := memberRoleTx(tx, userID)
+	if err != nil || guildID == "" {
+		return err
+	}
+	st, err := bpStorageStatusTx(tx, guildID)
+	if err != nil {
+		return err
+	}
+	ratio := cn35game.GuildBPStorageInjectRatio(st.Level)
+	deposit := int64(math.Round(float64(overflow) * ratio))
+	if deposit <= 0 {
+		return nil
+	}
+	opKey := ""
+	if opRef != "" {
+		opKey = "battle_ap_bp:" + opRef
+	}
+	_, _, err = DepositBPStorageTx(tx, guildID, userID, deposit, "ap_spend_bp_overflow", opKey)
+	return err
 }
 
 // SettleBattle 见 cn35game.BattleStore。
@@ -507,7 +569,7 @@ func (s *Store) SettleBattle(userID, battleID string, rep cn35game.BattleReport)
 			return nil
 		case cn35game.BattlePrepared:
 			// 跳过 ap_use 的异常顺序：在结算同事务补扣（保证 AP 恰好扣一次）。
-			charged, err := s.debitAPTx(tx, userID, sess.APCost, s.clockNowUTC())
+			charged, err := s.debitAPTx(tx, userID, sess.APCost, s.clockNowUTC(), battleID)
 			if err != nil {
 				return err
 			}

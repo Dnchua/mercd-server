@@ -481,3 +481,155 @@ func TestBattleTableConstraints(t *testing.T) {
 		t.Fatal("无账号会话应被 FK 拒绝")
 	}
 }
+
+func battleBP(t *testing.T, s *Store, uid string) (bp, maxBP int) {
+	t.Helper()
+	if err := s.DB().QueryRow(`SELECT bp,max_bp FROM cn35_player_profiles WHERE user_id=?`, uid).Scan(&bp, &maxBP); err != nil {
+		t.Fatal(err)
+	}
+	return bp, maxBP
+}
+
+// TestBattleAPSpendRecoversBPAndGuildStorage 验证消耗 1AP → +5BP 及溢出逻辑：
+//   - 未满个人 max_bp 时先补个人 BP；
+//   - 无公会玩家超出 max_bp 的部分丢弃（不截断泉水等已有溢出）；
+//   - 有公会玩家超出 max_bp 的部分按蓄水池注水率（Lv.1=50%）注入公会蓄水池，达上限自动截断；
+//   - PayBattleAP 重放与兜底 SettleBattle 均严格幂等不重复发 BP/注水。
+func TestBattleAPSpendRecoversBPAndGuildStorage(t *testing.T) {
+	s := openStore(t, t.TempDir())
+	soloUID := questUserID(t, s, "dev-ap-bp-solo")
+	if _, err := s.DB().Exec(`UPDATE cn35_player_profiles SET max_ap=100,ap=100,max_bp=200,bp=150 WHERE user_id=?`, soloUID); err != nil {
+		t.Fatal(err)
+	}
+
+	// 1. 无公会：AP 消耗 6 → +30 BP（150→180，未溢出）。
+	s1 := battleFixture(soloUID, 1, 1, 6)
+	if err := s.OpenBattle(s1, 86400); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.PayBattleAP(soloUID, s1.BattleID); err != nil {
+		t.Fatal(err)
+	}
+	if bp, _ := battleBP(t, s, soloUID); bp != 180 {
+		t.Fatalf("solo bp after 6 AP = %d, want 180", bp)
+	}
+	// 重复 PayBattleAP 幂等，不得二次加 BP。
+	if _, err := s.PayBattleAP(soloUID, s1.BattleID); err != nil {
+		t.Fatal(err)
+	}
+	if bp, _ := battleBP(t, s, soloUID); bp != 180 {
+		t.Fatalf("solo bp after replay = %d, want 180", bp)
+	}
+
+	// 2. 无公会部分溢出：BP=180/200，花 10 AP → +50 BP，个人满 200，剩余 30 丢弃。
+	s2 := battleFixture(soloUID, 1, 1, 10)
+	if err := s.OpenBattle(s2, 86400); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.PayBattleAP(soloUID, s2.BattleID); err != nil {
+		t.Fatal(err)
+	}
+	if bp, _ := battleBP(t, s, soloUID); bp != 200 {
+		t.Fatalf("solo overflow bp = %d, want 200", bp)
+	}
+
+	// 3. 无公会已有泉水溢出（bp=260 > max_bp=200）：扣 AP 后不得截断既有 260。
+	if _, err := s.DB().Exec(`UPDATE cn35_player_profiles SET bp=260 WHERE user_id=?`, soloUID); err != nil {
+		t.Fatal(err)
+	}
+	s3 := battleFixture(soloUID, 1, 1, 4)
+	if err := s.OpenBattle(s3, 86400); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.PayBattleAP(soloUID, s3.BattleID); err != nil {
+		t.Fatal(err)
+	}
+	if bp, _ := battleBP(t, s, soloUID); bp != 260 {
+		t.Fatalf("spring overflow bp truncated = %d, want 260", bp)
+	}
+
+	// 4. 有公会：加入公会（bp_storage 默认 Lv.1，注水率 50%，容量 10,000）。
+	gUID := questUserID(t, s, "dev-ap-bp-guild")
+	if _, err := s.DB().Exec(`UPDATE cn35_player_profiles SET max_ap=200,ap=200,max_bp=200,bp=180 WHERE user_id=?`, gUID); err != nil {
+		t.Fatal(err)
+	}
+	g, err := s.CreateGuild(gUID, "蓄水测试公会", "1", "1", "", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	// 花 10 AP → +50 BP：先补满个人 180→200（用 20），溢出 30 × 50% = +15 入蓄水池。
+	sg1 := battleFixture(gUID, 1, 1, 10)
+	if err := s.OpenBattle(sg1, 86400); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.PayBattleAP(gUID, sg1.BattleID); err != nil {
+		t.Fatal(err)
+	}
+	if bp, _ := battleBP(t, s, gUID); bp != 200 {
+		t.Fatalf("guild member bp = %d, want 200", bp)
+	}
+	st1, _, err := s.BPStorageStatus(gUID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if st1.Amount != 15 {
+		t.Fatalf("guild bp storage = %d, want 15 (30*0.5)", st1.Amount)
+	}
+	// 重放 PayBattleAP 幂等，蓄水池不得二次注水。
+	if _, err := s.PayBattleAP(gUID, sg1.BattleID); err != nil {
+		t.Fatal(err)
+	}
+	st1b, _, err := s.BPStorageStatus(gUID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if st1b.Amount != 15 {
+		t.Fatalf("replay mutated storage = %d, want 15", st1b.Amount)
+	}
+
+	// 5. 兜底路径（跳过 PayBattleAP 直接 SettleBattle）：BP 已有泉水溢出 250，花 20 AP → +100 BP 全溢出 × 50% = +50 入蓄水池（15→65），个人仍 250。
+	if _, err := s.DB().Exec(`UPDATE cn35_player_profiles SET bp=250 WHERE user_id=?`, gUID); err != nil {
+		t.Fatal(err)
+	}
+	sg2 := battleFixture(gUID, 1, 1, 20)
+	if err := s.OpenBattle(sg2, 86400); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.SettleBattle(gUID, sg2.BattleID, cn35game.BattleReport{Time: 10}); err != nil {
+		t.Fatal(err)
+	}
+	if bp, _ := battleBP(t, s, gUID); bp != 250 {
+		t.Fatalf("guild member spring overflow bp = %d, want 250", bp)
+	}
+	st2, _, err := s.BPStorageStatus(gUID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if st2.Amount != 65 {
+		t.Fatalf("guild bp storage after fallback settle = %d, want 65", st2.Amount)
+	}
+	// 验证日志记录 reason='ap_spend_bp_overflow'。
+	var logCnt int
+	if err := s.DB().QueryRow(`SELECT count(*) FROM cn35_guild_bp_storage_log WHERE guild_id=? AND reason='ap_spend_bp_overflow'`, g.ID).Scan(&logCnt); err != nil || logCnt != 2 {
+		t.Fatalf("storage overflow log count = %d err=%v, want 2", logCnt, err)
+	}
+
+	// 6. 蓄水池逼近上限（9995/10000）时注水自动封顶 10000。
+	if _, err := s.DB().Exec(`UPDATE cn35_guild_bp_storage SET amount=9995 WHERE guild_id=?`, g.ID); err != nil {
+		t.Fatal(err)
+	}
+	sg3 := battleFixture(gUID, 1, 1, 10)
+	if err := s.OpenBattle(sg3, 86400); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.PayBattleAP(gUID, sg3.BattleID); err != nil {
+		t.Fatal(err)
+	}
+	st3, _, err := s.BPStorageStatus(gUID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if st3.Amount != st3.Capacity {
+		t.Fatalf("storage should cap at %d, got %d", st3.Capacity, st3.Amount)
+	}
+}

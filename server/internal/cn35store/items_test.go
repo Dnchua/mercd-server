@@ -522,3 +522,55 @@ func TestAwakenUnitCount(t *testing.T) {
 		t.Fatalf("书库存 = %v, want 1", got)
 	}
 }
+
+// TestUpgradeActiveResourceDropsAndSP0059 模拟存量已发布快照含旧掉落与旧初始 SP，
+// 验证 UpgradeActiveResourceDropsAndSP 一次性升级并发布新快照、幂等不重复发版且保留商品。
+func TestUpgradeActiveResourceDropsAndSP0059(t *testing.T) {
+	s := openStore(t, t.TempDir())
+	// 先把草稿调回旧基线并首发，模拟 0059 之前已发布的存量库。
+	if _, err := s.DB().Exec(`UPDATE cn35_resource_quest_drops SET min_count=15000,max_count=15000 WHERE quest_key='gold_4' AND seq=1`); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.DB().Exec(`UPDATE cn35_resource_quest_drafts SET initial_power=500 WHERE quest_key='gold_4'`); err != nil {
+		t.Fatal(err)
+	}
+	v1, _, err := s.PublishResourceConfig("seed", "legacy v1", resourceTestMonsterValidator)
+	if err != nil {
+		t.Fatal(err)
+	}
+	v2, _, changed, err := s.UpgradeActiveResourceDropsAndSP("migrate-0059", "test 0059 upgrade")
+	if err != nil || !changed || v2 != v1+1 {
+		t.Fatalf("upgrade = v%d changed=%v err=%v, want v%d true", v2, changed, err, v1+1)
+	}
+	active, err := s.ActiveResourceConfig()
+	if err != nil || active == nil || active.Version != v2 {
+		t.Fatalf("active = %+v err=%v", active, err)
+	}
+	var gotGold4, gotMat4 cn35game.ResourceQuestDraft
+	for _, q := range active.Quests {
+		if q.QuestKey == "gold_4" {
+			gotGold4 = q
+		}
+		if q.QuestKey == "mat_fire_4" {
+			gotMat4 = q
+		}
+		if q.InitialPower < cn35game.BattleMinInitialPower {
+			t.Fatalf("%s initial_power = %d < %d", q.QuestKey, q.InitialPower, cn35game.BattleMinInitialPower)
+		}
+	}
+	if len(gotGold4.Drops) != 1 || gotGold4.Drops[0].MinCount != 45000 || gotGold4.Drops[0].MaxCount != 45000 {
+		t.Fatalf("gold_4 upgraded drops = %+v, want 45000", gotGold4.Drops)
+	}
+	if len(gotMat4.Drops) != 3 || gotMat4.Drops[2].MinCount != 3 || gotMat4.Drops[2].MaxCount != 5 {
+		t.Fatalf("mat_fire_4 upgraded drops = %+v, want seq3 3..5", gotMat4.Drops)
+	}
+	// 再次执行应检测到无变化（幂等）且 migrate-0059 标记已落库。
+	_, _, changed2, err := s.UpgradeActiveResourceDropsAndSP("migrate-0059", "repeat")
+	if err != nil || changed2 {
+		t.Fatalf("repeat upgrade = changed:%v err=%v, want false", changed2, err)
+	}
+	markers, err := s.ResourceMigrationMarkers()
+	if err != nil || !markers["migrate-0059"] {
+		t.Fatalf("markers = %+v err=%v, want migrate-0059", markers, err)
+	}
+}

@@ -34,6 +34,24 @@ import (
 	"github.com/Dnchua/mercd-server/server/internal/cardcatalog"
 )
 
+// 战斗经济与初始 SP 常量【REBALANCE / PROPOSED】：
+//   - BattleAPToBPRate：探险消耗 AP 恢复 BP 比例（1 AP → 5 BP；社区/Wiki
+//     常规探险约消耗 AP×5 恢复 BP，溢出个人 max_bp 后按公会蓄水库储水率入池）。
+//   - BattleMinInitialPower：各类战斗开局基础 SP 保底（25,000，叠加祭坛与
+//     编队 bonus_sp 后开局可达 2.75W–3W+，满足开局全队拉满士气体验目标）。
+const (
+	BattleAPToBPRate      = 5
+	BattleMinInitialPower = 25000
+)
+
+// EffectiveBattleInitialPower 返回套用基础 SP 保底后的开局初始 SP（不含祭坛增量）。
+func EffectiveBattleInitialPower(base int) int {
+	if base < BattleMinInitialPower {
+		return BattleMinInitialPower
+	}
+	return base
+}
+
 // 战斗会话状态机取值（与 0007 CHECK 白名单一致）。
 const (
 	BattlePrepared  = "prepared"
@@ -428,7 +446,56 @@ func BattleMonsterDoc(m *cardcatalog.Monster) map[string]any {
 			doc["seed_at"] = a
 		}
 	}
+	// CN 独占融合宠（batch>=0）或联动魔宠若在纪念版/catalog 均缺基础面板，
+	// 按星级兜底正值 hp/at/seed_at，避免防卫战/演习中以 0 血 0 攻出场。
+	if docF(doc, "hp", 0) <= 0 {
+		fbHP := fallbackMonsterBaseHP(m)
+		doc["hp"], doc["life"] = fbHP, fbHP
+	}
+	if docF(doc, "at", 0) <= 0 {
+		fbAT := fallbackMonsterBaseAT(m)
+		doc["at"], doc["atk"] = fbAT, fbAT
+	}
+	if docF(doc, "seed_at", 0) <= 0 {
+		if MonsterBatch(m.ID) >= 0 {
+			doc["seed_at"] = 8000
+		} else {
+			doc["seed_at"] = doc["at"]
+		}
+	}
 	return doc
+}
+
+func fallbackMonsterBaseHP(m *cardcatalog.Monster) int {
+	if MonsterBatch(m.ID) >= 0 {
+		return 86000
+	}
+	switch m.Rare {
+	case 4:
+		return 80000
+	case 3:
+		return 25000
+	case 2:
+		return 6000
+	default:
+		return 1500
+	}
+}
+
+func fallbackMonsterBaseAT(m *cardcatalog.Monster) int {
+	if MonsterBatch(m.ID) >= 0 {
+		return 4500
+	}
+	switch m.Rare {
+	case 4:
+		return 4000
+	case 3:
+		return 3000
+	case 2:
+		return 2000
+	default:
+		return 600
+	}
 }
 
 func rateOr(v *float64) any {

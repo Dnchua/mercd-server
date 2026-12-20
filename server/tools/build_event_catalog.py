@@ -232,7 +232,11 @@ def event_battle(qid, ap, attr, waves, boss):
             "very_hard": {"hp_bp": 2400, "at_bp": 2400, "exp": exp * 3, "gacha_point": gold * 12, "guild_asset": asset * 12},
             "impossible": {"hp_bp": 2400, "at_bp": 2400, "exp": exp * 3, "gacha_point": gold * 12, "guild_asset": asset * 12},
         },
-        "seed_drop": {"monster_id": 306, "chance_bp": {"normal": 300, "hard": 500, "very_hard": 800, "impossible": 800}},
+        "seed_drop": (
+            {"monster_id": BOSS_SUBSTITUTE[qid][0], "chance_bp": {"normal": 1500, "hard": 2000, "very_hard": 2500, "impossible": 2500}}
+            if boss
+            else {"monster_id": 306, "chance_bp": {"normal": 3500, "hard": 4200, "very_hard": 5000, "impossible": 5000}}
+        ),
     }
 
 
@@ -346,11 +350,11 @@ DAYS = [
     (6, "周六探险", "gold", 0, {1: 1, 2: 2, 3: 3}),
 ]
 TIERS = [
-    # tier, 名称, AP, 每波怪数, HP/AT 倍率, 允许╂╂ 的最早波次(0=不允许), exp, 素材 form, 素材数量
-    (1, "初级", 10, (4, 5, 6), 0.25, 0, 200, 1, (2, 3)),
-    (2, "中级", 20, (6, 8, 10), 0.45, 3, 400, 2, (2, 3)),
-    (3, "高级", 30, (8, 10, 13), 0.70, 1, 600, 3, (1, 2)),
-    (4, "特级", 40, (10, 12, 16), 1.00, 1, 800, 3, (2, 4)),
+    # tier, 名称, AP, 每波怪数, HP/AT 倍率, 允许╂╂ 的最早波次(0=不允许), exp, 素材 form, 素材数量（rebalance ×2.5）
+    (1, "初级", 10, (4, 5, 6), 0.25, 0, 200, 1, (5, 8)),
+    (2, "中级", 20, (6, 8, 10), 0.45, 3, 400, 2, (5, 8)),
+    (3, "高级", 30, (8, 10, 13), 0.70, 1, 600, 3, (3, 5)),
+    (4, "特级", 40, (10, 12, 16), 1.00, 1, 800, 3, (5, 10)),
 ]
 DOWNGRADE = {"naji": "pinqi", "monuobate": "teluopu"}
 
@@ -363,7 +367,8 @@ def daily_monster(fam, attr_map, element, orig_attr):
 def daily_table(wday, theme, element, attr_map, tier):
     tno, _, ap, counts, mult, rare2_from, _, _, _ = tier
     ratio = ap / 40
-    gold_factor = 1.0 if theme == "gold" else 1 / 3
+    # 周六/周日金币日金币掉落倍率 ×2.5（rebalance；素材日维持原 1/3 基线）。
+    gold_factor = 2.5 if theme == "gold" else 1 / 3
     table = {}
     for w in (1, 2, 3):
         rows = [r for r in SAT_TOP if r[0] == w][: counts[w - 1]]
@@ -434,7 +439,7 @@ def build_daily():
                     "bgm_name": "sound/B-4",
                     "next_page_message": "name=StageSelect&base=Common/Pages/StageSelect",
                     "appear_table": table,
-                    "seed_drop": {"monster_id": seed_id, "chance_bp": {"normal": [2000, 2500, 3000, 3000][tno - 1]}},
+                    "seed_drop": {"monster_id": seed_id, "chance_bp": {"normal": [3500, 4000, 4500, 5000][tno - 1]}},
                 },
                 "drops": drops,
                 "x_origin": {

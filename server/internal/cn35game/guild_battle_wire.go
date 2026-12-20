@@ -14,8 +14,10 @@ import (
 	"net/http"
 	"net/url"
 	"strconv"
+	"strings"
 	"time"
 
+	"github.com/Dnchua/mercd-server/server/internal/cardcatalog"
 	"github.com/Dnchua/mercd-server/server/internal/cn35wire"
 	"github.com/Dnchua/mercd-server/server/internal/httpapi"
 )
@@ -310,15 +312,46 @@ func gwDifficultyBattleBP(difficulty string) (hpBP, atBP int) {
 	return hpBP, atBP
 }
 
+// defenseMonsterScale 读取防卫魔宠有效体型（RealScale → Scale → 1.0）。
+func defenseMonsterScale(d GWDefenseMonster) float64 {
+	for _, p := range []*string{d.RealScale, d.Scale} {
+		if p == nil {
+			continue
+		}
+		if f, err := strconv.ParseFloat(strings.TrimSpace(*p), 64); err == nil && f > 0 {
+			return f
+		}
+	}
+	return 1.0
+}
+
+// gwBossPowerReward 防卫大怪击杀 SP 奖励（对齐原服 1.mlk 80~360 量级）。
+func gwBossPowerReward(m *cardcatalog.Monster) int {
+	switch m.Rare {
+	case 4:
+		return 360
+	case 3:
+		return 240
+	case 2:
+		return 160
+	default:
+		return 80
+	}
+}
+
 // gwBossAppearList 防卫快照 → boss_appear_table 波次 1 的大怪文档列。
 // 客户端 Quest.cs WatchBattleBossAppearTable：boss 按 interval_sec
 // 逐只出场；OnBattleBossDead 里 spawned boss 全灭且文档耗尽 → Clear()，
 // 即「大魔宠击杀完即算完成战斗」的下发面。
 //
-// interval_sec 语义 = 该只出场后距下一只的间隔秒：组内第二只给 0
-// 实现「每一波 1-2 只」，组间给难度间隔（普通 120/困难 80/极难 40s）。
+// 数值与原服 1.mlk /battles/guild_quest_execute.json 及 Piece.cs 同口径：
+//   - monsters[id] 下发魔宠真实 base_hp/base_at；
+//   - powerup_rate = scale × DefenseSlotRate(slot) × (1 + 敌方祈祷比率)；
+//   - 当 HP 与 AT 祈祷系数相同时直接走 powerup_rate（与原服零偏差）；
+//     若 HP/AT 祈祷系数不等则折入 params 分别缩放。
+//   - interval_sec：单目标/演习每波 1 只，间隔为难度间隔（120/80/40s）；
+//     多目标按目标数同波齐出（波内 0.4s，波间 120/80/40s）。
 func gwBossAppearList(atk *GWAttack, dep Deps) ([]any, error) {
-	hpBP, atBP := gwDifficultyBattleBP(atk.Difficulty)
 	interval := GuildRules.DifficultyWaveIntervalSec[atk.Difficulty]
 	if interval <= 0 {
 		interval = 120
@@ -337,6 +370,10 @@ func gwBossAppearList(atk *GWAttack, dep Deps) ([]any, error) {
 			guildOrder = append(guildOrder, d.GuildID)
 		}
 		byGuild[d.GuildID] = append(byGuild[d.GuildID], d)
+	}
+	groupWidth := len(guildOrder)
+	if groupWidth <= 0 {
+		groupWidth = 1
 	}
 	picked := []GWDefenseMonster{}
 	for len(picked) < total && len(guildOrder) > 0 {
@@ -362,65 +399,76 @@ func gwBossAppearList(atk *GWAttack, dep Deps) ([]any, error) {
 		if err != nil {
 			return nil, fmt.Errorf("防卫魔宠模板缺失 %d: %w", d.MonsterID, err)
 		}
-		hp := int(float64(GuildRules.DefenseHPBase) *
-			(1 + GuildRules.DefenseHPPerLevel*float64(d.Level-1)) *
-			float64(hpBP) / 1000.0 * (1 + d.HPBonus))
-		at := int(float64(GuildRules.DefenseATBase) *
-			float64(atBP) / 1000.0 * (1 + d.ATBonus))
-		gap := interval
-		if i%2 == 0 {
-			gap = 0 // 组内第二只紧随，组间才间隔
+		scale := defenseMonsterScale(d)
+		slotRate := DefenseSlotRate(d.Slot)
+		hpMult := 1.0 + d.HPBonus
+		atMult := 1.0 + d.ATBonus
+		if hpMult < 0.01 {
+			hpMult = 0.01
 		}
-		out = append(out, map[string]any{
-			"id": d.MonsterID, "scale": 1.0, "powerup_rate": 2.5,
-			"gauge": true, "interval_sec": gap,
-			"params": storyMonsterParams(m, hp, at),
-		})
+		if atMult < 0.01 {
+			atMult = 0.01
+		}
+		var gap any = interval
+		if groupWidth > 1 && (i+1)%groupWidth != 0 && i != len(picked)-1 {
+			gap = 0.4 // 多目标同波齐出（原服 1.mlk 为 0.4s）
+		}
+		entry := map[string]any{
+			"id":           d.MonsterID,
+			"batch":        MonsterBatch(d.MonsterID),
+			"scale":        scale,
+			"footY":        (i % 3) * 20,
+			"gauge":        true,
+			"interval_sec": gap,
+			"rewards":      []any{map[string]any{"key": "power", "count": gwBossPowerReward(m)}},
+		}
+		if math.Abs(d.HPBonus-d.ATBonus) <= 1e-9 {
+			entry["powerup_rate"] = math.Round(scale*slotRate*hpMult*10000) / 10000
+		} else {
+			baseDoc := BattleMonsterDoc(m)
+			baseHP := docF(baseDoc, "hp", float64(GuildRules.DefenseHPBase))
+			baseAT := docF(baseDoc, "at", float64(GuildRules.DefenseATBase))
+			effHP := int(math.Round(baseHP * scale * slotRate * hpMult))
+			effAT := int(math.Round(baseAT * scale * slotRate * atMult))
+			if effHP < 1 {
+				effHP = 1
+			}
+			if effAT < 1 {
+				effAT = 1
+			}
+			entry["powerup_rate"] = 1.0
+			entry["params"] = storyMonsterParams(m, effHP, effAT)
+		}
+		out = append(out, entry)
 	}
 	return out, nil
 }
 
 // gwTrashAppearTable 小怪 appear_table（波次 1）：DifficultyTrashTotal
-// 条数按难度间隔分批出场（每组 ≈ total/批数），与 boss 波次时间轴对齐。
-// 单波时间轴：ms 键为该怪出场毫秒（客户端 WatchAppearTable 消费），
-// 击杀不推进波次（wave_clear_pt 缺省 0），胜利只由 boss 表驱动。
+// 条数按固定间隔持续出场（1000ms 起每 4000ms 一只，对齐原服 1.mlk 节奏），
+// 每只击杀给 110 SP。击杀不推进波次（wave_clear_pt 缺省 0），胜利只由 boss 表驱动。
 func gwTrashAppearTable(atk *GWAttack, dep Deps, bossGroups int) (map[string]any, error) {
+	_ = bossGroups
 	total := GuildRules.DifficultyTrashTotal[atk.Difficulty]
 	if total <= 0 || len(GuildRules.TrashMonsterIDs) == 0 {
 		return map[string]any{}, nil
 	}
 	hpBP, atBP := gwDifficultyBattleBP(atk.Difficulty)
-	interval := GuildRules.DifficultyWaveIntervalSec[atk.Difficulty]
-	if interval <= 0 {
-		interval = 120
-	}
-	if bossGroups <= 0 {
-		bossGroups = 1
-	}
 	wm := map[string]any{}
-	per := total / bossGroups
-	rem := total % bossGroups
-	idx := 0
-	for g := 0; g < bossGroups; g++ {
-		count := per
-		if g == bossGroups-1 {
-			count += rem
+	for idx := 0; idx < total; idx++ {
+		mid := GuildRules.TrashMonsterIDs[idx%len(GuildRules.TrashMonsterIDs)]
+		m, err := dep.Catalog.Monster(mid)
+		if err != nil {
+			return nil, fmt.Errorf("小怪模板缺失 %d: %w", mid, err)
 		}
-		for j := 0; j < count; j++ {
-			mid := GuildRules.TrashMonsterIDs[idx%len(GuildRules.TrashMonsterIDs)]
-			idx++
-			m, err := dep.Catalog.Monster(mid)
-			if err != nil {
-				return nil, fmt.Errorf("小怪模板缺失 %d: %w", mid, err)
-			}
-			params := storyMonsterParams(m, 0, 0)
-			scaleParamKeys(params, []string{"hp", "life"}, hpBP)
-			scaleParamKeys(params, []string{"at", "atk", "seed_at"}, atBP)
-			ms := g*interval*1000 + 500 + j*200
-			wm[strconv.Itoa(ms)] = map[string]any{
-				"id": mid, "scale": 1.0, "powerup_rate": 2.5,
-				"gauge": false, "params": params,
-			}
+		params := storyMonsterParams(m, 0, 0)
+		scaleParamKeys(params, []string{"hp", "life"}, hpBP)
+		scaleParamKeys(params, []string{"at", "atk", "seed_at"}, atBP)
+		ms := 1000 + idx*4000
+		wm[strconv.Itoa(ms)] = map[string]any{
+			"id": mid, "scale": 1.0, "powerup_rate": 1.0,
+			"gauge": false, "params": params,
+			"rewards": []any{map[string]any{"key": "power", "count": 110}},
 		}
 	}
 	return wm, nil
@@ -447,6 +495,12 @@ func gwMonsterDocs(ids []int, dep Deps) (map[string]any, error) {
 // /battles/guild_quest_execute.json 为**扁平根对象**，data 只含 user+guild）。
 func buildGWExecuteDoc(dep Deps, atk *GWAttack, units []UnitRecord,
 	seeds []MonsterRecord, snap *PlayerSnapshot, gw *GWView) (map[string]any, error) {
+	return buildGWExecuteDocWithMode(dep, atk, units, seeds, snap, gw, false, "")
+}
+
+func buildGWExecuteDocWithMode(dep Deps, atk *GWAttack, units []UnitRecord,
+	seeds []MonsterRecord, snap *PlayerSnapshot, gw *GWView,
+	selfBattle bool, selfGuildName string) (map[string]any, error) {
 	cat, err := loadQuestCatalog(dep.AssetsDir)
 	if err != nil {
 		return nil, fmt.Errorf("会战关卡目录不可用: %w", err)
@@ -508,82 +562,79 @@ func buildGWExecuteDoc(dep Deps, atk *GWAttack, units []UnitRecord,
 		}
 		unitDocs = append(unitDocs, udoc)
 	}
-	// asset_names：公共段 + 单位三件套 + 敌怪三件套 + 参战魔宠贴图 + 背景。
-	assets := append([]string{}, cat.Defaults.AssetNamesCommon...)
-	for _, r := range units {
-		assets = append(assets,
-			fmt.Sprintf("unit/unit_%d", r.UnitID),
-			fmt.Sprintf("unit/unit_btn_%d", r.UnitID),
-			fmt.Sprintf("unit/unit_large_%d", r.UnitID))
-	}
+	// asset_names：公共段 + 单位三件套 + 敌怪三件套 + 参战魔宠贴图 + 背景，全程严格去重
+	// （客户端 textures.Add 遇到重复键即抛 ArgumentException 导致加载失败）。
+	assets := make([]string, 0, len(cat.Defaults.AssetNamesCommon)+len(units)*3+len(monsterIDs)*3+8)
 	declared := map[string]bool{}
-	for _, a := range assets {
-		declared[a] = true
+	addAsset := func(name string) {
+		if name == "" || declared[name] {
+			return
+		}
+		declared[name] = true
+		assets = append(assets, name)
+	}
+	for _, a := range cat.Defaults.AssetNamesCommon {
+		addAsset(a)
+	}
+	for _, r := range units {
+		addAsset(fmt.Sprintf("unit/unit_%d", r.UnitID))
+		addAsset(fmt.Sprintf("unit/unit_btn_%d", r.UnitID))
+		addAsset(fmt.Sprintf("unit/unit_large_%d", r.UnitID))
 	}
 	for _, ud := range unitDocs {
 		udoc := ud.(map[string]any)
 		for _, k := range []string{"attack_effect", "target_effect"} {
-			e, _ := udoc[k].(string)
-			if e != "" && !declared[e] {
-				declared[e] = true
-				assets = append(assets, e)
+			if e, _ := udoc[k].(string); e != "" {
+				addAsset(e)
 			}
 		}
 	}
-	declaredMonster := map[int]bool{}
 	for _, mid := range monsterIDs {
-		if declaredMonster[mid] {
-			continue
-		}
-		declaredMonster[mid] = true
-		assets = append(assets,
-			fmt.Sprintf("monster/monster_%d", mid),
-			fmt.Sprintf("monster/monster_btn_%d", mid),
-			fmt.Sprintf("monster/monster_large_ns_%d", mid))
+		addAsset(fmt.Sprintf("monster/monster_%d", mid))
+		addAsset(fmt.Sprintf("monster/monster_btn_%d", mid))
+		addAsset(fmt.Sprintf("monster/monster_large_ns_%d", mid))
 	}
 	for _, m := range seeds {
-		if !declaredMonster[m.MonsterID] {
-			declaredMonster[m.MonsterID] = true
-			assets = append(assets,
-				fmt.Sprintf("monster/monster_btn_%d", m.MonsterID),
-				fmt.Sprintf("monster/monster_large_ns_%d", m.MonsterID))
-		}
+		addAsset(fmt.Sprintf("monster/monster_btn_%d", m.MonsterID))
+		addAsset(fmt.Sprintf("monster/monster_large_ns_%d", m.MonsterID))
 	}
-	// 背景/BGM：原服 guild battle 用 background_id=20、timezone=3、
-	// `background/background20_3`、`sound/B-6`。我们资源清单里
-	// `background/background20_3` **不存在**（assets/cn350/bundles.txt 与
-	// client/decoded/assets/unity/background/ 只有 background1_1）→ 下发会让
-	// 客户端 Unknown asset 黑幕，故保留 background1_1 + timezone 1〔有意差异〕；
-	// `sound/B-6` 在清单内，按原服换成 B-6（原服同期同值）。
-	assets = append(assets, "background/background1_1", gwBattleBGM)
-	// 单波：length 足够大让终点旗不可及，战斗只由 boss 清空
-	// （OnBattleBossDead→Clear）或我方全灭终结；无 time_limit =
-	// 无战斗总时长限制（客户端 Has() 保护，缺失即不限时）。
-	// 原服 help_table 是**空对象**（样本 {}）；客户端只有
-	// WaveTable.ContainsKey(currentWaveId) 命中才取协力支援（Quest.cs:3167），
-	// 空对象 = 本战无协力支援，安全。
+	// 背景/BGM：保留客户端已打包资源 background1_1 与 sound/B-6。
+	addAsset("background/background1_1")
+	addAsset(gwBattleBGM)
 	helpTable := map[string]any{}
 	timezone := map[string]any{"1": 1}
 	waveConf := map[string]any{"1": map[string]any{"length": 100000}}
 	bid := atk.BattleID
-	initialSP := 500
+	initialSP := BattleMinInitialPower
 	if atk.Effects.Version > 0 {
 		initialSP = atk.Effects.InitialSP
 	}
-	// quest.id = **目标公会 id**（原服样本 b9b76114-… 即 battle_condition.guilds
-	// 里的第 4 个会「没事溜溜圈」，同时是 ap_use_url/result_url 的 guild_id 参数）；
-	// quest.name = "vs <目标会名>(<本次目标数>个公会)"。
-	// 客户端文档池去重比对 quest.id+difficulty_id 与 pageMessage.data["id"]
-	// （Quest.cs:637-643），而会战页消息只带 guild_id 不带 id → 池恒为 null，
-	// 同目标连续出击不会复用旧文档（含旧 URL）。
 	questID := atk.TargetGuildID
-	targetName, groupCount := gwTargetLabel(atk, gw)
+	questMode := "battle"
+	questName := ""
+	difficultyName := ""
+	continuable := false
+	if selfBattle {
+		questMode = "self_battle"
+		name := selfGuildName
+		if name == "" {
+			name = "本公会"
+		}
+		questName = fmt.Sprintf("vs %s(演习)", name)
+		difficultyName = "公会战演习"
+		// SWFQuestLose.cs:356/713 为 isSelfGuildBattle 提供免费无钻续关按钮。
+		continuable = true
+	} else {
+		targetName, groupCount := gwTargetLabel(atk, gw)
+		questName = fmt.Sprintf("vs %s(%d个公会)", targetName, groupCount)
+		difficultyName = gwQuestDifficultyName(guildWireNow(dep))
+	}
 	questDoc := map[string]any{
-		"id": questID, "name": fmt.Sprintf("vs %s(%d个公会)", targetName, groupCount),
-		"mode":                "battle",
+		"id": questID, "name": questName,
+		"mode":                questMode,
 		"use_ap":              atk.BPCost,
 		"difficulty_id":       atk.Difficulty,
-		"difficulty_name":     gwQuestDifficultyName(guildWireNow(dep)),
+		"difficulty_name":     difficultyName,
 		"background_id":       1,
 		"initial_power":       initialSP,
 		"unit_count_limit":    5,
@@ -591,15 +642,13 @@ func buildGWExecuteDoc(dep Deps, atk *GWAttack, units []UnitRecord,
 		"help_base_sec":       gwHelpBaseSec,
 		"help_sec_level_rate": gwHelpSecLevelRate,
 		"unit_help_rate":      1.0,
-		"continuable":         false,
+		"continuable":         continuable,
 		"wave_conf":           waveConf,
 		"background":          cat.Defaults.Background,
 		"powerup_conf":        cat.Defaults.PowerupConf,
 		"weapon_rate_hash":    gwWeaponRateHashDoc(),
 	}
 	gwQuestWeaponRateFields(questDoc)
-	// data.guild：原服 execute 回包下发己方公会完整文档（战果/排名/设施刷新源）。
-	// 复用 guildDoc 单一实现；dep.Guild 未装配（单元测试）时不下发该键。
 	data := map[string]any{"user": snap.User}
 	if dep.Guild != nil {
 		gv, gerr := dep.Guild.MyGuild(atk.UserID)
@@ -610,14 +659,6 @@ func buildGWExecuteDoc(dep Deps, atk *GWAttack, units []UnitRecord,
 			data["guild"] = gdoc
 		}
 	}
-	// ap_use_url/result_url：原服精确路径 /battles/bp_use、/battles/attack
-	// （契约 url_path）。参数沿原服形状 guild_id=<目标会>&difficulty_id=<难度>，
-	// 并带我们自有的不可猜 bid（客户端整串回发，服务端按 bid 定位会话）。
-	// 原服 URL 还有 c=<9 位数字>（样本 47626325，疑为会话校验码，三个录包样本
-	// 值不同）；缺请求体无法判定客户端是否原样回传 → 不下发〔推断〕。
-	callQuery := "?guild_id=" + url.QueryEscape(atk.TargetGuildID) +
-		"&difficulty_id=" + url.QueryEscape(atk.Difficulty) +
-		"&bid=" + url.QueryEscape(bid)
 	mainChar := cat.Defaults.MainCharacter
 	if atk.Effects.Version >= 2 {
 		mainChar = CloneMainCharacterWithBuff(cat.Defaults.MainCharacter, atk.Effects.MainHPBonus)
@@ -626,41 +667,49 @@ func buildGWExecuteDoc(dep Deps, atk *GWAttack, units []UnitRecord,
 	if atk.Effects.Version >= 2 && atk.Effects.HelpLevelBase > 0 {
 		helpBase = atk.Effects.HelpLevelBase
 	}
-	return map[string]any{
-		"user":              snap.User,
-		"quest":             questDoc,
-		"units":             unitDocs,
-		"monsters":          monsters,
-		"main_character":    mainChar,
-		"appear_table":      appearTable,
-		"boss_appear_table": bossAppearTable,
-		"help_table":        helpTable,
-		"timezone_table":    timezone,
-		"asset_names":       assets,
-		"bgm_name":          gwBattleBGM,
-		"exp":               0,
-		"clear_count":       0,
-		"flag_image_name":   gwFlagImageName,
-		// rush_started/rush_ended 原服类型为 null（契约 want:"null"）：会战不开
-		// fever/rush 模式（Quest.cs:2691/3067 只在非 null/true 时播 rush 演出），
-		// 显式下发 null 而不是省略键（客户端 b(key) 对缺失与 null 同为 false）。
+	out := map[string]any{
+		"user":                        snap.User,
+		"quest":                       questDoc,
+		"units":                       unitDocs,
+		"monsters":                    monsters,
+		"main_character":              mainChar,
+		"appear_table":                appearTable,
+		"boss_appear_table":           bossAppearTable,
+		"help_table":                  helpTable,
+		"timezone_table":              timezone,
+		"asset_names":                 assets,
+		"bgm_name":                    gwBattleBGM,
+		"exp":                         0,
+		"clear_count":                 0,
+		"flag_image_name":             gwFlagImageName,
 		"rush_started":                nil,
 		"rush_ended":                  nil,
 		"seed_attribute_rates":        gwSeedAttributeRatesDoc(),
 		"guild_asset_help_level_base": helpBase,
 		"battle_rank_help_level_rate": gwBattleRankHelpLevelRate,
 		"battle_help_initial_level":   helpBase * gwBattleRankHelpLevelRate,
-		"ap_use_url":                  "/battles/bp_use" + callQuery,
-		"result_url":                  "/battles/attack" + callQuery,
-		// lose_url：原服 guild battle 的 execute 不回该键（客户端 SyncResultToServer
-		// 见缺键即不报败北，SWFQuestLose.cs:242-248）。我们保留它复用既有幂等
-		// 败北上报（/battles/lose），属**有意差异**：不保留则负场只能等靠关场
-		// 懒结算，个人贡献台账缺失。
-		"lose_url":          "/battles/lose?bid=" + url.QueryEscape(bid),
-		"next_page_message": "name=GuildTop&base=Common/Pages/GuildTop",
-		"battle_log":        false,
-		"data":              data,
-	}, nil
+		"battle_log":                  false,
+		"data":                        data,
+	}
+	if selfBattle {
+		// 训练机模拟战：零 BP 消耗、零 GP 结算、无败北上报；URL 必须带 query
+		// 以便客户端直接拼 &time= / &quest_help_enable=false。
+		selfQuery := "?guild_id=" + url.QueryEscape(atk.TargetGuildID) +
+			"&difficulty_id=" + url.QueryEscape(atk.Difficulty) +
+			"&mode=self_battle"
+		out["ap_use_url"] = "/guilds/self_battle_start" + selfQuery
+		out["result_url"] = "/guilds/self_battle_result" + selfQuery
+		out["next_page_message"] = "name=GuildDeck&base=Common/Pages/GuildDeck"
+	} else {
+		callQuery := "?guild_id=" + url.QueryEscape(atk.TargetGuildID) +
+			"&difficulty_id=" + url.QueryEscape(atk.Difficulty) +
+			"&bid=" + url.QueryEscape(bid)
+		out["ap_use_url"] = "/battles/bp_use" + callQuery
+		out["result_url"] = "/battles/attack" + callQuery
+		out["lose_url"] = "/battles/lose?bid=" + url.QueryEscape(bid)
+		out["next_page_message"] = "name=GuildTop&base=Common/Pages/GuildTop"
+	}
+	return out, nil
 }
 
 // gwUseAPHandler /battles/use_ap 与 /battles/bp_use（原服 BP 付点）**同一处理器**：
@@ -780,7 +829,306 @@ func gwLoseHandler(dep Deps) httpapi.Handler {
 	})
 }
 
-// registerGuildBattleRoutes 会战战斗链路由（help/pray/execute/付点/结算/原路径别名）。
+// ---- 公会战演习（训练机：mode=self_battle）----
+//
+// 客户端链路（GuildDeck.cs → BattleQuestSelectParts.cs → QuestExecuteDocument.cs:237）：
+//   1. GuildDeck 点击「公会战演习」→ 弹窗选 helpList(应援 SP) 与 prayList(敌方祈祷 %)；
+//   2. BattleSelect 选难度（normal/hard/very_hard）与同伴编队，发：
+//      GET /guilds/guild_quest_execute.json?mode=self_battle&guild_id=&difficulty_id=&h=&p=&party_id=
+//   3. 开战后调 ap_use_url（零 BP 消耗），胜利调 result_url（零 GP 污染），
+//      败北在客户端直接提供免费无钻续关按钮（SWFQuestLose.cs:356/713，依赖 quest.mode="self_battle" 与 continuable=true）。
+
+func parseSelfBattleHelpSP(raw string) int {
+	clean := strings.TrimSpace(strings.ReplaceAll(raw, ",", ""))
+	if clean == "" {
+		return 0
+	}
+	v, err := strconv.Atoi(clean)
+	if err != nil || v < 0 {
+		return 0
+	}
+	if v > 1000000 {
+		v = 1000000
+	}
+	return v
+}
+
+func parseSelfBattlePrayPercent(raw string) float64 {
+	clean := strings.TrimSpace(strings.ReplaceAll(strings.ReplaceAll(raw, "%", ""), ",", ""))
+	if clean == "" {
+		return 0
+	}
+	v, err := strconv.ParseFloat(clean, 64)
+	if err != nil || math.IsNaN(v) || math.IsInf(v, 0) || v < 0 {
+		return 0
+	}
+	if v > 100000 {
+		v = 100000
+	}
+	return v
+}
+
+// resolveSelfBattleParty 只读解析玩家指定序号的出战编队（与 resolvePartyTx 同口径）。
+func resolveSelfBattleParty(dep Deps, userID string, ordinal, unitLimit int) ([]UnitRecord, []MonsterRecord, error) {
+	if dep.Decks == nil || dep.Inventory == nil {
+		return nil, nil, fmt.Errorf("cn35: 演习缺编队或库存依赖")
+	}
+	decks, err := dep.Decks.Decks(userID)
+	if err != nil {
+		return nil, nil, err
+	}
+	if ordinal < 1 || ordinal > len(decks) {
+		return nil, nil, ErrDeckNotFound
+	}
+	deck := decks[ordinal-1]
+	allUnits, err := dep.Inventory.Units(userID)
+	if err != nil {
+		return nil, nil, err
+	}
+	unitByID := make(map[int]UnitRecord, len(allUnits))
+	for _, u := range allUnits {
+		unitByID[u.UnitID] = u
+	}
+	units := make([]UnitRecord, 0, len(deck.Slots))
+	seen := map[int]bool{}
+	for _, s := range deck.Slots {
+		if strings.TrimSpace(s) == "" {
+			continue
+		}
+		uid, err := strconv.Atoi(s)
+		if err != nil || uid <= 0 {
+			return nil, nil, ErrDeckUnitNotOwned
+		}
+		if seen[uid] {
+			return nil, nil, ErrDeckDuplicate
+		}
+		seen[uid] = true
+		rec, ok := unitByID[uid]
+		if !ok {
+			return nil, nil, ErrDeckUnitNotOwned
+		}
+		units = append(units, rec)
+	}
+	if len(units) == 0 {
+		return nil, nil, ErrDeckEmpty
+	}
+	if unitLimit > 0 && len(units) > unitLimit {
+		return nil, nil, ErrDeckUnitCount
+	}
+	allMons, err := dep.Inventory.Monsters(userID)
+	if err != nil {
+		return nil, nil, err
+	}
+	monByUUID := make(map[string]MonsterRecord, len(allMons))
+	for _, m := range allMons {
+		monByUUID[m.UUID] = m
+	}
+	seeds := make([]MonsterRecord, 0, len(units))
+	for _, u := range units {
+		if u.MonsterUUID == "" {
+			continue
+		}
+		if m, ok := monByUUID[u.MonsterUUID]; ok {
+			seeds = append(seeds, m)
+		}
+	}
+	return units, seeds, nil
+}
+
+// gwSelfBattleExecuteHandler GET /guilds/guild_quest_execute.json：mode=self_battle。
+// 零 BP 消耗、不受会战时段限制、不写入真实会战出击/战绩台账。
+// h（应援 SP）加给我方初始 SP；p（祈祷百分比）加给敌方防卫魔宠的 HP 与 AT。
+func gwSelfBattleExecuteHandler(dep Deps) httpapi.Handler {
+	return gameHandler(dep, func(c *httpapi.Ctx, req *cn35wire.GameRequest) ([]byte, error) {
+		q := req.Query
+		c.Decoded = map[string]any{
+			"cn35": true, "uid": req.UserID, "endpoint": "guild_self_battle_execute",
+			"mode": q.Get("mode"), "guild_id": q.Get("guild_id"),
+			"difficulty_id": q.Get("difficulty_id"), "party_id": q.Get("party_id"),
+			"h": q.Get("h"), "p": q.Get("p"),
+		}
+		if mode := q.Get("mode"); mode != "self_battle" {
+			return cn35wire.MarshalJSON(guildModal("无法演习", "不支持的演习战斗模式"))
+		}
+		diff := q.Get("difficulty_id")
+		if diff == "" {
+			diff = "normal"
+		}
+		switch diff {
+		case "normal", "hard", "very_hard":
+		default:
+			return cn35wire.MarshalJSON(guildErrModal(ErrGWDifficulty))
+		}
+		ordinal, err := ParsePartyOrdinal(q.Get("party_id"))
+		if err != nil {
+			return cn35wire.MarshalJSON(guildModal("无法演习", "编队编号无效"))
+		}
+		if dep.Catalog == nil {
+			return nil, fmt.Errorf("cn35: 公会战演习缺 Catalog")
+		}
+		view, err := dep.Guild.MyGuild(req.UserID)
+		if err != nil {
+			return nil, err
+		}
+		if view == nil || view.Guild == nil {
+			return cn35wire.MarshalJSON(guildErrModal(ErrGuildNoMember))
+		}
+		if reqGID := q.Get("guild_id"); reqGID != "" && reqGID != view.Guild.ID {
+			return cn35wire.MarshalJSON(guildErrModal(ErrGWTarget))
+		}
+		units, seeds, err := resolveSelfBattleParty(dep, req.UserID, ordinal, 5)
+		if err != nil {
+			switch {
+			case errors.Is(err, ErrDeckNotFound), errors.Is(err, ErrDeckEmpty),
+				errors.Is(err, ErrDeckUnitNotOwned), errors.Is(err, ErrDeckDuplicate),
+				errors.Is(err, ErrDeckUnitCount):
+				return cn35wire.MarshalJSON(guildModal("无法演习", "请先配置有效的出战同伴编队。"))
+			default:
+				return nil, err
+			}
+		}
+		// 敌方防卫魔宠：优先取本人在 GuildDeck 配置的防卫编队（槽位 0..4）；
+		// 未设防时回退同公会防卫快照（例如加入 NPC 公会的成员），仍空则弹窗提示。
+		helpSP := parseSelfBattleHelpSP(q.Get("h"))
+		prayPct := parseSelfBattlePrayPercent(q.Get("p"))
+		prayRatio := prayPct / 100.0
+
+		slots, err := dep.Guild.DefenseOf(req.UserID)
+		if err != nil {
+			return nil, err
+		}
+		defense := make([]GWDefenseMonster, 0, len(slots))
+		for _, s := range slots {
+			defense = append(defense, GWDefenseMonster{
+				OwnerUserID: req.UserID,
+				Slot:        s.Slot,
+				MonsterUUID: s.MonsterUUID,
+				MonsterID:   s.MonsterID,
+				Level:       s.Level,
+				Scale:       s.Scale,
+				RealScale:   s.RealScale,
+				GuildID:     view.Guild.ID,
+				HPBonus:     prayRatio,
+				ATBonus:     prayRatio,
+			})
+		}
+		if len(defense) == 0 {
+			fallback, ferr := dep.Guild.DefenseSnapshot(view.Guild.ID)
+			if ferr != nil {
+				return nil, ferr
+			}
+			for i, d := range fallback {
+				if i >= 5 {
+					break
+				}
+				d.Slot = i
+				d.HPBonus = prayRatio
+				d.ATBonus = prayRatio
+				defense = append(defense, d)
+			}
+		}
+		if len(defense) == 0 {
+			return cn35wire.MarshalJSON(guildModal("无法演习", "请先设置至少1只防御魔宠后再开启公会战演习。"))
+		}
+		// 己方设施加成 + 演习应援 SP（与真实会战 GWAttackOpen 口径一致；祈祷仅作用于敌方防卫魔宠）。
+		effects := GWEffects{
+			Version:       2,
+			InitialSP:     BattleMinInitialPower + helpSP,
+			UnitHP:        1,
+			UnitAT:        1,
+			UnitToughness: 1,
+			MainHPBonus:   400,
+			HelpLevelBase: 1,
+		}
+		for typ, eq := range view.Equipments {
+			if eq == nil {
+				continue
+			}
+			lvl := eq.Level
+			bonus := float64(lvl) * GuildRules.EquipUnitBonusPerLevel
+			switch typ {
+			case "sp":
+				effects.InitialSP += lvl * GuildRules.EquipSPPerLevel
+			case "hp":
+				effects.UnitHP += bonus
+			case "at":
+				effects.UnitAT += bonus
+			case "taghness":
+				effects.MainHPBonus = 400 * lvl
+				effects.HelpLevelBase = GuildFacilityHelpLevelBase(lvl)
+			}
+		}
+		snap, serr := dep.Accounts.Snapshot(req.UserID)
+		if serr != nil {
+			return nil, serr
+		}
+		atk := &GWAttack{
+			BattleID:        "self-" + view.Guild.ID,
+			UserID:          req.UserID,
+			GuildID:         view.Guild.ID,
+			TargetGuildID:   view.Guild.ID,
+			TargetGuildIDs:  []string{view.Guild.ID},
+			Difficulty:      diff,
+			BPCost:          0,
+			DefenseSnapshot: defense,
+			Effects:         effects,
+		}
+		doc, err := buildGWExecuteDocWithMode(dep, atk, units, seeds, snap, nil, true, view.Guild.Name)
+		if err != nil {
+			return nil, err
+		}
+		c.Decoded["help_sp"] = helpSP
+		c.Decoded["pray_pct"] = prayPct
+		c.Decoded["defense_count"] = len(defense)
+		return cn35wire.MarshalJSON(doc)
+	})
+}
+
+// gwSelfBattleStartHandler /guilds/self_battle_start：演习开战确认（零 BP 消耗，幂等成功）。
+func gwSelfBattleStartHandler(dep Deps) httpapi.Handler {
+	return gameHandler(dep, func(c *httpapi.Ctx, req *cn35wire.GameRequest) ([]byte, error) {
+		snap, err := dep.Accounts.Snapshot(req.UserID)
+		if err != nil {
+			return nil, err
+		}
+		c.Decoded = map[string]any{
+			"cn35": true, "uid": req.UserID, "endpoint": "guild_self_battle_start",
+			"guild_id": req.Query.Get("guild_id"), "difficulty_id": req.Query.Get("difficulty_id"),
+		}
+		return cn35wire.MarshalJSON(map[string]any{
+			"status": "success",
+			"data":   map[string]any{"user": snap.User},
+		})
+	})
+}
+
+// gwSelfBattleResultHandler /guilds/self_battle_result：演习胜利结算（零 GP/奖励污染，回 GuildDeck）。
+func gwSelfBattleResultHandler(dep Deps) httpapi.Handler {
+	return gameHandler(dep, func(c *httpapi.Ctx, req *cn35wire.GameRequest) ([]byte, error) {
+		snap, err := dep.Accounts.Snapshot(req.UserID)
+		if err != nil {
+			return nil, err
+		}
+		c.Decoded = map[string]any{
+			"cn35": true, "uid": req.UserID, "endpoint": "guild_self_battle_result",
+			"guild_id": req.Query.Get("guild_id"), "difficulty_id": req.Query.Get("difficulty_id"),
+			"time": req.Query.Get("time"), "mc": req.Query.Get("mc"),
+		}
+		return cn35wire.MarshalJSON(map[string]any{
+			"status": "success",
+			"data": map[string]any{
+				"user":     snap.User,
+				"messages": gwBattleMessagesDoc(),
+			},
+			"total_gp":          0,
+			"party_event":       nil,
+			"next_page_message": "name=GuildDeck&base=Common/Pages/GuildDeck",
+			"spend_time":        int(queryFloat(req.Query, "time")),
+		})
+	})
+}
+
+// registerGuildBattleRoutes 会战战斗链路由（help/pray/execute/付点/结算/原路径别名/演习）。
 //
 // 原路径兼容（GUILDCLOSE350/GC-05）：/battles/bp_use 与 /battles/attack 是原服
 // 录包里的精确 POST 路径（contract.json 的 method=POST）；注册用 GET 走
@@ -796,4 +1144,7 @@ func registerGuildBattleRoutes(reg guildRegister, dep Deps) {
 	reg(http.MethodGet, "/battles/result", "会战胜利结算", gwResultHandler(dep, "battles_result"))
 	reg(http.MethodGet, "/battles/attack", "原服胜利上报（=/battles/result 同事务）", gwResultHandler(dep, "battles_attack"))
 	reg(http.MethodGet, "/battles/lose", "会战败北上报", gwLoseHandler(dep))
+	reg(http.MethodGet, "/guilds/guild_quest_execute.json", "公会战演习出战建档", gwSelfBattleExecuteHandler(dep))
+	reg(http.MethodGet, "/guilds/self_battle_start", "公会战演习开战确认（零BP）", gwSelfBattleStartHandler(dep))
+	reg(http.MethodGet, "/guilds/self_battle_result", "公会战演习胜利结算（零GP）", gwSelfBattleResultHandler(dep))
 }

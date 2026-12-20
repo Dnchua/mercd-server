@@ -146,8 +146,30 @@ func TestResourceBattleChain(t *testing.T) {
 			got = pi.Quantity
 		}
 	}
-	if got < 2 {
-		t.Fatalf("火之种子入账 = %d, want >=2", got)
+	if got < 5 || got > 8 {
+		t.Fatalf("火之种子入账（0059 上调后）= %d, want 5..8", got)
+	}
+	// 验证金币本特级（90604）：开局 SP >= 25000 且单场金币入账 = 45000（原 15000 ×3）。
+	if _, err := st.DB().Exec(`UPDATE cn35_player_profiles SET max_ap=100,ap=100 WHERE user_id=?`, uid); err != nil {
+		t.Fatal(err)
+	}
+	var goldBefore int64
+	_ = st.DB().QueryRow(`SELECT amount FROM cn35_player_balances WHERE user_id=? AND currency='gacha_point'`, uid).Scan(&goldBefore)
+	gdoc := gameJSON(t, ts.URL, "/quests/execute/90604.json", uid, sk, s0, s1,
+		"mode=quest&id=90604&party_id=001&unit_ids=336,348", "_method=GET")
+	if gotSP := int(gdoc["quest"].(map[string]any)["initial_power"].(float64)); gotSP < cn35game.BattleMinInitialPower {
+		t.Fatalf("gold_4 initial_power = %d, want >= %d", gotSP, cn35game.BattleMinInitialPower)
+	}
+	gbid := strings.SplitN(gdoc["ap_use_url"].(string), "bid=", 2)[1]
+	gameJSON(t, ts.URL, "/quests/use_ap", uid, sk, s0, s1, "bid="+gbid, "_method=GET")
+	gres := gameJSON(t, ts.URL, "/quests/result", uid, sk, s0, s1, "bid="+gbid+"&time=25&mc=0", "_method=GET")
+	if gres["status"] != "success" {
+		t.Fatalf("gold_4 result: %v", gres)
+	}
+	var goldAfter int64
+	_ = st.DB().QueryRow(`SELECT amount FROM cn35_player_balances WHERE user_id=? AND currency='gacha_point'`, uid).Scan(&goldAfter)
+	if gain := goldAfter - goldBefore; gain != 45000 {
+		t.Fatalf("gold_4 金币入账 = %d, want 45000", gain)
 	}
 	var ev int
 	if err := st.DB().QueryRow(`SELECT count(*) FROM cn35_resource_reward_events

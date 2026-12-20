@@ -1350,9 +1350,9 @@
     "seed_drop": {
      "monster_id": 1,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -1703,9 +1703,9 @@
     "seed_drop": {
      "monster_id": 1,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -2042,9 +2042,9 @@
     "seed_drop": {
      "monster_id": 47,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -2431,9 +2431,9 @@
     "seed_drop": {
      "monster_id": 14,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -2798,9 +2798,9 @@
     "seed_drop": {
      "monster_id": 41,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -3137,9 +3137,9 @@
     "seed_drop": {
      "monster_id": 109,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -3462,9 +3462,9 @@
     "seed_drop": {
      "monster_id": 41,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -3879,9 +3879,9 @@
     "seed_drop": {
      "monster_id": 23,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -4162,9 +4162,9 @@
     "seed_drop": {
      "monster_id": 112,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -4487,9 +4487,9 @@
     "seed_drop": {
      "monster_id": 112,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -4812,9 +4812,9 @@
     "seed_drop": {
      "monster_id": 19,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -5229,9 +5229,9 @@
     "seed_drop": {
      "monster_id": 27,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -5540,9 +5540,9 @@
     "seed_drop": {
      "monster_id": 19,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -5851,9 +5851,9 @@
     "seed_drop": {
      "monster_id": 19,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -6176,9 +6176,9 @@
     "seed_drop": {
      "monster_id": 18,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -6593,9 +6593,9 @@
     "seed_drop": {
      "monster_id": 39,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -6904,9 +6904,9 @@
     "seed_drop": {
      "monster_id": 47,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -7229,9 +7229,9 @@
     "seed_drop": {
      "monster_id": 47,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -7554,9 +7554,9 @@
     "seed_drop": {
      "monster_id": 47,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -7985,9 +7985,9 @@
     "seed_drop": {
      "monster_id": 22,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -8310,9 +8310,9 @@
     "seed_drop": {
      "monster_id": 47,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -8621,9 +8621,9 @@
     "seed_drop": {
      "monster_id": 108,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -8918,9 +8918,9 @@
     "seed_drop": {
      "monster_id": 88,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -9363,9 +9363,9 @@
     "seed_drop": {
      "monster_id": 34,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -9674,9 +9674,9 @@
     "seed_drop": {
      "monster_id": 88,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -9985,9 +9985,9 @@
     "seed_drop": {
      "monster_id": 108,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -10296,9 +10296,9 @@
     "seed_drop": {
      "monster_id": 88,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -10699,9 +10699,9 @@
     "seed_drop": {
      "monster_id": 31,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -11010,9 +11010,9 @@
     "seed_drop": {
      "monster_id": 88,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -11335,9 +11335,9 @@
     "seed_drop": {
      "monster_id": 88,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -11660,9 +11660,9 @@
     "seed_drop": {
      "monster_id": 88,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -12035,9 +12035,9 @@
     "seed_drop": {
      "monster_id": 24,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -12360,9 +12360,9 @@
     "seed_drop": {
      "monster_id": 4,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -12685,9 +12685,9 @@
     "seed_drop": {
      "monster_id": 4,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -12982,9 +12982,9 @@
     "seed_drop": {
      "monster_id": 595,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -13413,9 +13413,9 @@
     "seed_drop": {
      "monster_id": 29,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -13752,9 +13752,9 @@
     "seed_drop": {
      "monster_id": 595,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -14049,9 +14049,9 @@
     "seed_drop": {
      "monster_id": 103,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -14388,9 +14388,9 @@
     "seed_drop": {
      "monster_id": 103,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -14819,9 +14819,9 @@
     "seed_drop": {
      "monster_id": 40,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -15172,9 +15172,9 @@
     "seed_drop": {
      "monster_id": 215,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -15497,9 +15497,9 @@
     "seed_drop": {
      "monster_id": 215,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -15822,9 +15822,9 @@
     "seed_drop": {
      "monster_id": 58,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -16225,9 +16225,9 @@
     "seed_drop": {
      "monster_id": 26,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -16564,9 +16564,9 @@
     "seed_drop": {
      "monster_id": 139,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -16889,9 +16889,9 @@
     "seed_drop": {
      "monster_id": 815,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -17214,9 +17214,9 @@
     "seed_drop": {
      "monster_id": 139,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -17659,9 +17659,9 @@
     "seed_drop": {
      "monster_id": 31,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -17781,9 +17781,9 @@
     "seed_drop": {
      "monster_id": 25,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -18190,9 +18190,9 @@
     "seed_drop": {
      "monster_id": 4,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -18627,9 +18627,9 @@
     "seed_drop": {
      "monster_id": 72,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -18749,9 +18749,9 @@
     "seed_drop": {
      "monster_id": 25,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -19172,9 +19172,9 @@
     "seed_drop": {
      "monster_id": 8,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -19609,9 +19609,9 @@
     "seed_drop": {
      "monster_id": 117,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -20032,9 +20032,9 @@
     "seed_drop": {
      "monster_id": 4,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -20547,9 +20547,9 @@
     "seed_drop": {
      "monster_id": 483,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -20998,9 +20998,9 @@
     "seed_drop": {
      "monster_id": 82,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -21463,9 +21463,9 @@
     "seed_drop": {
      "monster_id": 54,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -21886,9 +21886,9 @@
     "seed_drop": {
      "monster_id": 54,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -22429,9 +22429,9 @@
     "seed_drop": {
      "monster_id": 21,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -22838,9 +22838,9 @@
     "seed_drop": {
      "monster_id": 81,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -23303,9 +23303,9 @@
     "seed_drop": {
      "monster_id": 117,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -23740,9 +23740,9 @@
     "seed_drop": {
      "monster_id": 117,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -24297,9 +24297,9 @@
     "seed_drop": {
      "monster_id": 28,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -24734,9 +24734,9 @@
     "seed_drop": {
      "monster_id": 43,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -25129,9 +25129,9 @@
     "seed_drop": {
      "monster_id": 60,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -25552,9 +25552,9 @@
     "seed_drop": {
      "monster_id": 60,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -26109,9 +26109,9 @@
     "seed_drop": {
      "monster_id": 37,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -26518,9 +26518,9 @@
     "seed_drop": {
      "monster_id": 60,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -26997,9 +26997,9 @@
     "seed_drop": {
      "monster_id": 60,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -27448,9 +27448,9 @@
     "seed_drop": {
      "monster_id": 60,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -28005,9 +28005,9 @@
     "seed_drop": {
      "monster_id": 36,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -28428,9 +28428,9 @@
     "seed_drop": {
      "monster_id": 91,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -28823,9 +28823,9 @@
     "seed_drop": {
      "monster_id": 475,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -29218,9 +29218,9 @@
     "seed_drop": {
      "monster_id": 475,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -29761,9 +29761,9 @@
     "seed_drop": {
      "monster_id": 32,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -30170,9 +30170,9 @@
     "seed_drop": {
      "monster_id": 164,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -30593,9 +30593,9 @@
     "seed_drop": {
      "monster_id": 164,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -31150,9 +31150,9 @@
     "seed_drop": {
      "monster_id": 33,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -31272,9 +31272,9 @@
     "seed_drop": {
      "monster_id": 33,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -31723,9 +31723,9 @@
     "seed_drop": {
      "monster_id": 226,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -32146,9 +32146,9 @@
     "seed_drop": {
      "monster_id": 139,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -32597,9 +32597,9 @@
     "seed_drop": {
      "monster_id": 226,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -33020,9 +33020,9 @@
     "seed_drop": {
      "monster_id": 164,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -33457,9 +33457,9 @@
     "seed_drop": {
      "monster_id": 164,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -33936,9 +33936,9 @@
     "seed_drop": {
      "monster_id": 164,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -34317,9 +34317,9 @@
     "seed_drop": {
      "monster_id": 239,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -34888,9 +34888,9 @@
     "seed_drop": {
      "monster_id": 181,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -35311,9 +35311,9 @@
     "seed_drop": {
      "monster_id": 230,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -35762,9 +35762,9 @@
     "seed_drop": {
      "monster_id": 164,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -36199,9 +36199,9 @@
     "seed_drop": {
      "monster_id": 164,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -36622,9 +36622,9 @@
     "seed_drop": {
      "monster_id": 164,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -37087,9 +37087,9 @@
     "seed_drop": {
      "monster_id": 164,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -37496,9 +37496,9 @@
     "seed_drop": {
      "monster_id": 232,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -37947,9 +37947,9 @@
     "seed_drop": {
      "monster_id": 164,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -38490,9 +38490,9 @@
     "seed_drop": {
      "monster_id": 176,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -38955,9 +38955,9 @@
     "seed_drop": {
      "monster_id": 146,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -39406,9 +39406,9 @@
     "seed_drop": {
      "monster_id": 391,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -39843,9 +39843,9 @@
     "seed_drop": {
      "monster_id": 146,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -40266,9 +40266,9 @@
     "seed_drop": {
      "monster_id": 391,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -40689,9 +40689,9 @@
     "seed_drop": {
      "monster_id": 239,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -41098,9 +41098,9 @@
     "seed_drop": {
      "monster_id": 239,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -41521,9 +41521,9 @@
     "seed_drop": {
      "monster_id": 239,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -41986,9 +41986,9 @@
     "seed_drop": {
      "monster_id": 239,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -42395,9 +42395,9 @@
     "seed_drop": {
      "monster_id": 226,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -42818,9 +42818,9 @@
     "seed_drop": {
      "monster_id": 226,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -43241,9 +43241,9 @@
     "seed_drop": {
      "monster_id": 146,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -43770,9 +43770,9 @@
     "seed_drop": {
      "monster_id": 326,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -44221,9 +44221,9 @@
     "seed_drop": {
      "monster_id": 597,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -44658,9 +44658,9 @@
     "seed_drop": {
      "monster_id": 146,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -45095,9 +45095,9 @@
     "seed_drop": {
      "monster_id": 146,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -45217,9 +45217,9 @@
     "seed_drop": {
      "monster_id": 179,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -45654,9 +45654,9 @@
     "seed_drop": {
      "monster_id": 597,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -46105,9 +46105,9 @@
     "seed_drop": {
      "monster_id": 597,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -46514,9 +46514,9 @@
     "seed_drop": {
      "monster_id": 597,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -47057,9 +47057,9 @@
     "seed_drop": {
      "monster_id": 159,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -47466,9 +47466,9 @@
     "seed_drop": {
      "monster_id": 230,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -47875,9 +47875,9 @@
     "seed_drop": {
      "monster_id": 43,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -48270,9 +48270,9 @@
     "seed_drop": {
      "monster_id": 230,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -48679,9 +48679,9 @@
     "seed_drop": {
      "monster_id": 230,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -49130,9 +49130,9 @@
     "seed_drop": {
      "monster_id": 232,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -49567,9 +49567,9 @@
     "seed_drop": {
      "monster_id": 678,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -50032,9 +50032,9 @@
     "seed_drop": {
      "monster_id": 232,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -50455,9 +50455,9 @@
     "seed_drop": {
      "monster_id": 232,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -50878,9 +50878,9 @@
     "seed_drop": {
      "monster_id": 230,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -51315,9 +51315,9 @@
     "seed_drop": {
      "monster_id": 226,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -51738,9 +51738,9 @@
     "seed_drop": {
      "monster_id": 230,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -52203,9 +52203,9 @@
     "seed_drop": {
      "monster_id": 226,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -52626,9 +52626,9 @@
     "seed_drop": {
      "monster_id": 391,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -53063,9 +53063,9 @@
     "seed_drop": {
      "monster_id": 236,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -53514,9 +53514,9 @@
     "seed_drop": {
      "monster_id": 391,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -53923,9 +53923,9 @@
     "seed_drop": {
      "monster_id": 236,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -54346,9 +54346,9 @@
     "seed_drop": {
      "monster_id": 232,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -54783,9 +54783,9 @@
     "seed_drop": {
      "monster_id": 42,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -55220,9 +55220,9 @@
     "seed_drop": {
      "monster_id": 232,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -55342,9 +55342,9 @@
     "seed_drop": {
      "monster_id": 240,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -55751,9 +55751,9 @@
     "seed_drop": {
      "monster_id": 44,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -56146,9 +56146,9 @@
     "seed_drop": {
      "monster_id": 164,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -56569,9 +56569,9 @@
     "seed_drop": {
      "monster_id": 239,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -56691,9 +56691,9 @@
     "seed_drop": {
      "monster_id": 241,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -57114,9 +57114,9 @@
     "seed_drop": {
      "monster_id": 236,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -57565,9 +57565,9 @@
     "seed_drop": {
      "monster_id": 236,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -57988,9 +57988,9 @@
     "seed_drop": {
      "monster_id": 863,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -58110,9 +58110,9 @@
     "seed_drop": {
      "monster_id": 254,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -58729,9 +58729,9 @@
     "seed_drop": {
      "monster_id": 47,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -59348,9 +59348,9 @@
     "seed_drop": {
      "monster_id": 529,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -59967,9 +59967,9 @@
     "seed_drop": {
      "monster_id": 47,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -60586,9 +60586,9 @@
     "seed_drop": {
      "monster_id": 529,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -61205,9 +61205,9 @@
     "seed_drop": {
      "monster_id": 164,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -61824,9 +61824,9 @@
     "seed_drop": {
      "monster_id": 48,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -62443,9 +62443,9 @@
     "seed_drop": {
      "monster_id": 164,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -63062,9 +63062,9 @@
     "seed_drop": {
      "monster_id": 164,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -63681,9 +63681,9 @@
     "seed_drop": {
      "monster_id": 381,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -64300,9 +64300,9 @@
     "seed_drop": {
      "monster_id": 91,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -64919,9 +64919,9 @@
     "seed_drop": {
      "monster_id": 91,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -65538,9 +65538,9 @@
     "seed_drop": {
      "monster_id": 91,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -66157,9 +66157,9 @@
     "seed_drop": {
      "monster_id": 230,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -66776,9 +66776,9 @@
     "seed_drop": {
      "monster_id": 529,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -67395,9 +67395,9 @@
     "seed_drop": {
      "monster_id": 529,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -67517,9 +67517,9 @@
     "seed_drop": {
      "monster_id": 328,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -68136,9 +68136,9 @@
     "seed_drop": {
      "monster_id": 232,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -68755,9 +68755,9 @@
     "seed_drop": {
      "monster_id": 475,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -69374,9 +69374,9 @@
     "seed_drop": {
      "monster_id": 475,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -69496,9 +69496,9 @@
     "seed_drop": {
      "monster_id": 329,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -70115,9 +70115,9 @@
     "seed_drop": {
      "monster_id": 60,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -70734,9 +70734,9 @@
     "seed_drop": {
      "monster_id": 232,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -71353,9 +71353,9 @@
     "seed_drop": {
      "monster_id": 306,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -71972,9 +71972,9 @@
     "seed_drop": {
      "monster_id": 232,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -72094,9 +72094,9 @@
     "seed_drop": {
      "monster_id": 326,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -72713,9 +72713,9 @@
     "seed_drop": {
      "monster_id": 306,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -73332,9 +73332,9 @@
     "seed_drop": {
      "monster_id": 306,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -73951,9 +73951,9 @@
     "seed_drop": {
      "monster_id": 306,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -74570,9 +74570,9 @@
     "seed_drop": {
      "monster_id": 306,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -75189,9 +75189,9 @@
     "seed_drop": {
      "monster_id": 91,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -75808,9 +75808,9 @@
     "seed_drop": {
      "monster_id": 306,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -75930,9 +75930,9 @@
     "seed_drop": {
      "monster_id": 327,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -76549,9 +76549,9 @@
     "seed_drop": {
      "monster_id": 44,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -77168,9 +77168,9 @@
     "seed_drop": {
      "monster_id": 44,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -77787,9 +77787,9 @@
     "seed_drop": {
      "monster_id": 44,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -78406,9 +78406,9 @@
     "seed_drop": {
      "monster_id": 44,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -79025,9 +79025,9 @@
     "seed_drop": {
      "monster_id": 1,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -79644,9 +79644,9 @@
     "seed_drop": {
      "monster_id": 529,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -80263,9 +80263,9 @@
     "seed_drop": {
      "monster_id": 306,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -80882,9 +80882,9 @@
     "seed_drop": {
      "monster_id": 529,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -81501,9 +81501,9 @@
     "seed_drop": {
      "monster_id": 475,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -82120,9 +82120,9 @@
     "seed_drop": {
      "monster_id": 458,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -82739,9 +82739,9 @@
     "seed_drop": {
      "monster_id": 475,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -83358,9 +83358,9 @@
     "seed_drop": {
      "monster_id": 458,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -83977,9 +83977,9 @@
     "seed_drop": {
      "monster_id": 381,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -84596,9 +84596,9 @@
     "seed_drop": {
      "monster_id": 381,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -85215,9 +85215,9 @@
     "seed_drop": {
      "monster_id": 532,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -85834,9 +85834,9 @@
     "seed_drop": {
      "monster_id": 532,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -86453,9 +86453,9 @@
     "seed_drop": {
      "monster_id": 4,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -87072,9 +87072,9 @@
     "seed_drop": {
      "monster_id": 117,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -87194,9 +87194,9 @@
     "seed_drop": {
      "monster_id": 398,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -87813,9 +87813,9 @@
     "seed_drop": {
      "monster_id": 117,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -88432,9 +88432,9 @@
     "seed_drop": {
      "monster_id": 52,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -89051,9 +89051,9 @@
     "seed_drop": {
      "monster_id": 164,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -89670,9 +89670,9 @@
     "seed_drop": {
      "monster_id": 381,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -90289,9 +90289,9 @@
     "seed_drop": {
      "monster_id": 164,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -90908,9 +90908,9 @@
     "seed_drop": {
      "monster_id": 306,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -91527,9 +91527,9 @@
     "seed_drop": {
      "monster_id": 306,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -92146,9 +92146,9 @@
     "seed_drop": {
      "monster_id": 306,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -92765,9 +92765,9 @@
     "seed_drop": {
      "monster_id": 306,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -93384,9 +93384,9 @@
     "seed_drop": {
      "monster_id": 381,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -94003,9 +94003,9 @@
     "seed_drop": {
      "monster_id": 117,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -94622,9 +94622,9 @@
     "seed_drop": {
      "monster_id": 381,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -94744,9 +94744,9 @@
     "seed_drop": {
      "monster_id": 722,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -95363,9 +95363,9 @@
     "seed_drop": {
      "monster_id": 381,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -95982,9 +95982,9 @@
     "seed_drop": {
      "monster_id": 381,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -96601,9 +96601,9 @@
     "seed_drop": {
      "monster_id": 475,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -97220,9 +97220,9 @@
     "seed_drop": {
      "monster_id": 475,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -97839,9 +97839,9 @@
     "seed_drop": {
      "monster_id": 474,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -98458,9 +98458,9 @@
     "seed_drop": {
      "monster_id": 474,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -98580,9 +98580,9 @@
     "seed_drop": {
      "monster_id": 722,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -99199,9 +99199,9 @@
     "seed_drop": {
      "monster_id": 381,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -99818,9 +99818,9 @@
     "seed_drop": {
      "monster_id": 381,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -100437,9 +100437,9 @@
     "seed_drop": {
      "monster_id": 381,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -101056,9 +101056,9 @@
     "seed_drop": {
      "monster_id": 381,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -101675,9 +101675,9 @@
     "seed_drop": {
      "monster_id": 381,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -101797,9 +101797,9 @@
     "seed_drop": {
      "monster_id": 455,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -102416,9 +102416,9 @@
     "seed_drop": {
      "monster_id": 117,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -103035,9 +103035,9 @@
     "seed_drop": {
      "monster_id": 117,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -103654,9 +103654,9 @@
     "seed_drop": {
      "monster_id": 117,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -104273,9 +104273,9 @@
     "seed_drop": {
      "monster_id": 662,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -104892,9 +104892,9 @@
     "seed_drop": {
      "monster_id": 662,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -105511,9 +105511,9 @@
     "seed_drop": {
      "monster_id": 662,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -106130,9 +106130,9 @@
     "seed_drop": {
      "monster_id": 662,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -106749,9 +106749,9 @@
     "seed_drop": {
      "monster_id": 475,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -107368,9 +107368,9 @@
     "seed_drop": {
      "monster_id": 458,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -107987,9 +107987,9 @@
     "seed_drop": {
      "monster_id": 458,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -108606,9 +108606,9 @@
     "seed_drop": {
      "monster_id": 475,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -108728,9 +108728,9 @@
     "seed_drop": {
      "monster_id": 399,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -109347,9 +109347,9 @@
     "seed_drop": {
      "monster_id": 532,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -109966,9 +109966,9 @@
     "seed_drop": {
      "monster_id": 532,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -110585,9 +110585,9 @@
     "seed_drop": {
      "monster_id": 532,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -110707,9 +110707,9 @@
     "seed_drop": {
      "monster_id": 401,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -111326,9 +111326,9 @@
     "seed_drop": {
      "monster_id": 306,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -111945,9 +111945,9 @@
     "seed_drop": {
      "monster_id": 529,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -112564,9 +112564,9 @@
     "seed_drop": {
      "monster_id": 529,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -113183,9 +113183,9 @@
     "seed_drop": {
      "monster_id": 44,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -113802,9 +113802,9 @@
     "seed_drop": {
      "monster_id": 239,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -114421,9 +114421,9 @@
     "seed_drop": {
      "monster_id": 239,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -115040,9 +115040,9 @@
     "seed_drop": {
      "monster_id": 239,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -115659,9 +115659,9 @@
     "seed_drop": {
      "monster_id": 232,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -116278,9 +116278,9 @@
     "seed_drop": {
      "monster_id": 232,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -116897,9 +116897,9 @@
     "seed_drop": {
      "monster_id": 232,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -117516,9 +117516,9 @@
     "seed_drop": {
      "monster_id": 232,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -118135,9 +118135,9 @@
     "seed_drop": {
      "monster_id": 529,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -118754,9 +118754,9 @@
     "seed_drop": {
      "monster_id": 529,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -119373,9 +119373,9 @@
     "seed_drop": {
      "monster_id": 529,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -119992,9 +119992,9 @@
     "seed_drop": {
      "monster_id": 91,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -120611,9 +120611,9 @@
     "seed_drop": {
      "monster_id": 226,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -121230,9 +121230,9 @@
     "seed_drop": {
      "monster_id": 226,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -121849,9 +121849,9 @@
     "seed_drop": {
      "monster_id": 529,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -121971,9 +121971,9 @@
     "seed_drop": {
      "monster_id": 534,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -122590,9 +122590,9 @@
     "seed_drop": {
      "monster_id": 529,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -123209,9 +123209,9 @@
     "seed_drop": {
      "monster_id": 52,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -123828,9 +123828,9 @@
     "seed_drop": {
      "monster_id": 239,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -124447,9 +124447,9 @@
     "seed_drop": {
      "monster_id": 529,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -125066,9 +125066,9 @@
     "seed_drop": {
      "monster_id": 529,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -125188,9 +125188,9 @@
     "seed_drop": {
      "monster_id": 179,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -125807,9 +125807,9 @@
     "seed_drop": {
      "monster_id": 529,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -126426,9 +126426,9 @@
     "seed_drop": {
      "monster_id": 867,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -127045,9 +127045,9 @@
     "seed_drop": {
      "monster_id": 529,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -127167,9 +127167,9 @@
     "seed_drop": {
      "monster_id": 536,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -127289,9 +127289,9 @@
     "seed_drop": {
      "monster_id": 536,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -127908,9 +127908,9 @@
     "seed_drop": {
      "monster_id": 391,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -128527,9 +128527,9 @@
     "seed_drop": {
      "monster_id": 678,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -129146,9 +129146,9 @@
     "seed_drop": {
      "monster_id": 678,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -129765,9 +129765,9 @@
     "seed_drop": {
      "monster_id": 529,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -130384,9 +130384,9 @@
     "seed_drop": {
      "monster_id": 678,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -131059,9 +131059,9 @@
     "seed_drop": {
      "monster_id": 236,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -131776,9 +131776,9 @@
     "seed_drop": {
      "monster_id": 529,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -132465,9 +132465,9 @@
     "seed_drop": {
      "monster_id": 529,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -133182,9 +133182,9 @@
     "seed_drop": {
      "monster_id": 236,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -133843,9 +133843,9 @@
     "seed_drop": {
      "monster_id": 529,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -134546,9 +134546,9 @@
     "seed_drop": {
      "monster_id": 391,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -135263,9 +135263,9 @@
     "seed_drop": {
      "monster_id": 391,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -135938,9 +135938,9 @@
     "seed_drop": {
      "monster_id": 529,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -136683,9 +136683,9 @@
     "seed_drop": {
      "monster_id": 678,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -137372,9 +137372,9 @@
     "seed_drop": {
      "monster_id": 529,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -138117,9 +138117,9 @@
     "seed_drop": {
      "monster_id": 678,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -138239,9 +138239,9 @@
     "seed_drop": {
      "monster_id": 549,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -138942,9 +138942,9 @@
     "seed_drop": {
      "monster_id": 867,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -139631,9 +139631,9 @@
     "seed_drop": {
      "monster_id": 529,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -140320,9 +140320,9 @@
     "seed_drop": {
      "monster_id": 529,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -141009,9 +141009,9 @@
     "seed_drop": {
      "monster_id": 867,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -141698,9 +141698,9 @@
     "seed_drop": {
      "monster_id": 391,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -142415,9 +142415,9 @@
     "seed_drop": {
      "monster_id": 91,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -143104,9 +143104,9 @@
     "seed_drop": {
      "monster_id": 391,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -143779,9 +143779,9 @@
     "seed_drop": {
      "monster_id": 593,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -144482,9 +144482,9 @@
     "seed_drop": {
      "monster_id": 239,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -145185,9 +145185,9 @@
     "seed_drop": {
      "monster_id": 593,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -145846,9 +145846,9 @@
     "seed_drop": {
      "monster_id": 239,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -145968,9 +145968,9 @@
     "seed_drop": {
      "monster_id": 670,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -146671,9 +146671,9 @@
     "seed_drop": {
      "monster_id": 164,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -147388,9 +147388,9 @@
     "seed_drop": {
      "monster_id": 239,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -148077,9 +148077,9 @@
     "seed_drop": {
      "monster_id": 239,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -148199,9 +148199,9 @@
     "seed_drop": {
      "monster_id": 670,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -148944,9 +148944,9 @@
     "seed_drop": {
      "monster_id": 226,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -149633,9 +149633,9 @@
     "seed_drop": {
      "monster_id": 226,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -150322,9 +150322,9 @@
     "seed_drop": {
      "monster_id": 226,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -150444,9 +150444,9 @@
     "seed_drop": {
      "monster_id": 604,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -151147,9 +151147,9 @@
     "seed_drop": {
      "monster_id": 66,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -151892,9 +151892,9 @@
     "seed_drop": {
      "monster_id": 66,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -152567,9 +152567,9 @@
     "seed_drop": {
      "monster_id": 391,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -153242,9 +153242,9 @@
     "seed_drop": {
      "monster_id": 391,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -153973,9 +153973,9 @@
     "seed_drop": {
      "monster_id": 597,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -154676,9 +154676,9 @@
     "seed_drop": {
      "monster_id": 593,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -155393,9 +155393,9 @@
     "seed_drop": {
      "monster_id": 593,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -156096,9 +156096,9 @@
     "seed_drop": {
      "monster_id": 593,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -156841,9 +156841,9 @@
     "seed_drop": {
      "monster_id": 593,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -157530,9 +157530,9 @@
     "seed_drop": {
      "monster_id": 593,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -158205,9 +158205,9 @@
     "seed_drop": {
      "monster_id": 593,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -158922,9 +158922,9 @@
     "seed_drop": {
      "monster_id": 236,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -159611,9 +159611,9 @@
     "seed_drop": {
      "monster_id": 678,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -159733,9 +159733,9 @@
     "seed_drop": {
      "monster_id": 668,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -160450,9 +160450,9 @@
     "seed_drop": {
      "monster_id": 593,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -161181,9 +161181,9 @@
     "seed_drop": {
      "monster_id": 593,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -161856,9 +161856,9 @@
     "seed_drop": {
      "monster_id": 597,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -162545,9 +162545,9 @@
     "seed_drop": {
      "monster_id": 593,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -163206,9 +163206,9 @@
     "seed_drop": {
      "monster_id": 662,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -163895,9 +163895,9 @@
     "seed_drop": {
      "monster_id": 662,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -164017,9 +164017,9 @@
     "seed_drop": {
      "monster_id": 670,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -164692,9 +164692,9 @@
     "seed_drop": {
      "monster_id": 662,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -165423,9 +165423,9 @@
     "seed_drop": {
      "monster_id": 593,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -166112,9 +166112,9 @@
     "seed_drop": {
      "monster_id": 662,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -166234,9 +166234,9 @@
     "seed_drop": {
      "monster_id": 670,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -166923,9 +166923,9 @@
     "seed_drop": {
      "monster_id": 593,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -167612,9 +167612,9 @@
     "seed_drop": {
      "monster_id": 662,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -168287,9 +168287,9 @@
     "seed_drop": {
      "monster_id": 662,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -168990,9 +168990,9 @@
     "seed_drop": {
      "monster_id": 593,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -169665,9 +169665,9 @@
     "seed_drop": {
      "monster_id": 662,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -170340,9 +170340,9 @@
     "seed_drop": {
      "monster_id": 593,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -170462,9 +170462,9 @@
     "seed_drop": {
      "monster_id": 669,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -171179,9 +171179,9 @@
     "seed_drop": {
      "monster_id": 593,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -171854,9 +171854,9 @@
     "seed_drop": {
      "monster_id": 662,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -171976,9 +171976,9 @@
     "seed_drop": {
      "monster_id": 25,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -172651,9 +172651,9 @@
     "seed_drop": {
      "monster_id": 662,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -173326,9 +173326,9 @@
     "seed_drop": {
      "monster_id": 117,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -174071,9 +174071,9 @@
     "seed_drop": {
      "monster_id": 474,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -174802,9 +174802,9 @@
     "seed_drop": {
      "monster_id": 117,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -175519,9 +175519,9 @@
     "seed_drop": {
      "monster_id": 474,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -176236,9 +176236,9 @@
     "seed_drop": {
      "monster_id": 532,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -176925,9 +176925,9 @@
     "seed_drop": {
      "monster_id": 532,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -177614,9 +177614,9 @@
     "seed_drop": {
      "monster_id": 532,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -178303,9 +178303,9 @@
     "seed_drop": {
      "monster_id": 391,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -179006,9 +179006,9 @@
     "seed_drop": {
      "monster_id": 239,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -179667,9 +179667,9 @@
     "seed_drop": {
      "monster_id": 239,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -179789,9 +179789,9 @@
     "seed_drop": {
      "monster_id": 430,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -180464,9 +180464,9 @@
     "seed_drop": {
      "monster_id": 239,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -181181,9 +181181,9 @@
     "seed_drop": {
      "monster_id": 14,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -181856,9 +181856,9 @@
     "seed_drop": {
      "monster_id": 529,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -181978,9 +181978,9 @@
     "seed_drop": {
      "monster_id": 752,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -182100,9 +182100,9 @@
     "seed_drop": {
      "monster_id": 443,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -182845,9 +182845,9 @@
     "seed_drop": {
      "monster_id": 678,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -183576,9 +183576,9 @@
     "seed_drop": {
      "monster_id": 475,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -184279,9 +184279,9 @@
     "seed_drop": {
      "monster_id": 678,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -184968,9 +184968,9 @@
     "seed_drop": {
      "monster_id": 475,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -185699,9 +185699,9 @@
     "seed_drop": {
      "monster_id": 236,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -186346,9 +186346,9 @@
     "seed_drop": {
      "monster_id": 236,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -187049,9 +187049,9 @@
     "seed_drop": {
      "monster_id": 236,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -187780,9 +187780,9 @@
     "seed_drop": {
      "monster_id": 474,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -187902,9 +187902,9 @@
     "seed_drop": {
      "monster_id": 669,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -188577,9 +188577,9 @@
     "seed_drop": {
      "monster_id": 532,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -189294,9 +189294,9 @@
     "seed_drop": {
      "monster_id": 532,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -189416,9 +189416,9 @@
     "seed_drop": {
      "monster_id": 752,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -190147,9 +190147,9 @@
     "seed_drop": {
      "monster_id": 678,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -190864,9 +190864,9 @@
     "seed_drop": {
      "monster_id": 678,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -191595,9 +191595,9 @@
     "seed_drop": {
      "monster_id": 678,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -191717,9 +191717,9 @@
     "seed_drop": {
      "monster_id": 807,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -192420,9 +192420,9 @@
     "seed_drop": {
      "monster_id": 801,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -193137,9 +193137,9 @@
     "seed_drop": {
      "monster_id": 532,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -193812,9 +193812,9 @@
     "seed_drop": {
      "monster_id": 532,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -194571,9 +194571,9 @@
     "seed_drop": {
      "monster_id": 801,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -195246,9 +195246,9 @@
     "seed_drop": {
      "monster_id": 801,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -195977,9 +195977,9 @@
     "seed_drop": {
      "monster_id": 801,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -196708,9 +196708,9 @@
     "seed_drop": {
      "monster_id": 615,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -197425,9 +197425,9 @@
     "seed_drop": {
      "monster_id": 801,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -198128,9 +198128,9 @@
     "seed_drop": {
      "monster_id": 712,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -198803,9 +198803,9 @@
     "seed_drop": {
      "monster_id": 801,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -199534,9 +199534,9 @@
     "seed_drop": {
      "monster_id": 801,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -199656,9 +199656,9 @@
     "seed_drop": {
      "monster_id": 806,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -200681,9 +200681,9 @@
     "seed_drop": {
      "monster_id": 615,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -201636,9 +201636,9 @@
     "seed_drop": {
      "monster_id": 615,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -202647,9 +202647,9 @@
     "seed_drop": {
      "monster_id": 615,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -203700,9 +203700,9 @@
     "seed_drop": {
      "monster_id": 801,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -204683,9 +204683,9 @@
     "seed_drop": {
      "monster_id": 756,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -205596,9 +205596,9 @@
     "seed_drop": {
      "monster_id": 756,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -206495,9 +206495,9 @@
     "seed_drop": {
      "monster_id": 756,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -207450,9 +207450,9 @@
     "seed_drop": {
      "monster_id": 756,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -208363,9 +208363,9 @@
     "seed_drop": {
      "monster_id": 801,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -209430,9 +209430,9 @@
     "seed_drop": {
      "monster_id": 164,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -210315,9 +210315,9 @@
     "seed_drop": {
      "monster_id": 801,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -211298,9 +211298,9 @@
     "seed_drop": {
      "monster_id": 164,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -211420,9 +211420,9 @@
     "seed_drop": {
      "monster_id": 808,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -212431,9 +212431,9 @@
     "seed_drop": {
      "monster_id": 801,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -213414,9 +213414,9 @@
     "seed_drop": {
      "monster_id": 712,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -214355,9 +214355,9 @@
     "seed_drop": {
      "monster_id": 801,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -215296,9 +215296,9 @@
     "seed_drop": {
      "monster_id": 756,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -216251,9 +216251,9 @@
     "seed_drop": {
      "monster_id": 756,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -217276,9 +217276,9 @@
     "seed_drop": {
      "monster_id": 756,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -218245,9 +218245,9 @@
     "seed_drop": {
      "monster_id": 801,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -219228,9 +219228,9 @@
     "seed_drop": {
      "monster_id": 532,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -220197,9 +220197,9 @@
     "seed_drop": {
      "monster_id": 532,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -221194,9 +221194,9 @@
     "seed_drop": {
      "monster_id": 81,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -221316,9 +221316,9 @@
     "seed_drop": {
      "monster_id": 341,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -222299,9 +222299,9 @@
     "seed_drop": {
      "monster_id": 81,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -223324,9 +223324,9 @@
     "seed_drop": {
      "monster_id": 263,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -224307,9 +224307,9 @@
     "seed_drop": {
      "monster_id": 263,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -225234,9 +225234,9 @@
     "seed_drop": {
      "monster_id": 81,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -226105,9 +226105,9 @@
     "seed_drop": {
      "monster_id": 356,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -226990,9 +226990,9 @@
     "seed_drop": {
      "monster_id": 356,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -227889,9 +227889,9 @@
     "seed_drop": {
      "monster_id": 356,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -228788,9 +228788,9 @@
     "seed_drop": {
      "monster_id": 81,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -229659,9 +229659,9 @@
     "seed_drop": {
      "monster_id": 381,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -230600,9 +230600,9 @@
     "seed_drop": {
      "monster_id": 18,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -231583,9 +231583,9 @@
     "seed_drop": {
      "monster_id": 381,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -232510,9 +232510,9 @@
     "seed_drop": {
      "monster_id": 91,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -233479,9 +233479,9 @@
     "seed_drop": {
      "monster_id": 306,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -234434,9 +234434,9 @@
     "seed_drop": {
      "monster_id": 306,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -234556,9 +234556,9 @@
     "seed_drop": {
      "monster_id": 401,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -235553,9 +235553,9 @@
     "seed_drop": {
      "monster_id": 306,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -236508,9 +236508,9 @@
     "seed_drop": {
      "monster_id": 232,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -237449,9 +237449,9 @@
     "seed_drop": {
      "monster_id": 458,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -237571,9 +237571,9 @@
     "seed_drop": {
      "monster_id": 549,
      "chance_bp": {
-      "normal": 800,
-      "hard": 1200,
-      "very_hard": 1800
+      "normal": 1500,
+      "hard": 2000,
+      "very_hard": 2500
      }
     }
    },
@@ -238484,9 +238484,9 @@
     "seed_drop": {
      "monster_id": 458,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -239411,9 +239411,9 @@
     "seed_drop": {
      "monster_id": 84,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -240366,9 +240366,9 @@
     "seed_drop": {
      "monster_id": 164,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -241223,9 +241223,9 @@
     "seed_drop": {
      "monster_id": 164,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },
@@ -242178,9 +242178,9 @@
     "seed_drop": {
      "monster_id": 164,
      "chance_bp": {
-      "normal": 200,
-      "hard": 350,
-      "very_hard": 500
+      "normal": 3500,
+      "hard": 4200,
+      "very_hard": 5000
      }
     }
    },

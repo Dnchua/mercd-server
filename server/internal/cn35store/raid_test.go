@@ -290,15 +290,15 @@ func TestRaidStoreLifecycleAndPersistence(t *testing.T) {
 	if _, _, err := st.RaidExchangePt(uidA, goods[0].SlotID, 1, goods[0], t0+5541); err != cn35game.ErrRaidNoPt {
 		t.Fatalf("insufficient pt = %v, want ErrRaidNoPt", err)
 	}
-	if _, err := st.DB().Exec(`UPDATE cn35_raid_profiles SET raid_pt=9000 WHERE user_id=?`, uidA); err != nil {
+	if _, err := st.DB().Exec(`UPDATE cn35_raid_profiles SET raid_pt=14000 WHERE user_id=?`, uidA); err != nil {
 		t.Fatal(err)
 	}
-	// slot_6 限购 1，先买 1 次再买第 2 次报 ErrRaidSoldOut。
-	if _, _, err := st.RaidExchangePt(uidA, goods[5].SlotID, 1, goods[5], t0+5542); err != nil {
-		t.Fatalf("exchange slot_6 #1: %v", err)
+	// slot_6 限购 2（单价 5000），买满 2 次（余 4000pt）后再买报 ErrRaidSoldOut。
+	if _, _, err := st.RaidExchangePt(uidA, goods[5].SlotID, 2, goods[5], t0+5542); err != nil {
+		t.Fatalf("exchange slot_6 #1-2: %v", err)
 	}
 	if _, _, err := st.RaidExchangePt(uidA, goods[5].SlotID, 1, goods[5], t0+5543); err != cn35game.ErrRaidSoldOut {
-		t.Fatalf("exchange slot_6 #2 = %v, want ErrRaidSoldOut", err)
+		t.Fatalf("exchange slot_6 #3 = %v, want ErrRaidSoldOut", err)
 	}
 
 	// 无公会玩家 call_help guild 报错 ErrRaidNoGuild。
@@ -340,7 +340,7 @@ func TestRaidStoreLifecycleAndPersistence(t *testing.T) {
 		t.Fatalf("persisted lv claims: lv=%d claimed=%v err=%v", lv2, claimed, err)
 	}
 	ptShop, usedMap, err := st2.RaidPtShopState(uidA)
-	if err != nil || ptShop != 4000 || usedMap[goods[0].SlotID] != 1 || usedMap[goods[5].SlotID] != 1 {
+	if err != nil || ptShop != 4000 || usedMap[goods[0].SlotID] != 1 || usedMap[goods[5].SlotID] != 2 {
 		t.Fatalf("persisted pt shop: pt=%d used=%v err=%v", ptShop, usedMap, err)
 	}
 }

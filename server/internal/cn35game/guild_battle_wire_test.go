@@ -29,23 +29,28 @@ func TestGWExecuteEffectsAndBossTable(t *testing.T) {
 	if doc["quest"].(map[string]any)["initial_power"] != 925 {
 		t.Fatal("SP not applied")
 	}
-	// boss_appear_table：防卫快照成对出场（组内 interval_sec=0、组间=难度间隔）。
+	// boss_appear_table：双目标防卫快照按目标同波齐出（波内 interval_sec=0.4、波间=难度间隔）。
 	bosses, ok := doc["boss_appear_table"].(map[string]any)["1"].([]any)
 	if !ok || len(bosses) != 2 {
 		t.Fatalf("boss_appear_table: %v", doc["boss_appear_table"])
 	}
 	b0 := bosses[0].(map[string]any)
-	if b0["interval_sec"] != 0 || b0["gauge"] != true {
-		t.Fatalf("boss0 应紧随且带血条: %+v", b0)
+	if b0["interval_sec"] != 0.4 || b0["gauge"] != true {
+		t.Fatalf("boss0 应紧随(0.4s)且带血条: %+v", b0)
 	}
 	b1 := bosses[1].(map[string]any)
 	if b1["interval_sec"] != GuildRules.DifficultyWaveIntervalSec["normal"] {
 		t.Fatalf("boss1 间隔应为普通 120s: %+v", b1)
 	}
 	params := b0["params"].(map[string]any)
-	// hp = 500*(1+0)*1.0*(1+0.1)=550；at = 100*1.0*(1+0.01)=101
-	if params["hp"] != 550 || params["at"] != 101 {
-		t.Fatalf("prayer not applied: %+v", params)
+	// 怪 3 真实 base_hp=1901、base_at=473；slot0(x1.0)、scale=1.0：
+	// HPBonus=0.1 → round(1901*1.1)=2091；ATBonus=0.01 → round(473*1.01)=478。
+	if params["hp"] != 2091 || params["at"] != 478 {
+		t.Fatalf("prayer not applied: hp=%v at=%v", params["hp"], params["at"])
+	}
+	// b1 无祈祷（HPBonus==ATBonus==0）：按原服 1.mlk 口径走 powerup_rate=scale*slotRate=1.0。
+	if b1["powerup_rate"] != 1.0 {
+		t.Fatalf("b1 powerup_rate = %v, want 1.0", b1["powerup_rate"])
 	}
 	// appear_table 只剩小怪（无防卫魔宠 id=3），数量为 normal 口径 80。
 	wave := doc["appear_table"].(map[string]any)["1"].(map[string]any)
@@ -83,11 +88,11 @@ func TestGWExecuteEffectsAndBossTable(t *testing.T) {
 	if !found {
 		t.Fatal("boss 魔宠素材缺失")
 	}
-	// Legacy attacks remain renderable with the original SP baseline.
+	// Legacy attacks without versioned effects fall back to BattleMinInitialPower.
 	atk.Effects = GWEffects{}
 	doc, err = buildGWExecuteDoc(dep, atk, []UnitRecord{rec}, nil, &PlayerSnapshot{User: map[string]any{}}, nil)
-	if err != nil || doc["quest"].(map[string]any)["initial_power"] != 500 {
-		t.Fatalf("legacy effects: %v", err)
+	if err != nil || doc["quest"].(map[string]any)["initial_power"] != BattleMinInitialPower {
+		t.Fatalf("legacy effects: initial_power=%v err=%v", doc["quest"].(map[string]any)["initial_power"], err)
 	}
 }
 

@@ -97,7 +97,11 @@ var GuildRules = struct {
 	// DifficultyHpBP/AtBP 难度面板千分比（normal/hard/very_hard）。
 	DifficultyHpBP map[string]int
 	DifficultyAtBP map[string]int
-	// 防卫魔宠面板：hp = DefenseHPBase*level*DefenseHPPerLevel 加成系数。
+	// DefenseSlotRates 防卫槽位 0..4 的倍率（原服 1.mlk /guilds/deck 与
+	// /battles/guild_quest_execute.json 实证 [1.0, 1.2, 1.4, 1.6, 1.8]，
+	// 与客户端「放在wave越后面的魔宠，体力和攻击力越高哦」及 LadderRules.SlotRates 一致）。
+	DefenseSlotRates [5]float64
+	// 防卫魔宠面板兜底：当魔宠模板缺少基础数值时的保底基数。
 	DefenseHPBase     int
 	DefenseATBase     int
 	DefenseHPPerLevel float64
@@ -148,6 +152,7 @@ var GuildRules = struct {
 	AttackGPLose:              20,
 	DifficultyHpBP:            map[string]int{"normal": 1000, "hard": 1500, "very_hard": 2000},
 	DifficultyAtBP:            map[string]int{"normal": 1000, "hard": 1300, "very_hard": 1700},
+	DefenseSlotRates:          [5]float64{1.0, 1.2, 1.4, 1.6, 1.8},
 	DefenseHPBase:             500,
 	DefenseATBase:             100,
 	DefenseHPPerLevel:         0.05,
@@ -404,13 +409,28 @@ type GWRankingRow struct {
 	Rank int
 }
 
+// DefenseSlotRate 返回防卫槽位 slot(0..4) 对应的倍率（越界回退 1.0）。
+func DefenseSlotRate(slot int) float64 {
+	if slot >= 0 && slot < len(GuildRules.DefenseSlotRates) && GuildRules.DefenseSlotRates[slot] > 0 {
+		return GuildRules.DefenseSlotRates[slot]
+	}
+	return 1.0
+}
+
 // GWDefenseSlot 防卫卡组一槽。
 type GWDefenseSlot struct {
-	Slot        int
-	MonsterUUID string
-	MonsterID   int
-	Level       int
-	Batch       int
+	Slot          int
+	MonsterUUID   string
+	MonsterID     int
+	Level         int
+	Batch         int
+	Scale         *string
+	RealScale     *string
+	ScaleLimit    *string
+	IsRare        *bool
+	FusionDegrees int
+	Protected     bool
+	OwnerName     string
 }
 
 // GWSession 会战场次。
@@ -479,6 +499,8 @@ type GWDefenseMonster struct {
 	MonsterUUID string  `json:"uuid"`
 	MonsterID   int     `json:"monster_id"`
 	Level       int     `json:"level"`
+	Scale       *string `json:"scale,omitempty"`
+	RealScale   *string `json:"real_scale,omitempty"`
 	GuildID     string  `json:"guild_id,omitempty"`
 	HPBonus     float64 `json:"hp_bonus,omitempty"`
 	ATBonus     float64 `json:"at_bonus,omitempty"`

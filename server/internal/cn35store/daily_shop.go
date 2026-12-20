@@ -36,13 +36,18 @@ func (s *Store) DailyShopClaims(userID, periodKey string) (map[string]int, error
 // ClaimDailyPack 见 cn35game.DailyShopStore。并发同请求经 dedupe 在途
 // 去重（双击/重传复用首个结果），持久限购由条件 UPDATE 兜底。
 func (s *Store) ClaimDailyPack(userID, goodsKey, periodKey string, coin int64, limit int) (int64, error) {
-	if coin <= 0 || limit <= 0 {
-		return 0, fmt.Errorf("%w: coin=%d limit=%d",
-			cn35game.ErrInvalidRequest, coin, limit)
+	return s.ClaimDailyCurrency(userID, goodsKey, periodKey, "coin", coin, limit)
+}
+
+// ClaimDailyCurrency 见 cn35game.DailyShopStore。支持 coin/medal 每日免费领取。
+func (s *Store) ClaimDailyCurrency(userID, goodsKey, periodKey, currency string, amount int64, limit int) (int64, error) {
+	if amount <= 0 || limit <= 0 || (currency != "coin" && currency != "medal") {
+		return 0, fmt.Errorf("%w: currency=%q amount=%d limit=%d",
+			cn35game.ErrInvalidRequest, currency, amount, limit)
 	}
-	key := fmt.Sprintf("%s|daily_shop|%s|%s", userID, goodsKey, periodKey)
+	key := fmt.Sprintf("%s|daily_shop|%s|%s|%s", userID, goodsKey, periodKey, currency)
 	v, _, err := s.dedupe(key, func() (any, error) {
-		return s.claimDailyPack(userID, goodsKey, periodKey, coin, limit)
+		return s.claimDailyCurrency(userID, goodsKey, periodKey, currency, amount, limit)
 	})
 	if err != nil {
 		return 0, err
@@ -50,7 +55,7 @@ func (s *Store) ClaimDailyPack(userID, goodsKey, periodKey string, coin int64, l
 	return v.(int64), nil
 }
 
-func (s *Store) claimDailyPack(userID, goodsKey, periodKey string, coin int64, limit int) (int64, error) {
+func (s *Store) claimDailyCurrency(userID, goodsKey, periodKey, currency string, amount int64, limit int) (int64, error) {
 	var balance int64
 	err := s.withTx(func(tx *sql.Tx) error {
 		if _, err := tx.Exec(`INSERT OR IGNORE INTO cn35_daily_shop_claims
@@ -69,10 +74,10 @@ func (s *Store) claimDailyPack(userID, goodsKey, periodKey string, coin int64, l
 		if n, _ := up.RowsAffected(); n != 1 {
 			return cn35game.ErrDailyShopClaimed
 		}
-		if err := creditBalanceTx(tx, userID, "coin", coin); err != nil {
+		if err := creditBalanceTx(tx, userID, currency, amount); err != nil {
 			return err
 		}
-		balance = balanceOfTx(tx, userID, "coin")
+		balance = balanceOfTx(tx, userID, currency)
 		return nil
 	})
 	return balance, err

@@ -128,7 +128,7 @@ func raidInstanceDoc(r *RaidInstance, listKind string, now int64) map[string]any
 		"level":          r.Level,
 		"point":          r.CurrentPoint,
 		"max_point":      r.MaxPoint,
-		"initial_power":  r.InitialPower,
+		"initial_power":  EffectiveBattleInitialPower(r.InitialPower),
 		"expired_at":     expAt,
 		"attacked":       attacked,
 		"help_guild":     r.HelpGuild,
@@ -439,10 +439,7 @@ func buildRaidExecuteDoc(dep Deps, sess *RaidBattleSession, inst *RaidInstance,
 		"hard":      rates,
 		"very_hard": rates,
 	}
-	initPower := inst.InitialPower + fac.InitialSPBonus()
-	if initPower < 1000 {
-		initPower = 1000
-	}
+	initPower := EffectiveBattleInitialPower(inst.InitialPower) + fac.InitialSPBonus()
 	questDoc := map[string]any{
 		"id":               inst.RaidID,
 		"name":             fmt.Sprintf("%s Lv.%d", inst.MonsterName, inst.Level),
@@ -553,6 +550,9 @@ func raidPostSettleData(dep Deps, c *httpapi.Ctx, userID string, includeRewards 
 	}
 	data := buildRaidOverviewData(ov, now)
 	data["user"] = snap.User
+	if snap.UserCoin != nil {
+		data["user_coin"] = snap.UserCoin
+	}
 	if includeRewards {
 		if dep.Items != nil {
 			if itemsData, ierr := userItemsData(dep, userID); ierr == nil {
@@ -644,7 +644,7 @@ func raidShowHandler(dep Deps) httpapi.Handler {
 			"level":              r.Level,
 			"point":              r.CurrentPoint,
 			"max_point":          r.MaxPoint,
-			"initial_power":      r.InitialPower,
+			"initial_power":      EffectiveBattleInitialPower(r.InitialPower),
 			"expired_at":         r.ExpiredAt,
 			"member_option":      raidMemberOption(r.RaidID),
 			"monster":            map[string]any{"id": r.MonsterID, "name": r.MonsterName, "attr_id": r.AttrID},
@@ -948,16 +948,23 @@ func raidLvBonusHandler(dep Deps) httpapi.Handler {
 
 func raidPtBonusHandler(dep Deps) httpapi.Handler {
 	return gameHandler(dep, func(c *httpapi.Ctx, req *cn35wire.GameRequest) ([]byte, error) {
+		now := raidWireNow(dep)
 		pt, used, err := dep.Raid.RaidPtShopState(req.UserID)
 		if err != nil {
 			return nil, err
 		}
 		rows := raidPtBonusRowsDoc(dep, pt, used)
+		data := map[string]any{
+			"raid_pt_bonus": rows,
+		}
+		if ov, oerr := dep.Raid.RaidOverview(req.UserID, now); oerr == nil && ov != nil {
+			if cond, ok := buildRaidOverviewData(ov, now)["raid_condition"]; ok {
+				data["raid_condition"] = cond
+			}
+		}
 		c.Decoded = map[string]any{"cn35": true, "uid": req.UserID, "endpoint": "raid_pt_bonus", "pt": pt}
 		return cn35wire.MarshalJSON(map[string]any{
-			"data": map[string]any{
-				"raid_pt_bonus": rows,
-			},
+			"data": data,
 		})
 	})
 }
@@ -965,11 +972,15 @@ func raidPtBonusHandler(dep Deps) httpapi.Handler {
 func raidExchangeHandler(dep Deps) httpapi.Handler {
 	return gameHandler(dep, func(c *httpapi.Ctx, req *cn35wire.GameRequest) ([]byte, error) {
 		now := raidWireNow(dep)
-		slotID := strings.TrimSpace(req.Query.Get("slot_id"))
+		slotID := strings.TrimSpace(firstNonEmpty(req.Query.Get("slot_id"), req.Form.Get("slot_id")))
 		count := 1
-		if raw := strings.TrimSpace(req.Query.Get("count")); raw != "" {
-			if n, err := strconv.Atoi(raw); err == nil && n > 0 {
-				count = n
+		// 兼容客户端 ItemCountSelectModal 两种拼接方式（?slot_id=...&count=3 或 ?slot_id=...&count=&count=3）：
+		// 遍历全部 count 参数取最后一个有效正整数。
+		for _, raw := range append(append([]string(nil), req.Query["count"]...), req.Form["count"]...) {
+			if s := strings.TrimSpace(raw); s != "" {
+				if n, err := strconv.Atoi(s); err == nil && n > 0 {
+					count = n
+				}
 			}
 		}
 		meta := raidBossMeta(dep, 0)

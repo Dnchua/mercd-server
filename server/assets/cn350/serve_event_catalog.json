@@ -709,10 +709,10 @@
       "seed_drop": {
        "monster_id": 306,
        "chance_bp": {
-        "normal": 300,
-        "hard": 500,
-        "very_hard": 800,
-        "impossible": 800
+        "normal": 3500,
+        "hard": 4200,
+        "very_hard": 5000,
+        "impossible": 5000
        }
       }
      },
@@ -1167,10 +1167,10 @@
       "seed_drop": {
        "monster_id": 306,
        "chance_bp": {
-        "normal": 300,
-        "hard": 500,
-        "very_hard": 800,
-        "impossible": 800
+        "normal": 3500,
+        "hard": 4200,
+        "very_hard": 5000,
+        "impossible": 5000
        }
       }
      },
@@ -1763,10 +1763,10 @@
       "seed_drop": {
        "monster_id": 306,
        "chance_bp": {
-        "normal": 300,
-        "hard": 500,
-        "very_hard": 800,
-        "impossible": 800
+        "normal": 3500,
+        "hard": 4200,
+        "very_hard": 5000,
+        "impossible": 5000
        }
       }
      },
@@ -1987,12 +1987,12 @@
        }
       },
       "seed_drop": {
-       "monster_id": 306,
+       "monster_id": 36,
        "chance_bp": {
-        "normal": 300,
-        "hard": 500,
-        "very_hard": 800,
-        "impossible": 800
+        "normal": 1500,
+        "hard": 2000,
+        "very_hard": 2500,
+        "impossible": 2500
        }
       }
      },
@@ -2451,10 +2451,10 @@
       "seed_drop": {
        "monster_id": 306,
        "chance_bp": {
-        "normal": 300,
-        "hard": 500,
-        "very_hard": 800,
-        "impossible": 800
+        "normal": 3500,
+        "hard": 4200,
+        "very_hard": 5000,
+        "impossible": 5000
        }
       }
      },
@@ -2909,10 +2909,10 @@
       "seed_drop": {
        "monster_id": 306,
        "chance_bp": {
-        "normal": 300,
-        "hard": 500,
-        "very_hard": 800,
-        "impossible": 800
+        "normal": 3500,
+        "hard": 4200,
+        "very_hard": 5000,
+        "impossible": 5000
        }
       }
      },
@@ -3505,10 +3505,10 @@
       "seed_drop": {
        "monster_id": 306,
        "chance_bp": {
-        "normal": 300,
-        "hard": 500,
-        "very_hard": 800,
-        "impossible": 800
+        "normal": 3500,
+        "hard": 4200,
+        "very_hard": 5000,
+        "impossible": 5000
        }
       }
      },
@@ -4101,10 +4101,10 @@
       "seed_drop": {
        "monster_id": 306,
        "chance_bp": {
-        "normal": 300,
-        "hard": 500,
-        "very_hard": 800,
-        "impossible": 800
+        "normal": 3500,
+        "hard": 4200,
+        "very_hard": 5000,
+        "impossible": 5000
        }
       }
      },
@@ -4697,10 +4697,10 @@
       "seed_drop": {
        "monster_id": 306,
        "chance_bp": {
-        "normal": 300,
-        "hard": 500,
-        "very_hard": 800,
-        "impossible": 800
+        "normal": 3500,
+        "hard": 4200,
+        "very_hard": 5000,
+        "impossible": 5000
        }
       }
      },
@@ -5293,10 +5293,10 @@
       "seed_drop": {
        "monster_id": 306,
        "chance_bp": {
-        "normal": 300,
-        "hard": 500,
-        "very_hard": 800,
-        "impossible": 800
+        "normal": 3500,
+        "hard": 4200,
+        "very_hard": 5000,
+        "impossible": 5000
        }
       }
      },
@@ -5517,12 +5517,12 @@
        }
       },
       "seed_drop": {
-       "monster_id": 306,
+       "monster_id": 254,
        "chance_bp": {
-        "normal": 300,
-        "hard": 500,
-        "very_hard": 800,
-        "impossible": 800
+        "normal": 1500,
+        "hard": 2000,
+        "very_hard": 2500,
+        "impossible": 2500
        }
       }
      },
@@ -6257,10 +6257,10 @@
       "seed_drop": {
        "monster_id": 306,
        "chance_bp": {
-        "normal": 300,
-        "hard": 500,
-        "very_hard": 800,
-        "impossible": 800
+        "normal": 3500,
+        "hard": 4200,
+        "very_hard": 5000,
+        "impossible": 5000
        }
       }
      },
@@ -6491,7 +6491,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 165
            },
            {
             "key": "guild_asset",
@@ -6513,7 +6513,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 164
            },
            {
             "key": "guild_asset",
@@ -6535,7 +6535,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 164
            },
            {
             "key": "guild_asset",
@@ -6557,7 +6557,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 165
            },
            {
             "key": "guild_asset",
@@ -6581,7 +6581,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 164
            },
            {
             "key": "guild_asset",
@@ -6603,7 +6603,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 165
            },
            {
             "key": "guild_asset",
@@ -6625,7 +6625,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 164
            },
            {
             "key": "guild_asset",
@@ -6647,7 +6647,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 165
            },
            {
             "key": "guild_asset",
@@ -6669,7 +6669,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 164
            },
            {
             "key": "guild_asset",
@@ -6693,7 +6693,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 165
            },
            {
             "key": "guild_asset",
@@ -6715,7 +6715,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 164
            },
            {
             "key": "guild_asset",
@@ -6737,7 +6737,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 164
            },
            {
             "key": "guild_asset",
@@ -6759,7 +6759,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 164
            },
            {
             "key": "guild_asset",
@@ -6781,7 +6781,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 164
            },
            {
             "key": "guild_asset",
@@ -6803,7 +6803,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 164
            },
            {
             "key": "guild_asset",
@@ -6820,7 +6820,7 @@
        "seed_drop": {
         "monster_id": 80,
         "chance_bp": {
-         "normal": 2000
+         "normal": 3500
         }
        }
       },
@@ -6912,7 +6912,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 132
+            "count": 330
            },
            {
             "key": "guild_asset",
@@ -6934,7 +6934,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 131
+            "count": 328
            },
            {
             "key": "guild_asset",
@@ -6956,7 +6956,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 131
+            "count": 328
            },
            {
             "key": "guild_asset",
@@ -6978,7 +6978,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 132
+            "count": 330
            },
            {
             "key": "guild_asset",
@@ -7000,7 +7000,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 132
+            "count": 329
            },
            {
             "key": "guild_asset",
@@ -7022,7 +7022,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 131
+            "count": 328
            },
            {
             "key": "guild_asset",
@@ -7046,7 +7046,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 131
+            "count": 328
            },
            {
             "key": "guild_asset",
@@ -7068,7 +7068,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 132
+            "count": 330
            },
            {
             "key": "guild_asset",
@@ -7090,7 +7090,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 132
+            "count": 329
            },
            {
             "key": "guild_asset",
@@ -7112,7 +7112,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 132
+            "count": 330
            },
            {
             "key": "guild_asset",
@@ -7134,7 +7134,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 131
+            "count": 328
            },
            {
             "key": "guild_asset",
@@ -7156,7 +7156,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 131
+            "count": 328
            },
            {
             "key": "guild_asset",
@@ -7178,7 +7178,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 131
+            "count": 328
            },
            {
             "key": "guild_asset",
@@ -7200,7 +7200,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 131
+            "count": 328
            },
            {
             "key": "guild_asset",
@@ -7224,7 +7224,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 132
+            "count": 330
            },
            {
             "key": "guild_asset",
@@ -7246,7 +7246,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 132
+            "count": 329
            },
            {
             "key": "guild_asset",
@@ -7268,7 +7268,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 131
+            "count": 328
            },
            {
             "key": "guild_asset",
@@ -7290,7 +7290,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 132
+            "count": 329
            },
            {
             "key": "guild_asset",
@@ -7312,7 +7312,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 131
+            "count": 328
            },
            {
             "key": "guild_asset",
@@ -7334,7 +7334,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 131
+            "count": 328
            },
            {
             "key": "guild_asset",
@@ -7356,7 +7356,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 131
+            "count": 328
            },
            {
             "key": "guild_asset",
@@ -7378,7 +7378,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 131
+            "count": 328
            },
            {
             "key": "guild_asset",
@@ -7400,7 +7400,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 132
+            "count": 331
            },
            {
             "key": "guild_asset",
@@ -7422,7 +7422,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 132
+            "count": 329
            },
            {
             "key": "guild_asset",
@@ -7439,7 +7439,7 @@
        "seed_drop": {
         "monster_id": 84,
         "chance_bp": {
-         "normal": 2500
+         "normal": 4000
         }
        }
       },
@@ -7531,7 +7531,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 198
+            "count": 495
            },
            {
             "key": "guild_asset",
@@ -7553,7 +7553,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -7575,7 +7575,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -7597,7 +7597,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 198
+            "count": 495
            },
            {
             "key": "guild_asset",
@@ -7619,7 +7619,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 197
+            "count": 493
            },
            {
             "key": "guild_asset",
@@ -7641,7 +7641,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -7663,7 +7663,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 198
+            "count": 495
            },
            {
             "key": "guild_asset",
@@ -7685,7 +7685,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -7709,7 +7709,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -7731,7 +7731,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 198
+            "count": 495
            },
            {
             "key": "guild_asset",
@@ -7753,7 +7753,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 197
+            "count": 493
            },
            {
             "key": "guild_asset",
@@ -7775,7 +7775,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 198
+            "count": 495
            },
            {
             "key": "guild_asset",
@@ -7797,7 +7797,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -7819,7 +7819,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -7841,7 +7841,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -7863,7 +7863,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -7885,7 +7885,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -7907,7 +7907,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 197
+            "count": 493
            },
            {
             "key": "guild_asset",
@@ -7931,7 +7931,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 198
+            "count": 495
            },
            {
             "key": "guild_asset",
@@ -7953,7 +7953,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 197
+            "count": 493
            },
            {
             "key": "guild_asset",
@@ -7975,7 +7975,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -7997,7 +7997,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 197
+            "count": 493
            },
            {
             "key": "guild_asset",
@@ -8019,7 +8019,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -8041,7 +8041,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -8063,7 +8063,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -8085,7 +8085,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -8107,7 +8107,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 199
+            "count": 497
            },
            {
             "key": "guild_asset",
@@ -8129,7 +8129,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 197
+            "count": 493
            },
            {
             "key": "guild_asset",
@@ -8151,7 +8151,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 197
+            "count": 493
            },
            {
             "key": "guild_asset",
@@ -8173,7 +8173,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -8195,7 +8195,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -8212,7 +8212,7 @@
        "seed_drop": {
         "monster_id": 84,
         "chance_bp": {
-         "normal": 3000
+         "normal": 4500
         }
        }
       },
@@ -8304,7 +8304,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 264
+            "count": 660
            },
            {
             "key": "guild_asset",
@@ -8326,7 +8326,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -8348,7 +8348,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -8370,7 +8370,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 264
+            "count": 660
            },
            {
             "key": "guild_asset",
@@ -8392,7 +8392,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 263
+            "count": 658
            },
            {
             "key": "guild_asset",
@@ -8414,7 +8414,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -8436,7 +8436,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 264
+            "count": 660
            },
            {
             "key": "guild_asset",
@@ -8458,7 +8458,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -8480,7 +8480,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 264
+            "count": 660
            },
            {
             "key": "guild_asset",
@@ -8502,7 +8502,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -8526,7 +8526,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -8548,7 +8548,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 264
+            "count": 660
            },
            {
             "key": "guild_asset",
@@ -8570,7 +8570,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 263
+            "count": 658
            },
            {
             "key": "guild_asset",
@@ -8592,7 +8592,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 264
+            "count": 660
            },
            {
             "key": "guild_asset",
@@ -8614,7 +8614,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -8636,7 +8636,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -8658,7 +8658,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -8680,7 +8680,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -8702,7 +8702,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -8724,7 +8724,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 263
+            "count": 658
            },
            {
             "key": "guild_asset",
@@ -8746,7 +8746,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -8768,7 +8768,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -8792,7 +8792,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 264
+            "count": 660
            },
            {
             "key": "guild_asset",
@@ -8814,7 +8814,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 263
+            "count": 658
            },
            {
             "key": "guild_asset",
@@ -8836,7 +8836,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -8858,7 +8858,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 263
+            "count": 658
            },
            {
             "key": "guild_asset",
@@ -8880,7 +8880,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -8902,7 +8902,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -8924,7 +8924,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -8946,7 +8946,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -8968,7 +8968,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 265
+            "count": 662
            },
            {
             "key": "guild_asset",
@@ -8990,7 +8990,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 263
+            "count": 658
            },
            {
             "key": "guild_asset",
@@ -9012,7 +9012,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 263
+            "count": 658
            },
            {
             "key": "guild_asset",
@@ -9034,7 +9034,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -9056,7 +9056,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -9078,7 +9078,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 264
+            "count": 660
            },
            {
             "key": "guild_asset",
@@ -9100,7 +9100,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 263
+            "count": 658
            },
            {
             "key": "guild_asset",
@@ -9122,7 +9122,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 264
+            "count": 660
            },
            {
             "key": "guild_asset",
@@ -9139,7 +9139,7 @@
        "seed_drop": {
         "monster_id": 84,
         "chance_bp": {
-         "normal": 3000
+         "normal": 5000
         }
        }
       },
@@ -9568,7 +9568,7 @@
        "seed_drop": {
         "monster_id": 80,
         "chance_bp": {
-         "normal": 2000
+         "normal": 3500
         }
        }
       },
@@ -9578,8 +9578,8 @@
         "reward_type": "item",
         "item_key": "powerup_item_5",
         "chance_bp": 10000,
-        "min_count": 2,
-        "max_count": 3
+        "min_count": 5,
+        "max_count": 8
        }
       ],
       "x_origin": {
@@ -10196,7 +10196,7 @@
        "seed_drop": {
         "monster_id": 84,
         "chance_bp": {
-         "normal": 2500
+         "normal": 4000
         }
        }
       },
@@ -10206,8 +10206,8 @@
         "reward_type": "item",
         "item_key": "powerup_item_10",
         "chance_bp": 10000,
-        "min_count": 2,
-        "max_count": 3
+        "min_count": 5,
+        "max_count": 8
        }
       ],
       "x_origin": {
@@ -10978,7 +10978,7 @@
        "seed_drop": {
         "monster_id": 84,
         "chance_bp": {
-         "normal": 3000
+         "normal": 4500
         }
        }
       },
@@ -10988,8 +10988,8 @@
         "reward_type": "item",
         "item_key": "powerup_item_15",
         "chance_bp": 10000,
-        "min_count": 1,
-        "max_count": 2
+        "min_count": 3,
+        "max_count": 5
        }
       ],
       "x_origin": {
@@ -11914,7 +11914,7 @@
        "seed_drop": {
         "monster_id": 84,
         "chance_bp": {
-         "normal": 3000
+         "normal": 5000
         }
        }
       },
@@ -11924,8 +11924,8 @@
         "reward_type": "item",
         "item_key": "powerup_item_15",
         "chance_bp": 10000,
-        "min_count": 2,
-        "max_count": 4
+        "min_count": 5,
+        "max_count": 10
        }
       ],
       "x_origin": {
@@ -12352,7 +12352,7 @@
        "seed_drop": {
         "monster_id": 10,
         "chance_bp": {
-         "normal": 2000
+         "normal": 3500
         }
        }
       },
@@ -12362,8 +12362,8 @@
         "reward_type": "item",
         "item_key": "powerup_item_1",
         "chance_bp": 10000,
-        "min_count": 2,
-        "max_count": 3
+        "min_count": 5,
+        "max_count": 8
        }
       ],
       "x_origin": {
@@ -12980,7 +12980,7 @@
        "seed_drop": {
         "monster_id": 20,
         "chance_bp": {
-         "normal": 2500
+         "normal": 4000
         }
        }
       },
@@ -12990,8 +12990,8 @@
         "reward_type": "item",
         "item_key": "powerup_item_6",
         "chance_bp": 10000,
-        "min_count": 2,
-        "max_count": 3
+        "min_count": 5,
+        "max_count": 8
        }
       ],
       "x_origin": {
@@ -13762,7 +13762,7 @@
        "seed_drop": {
         "monster_id": 20,
         "chance_bp": {
-         "normal": 3000
+         "normal": 4500
         }
        }
       },
@@ -13772,8 +13772,8 @@
         "reward_type": "item",
         "item_key": "powerup_item_11",
         "chance_bp": 10000,
-        "min_count": 1,
-        "max_count": 2
+        "min_count": 3,
+        "max_count": 5
        }
       ],
       "x_origin": {
@@ -14698,7 +14698,7 @@
        "seed_drop": {
         "monster_id": 20,
         "chance_bp": {
-         "normal": 3000
+         "normal": 5000
         }
        }
       },
@@ -14708,8 +14708,8 @@
         "reward_type": "item",
         "item_key": "powerup_item_11",
         "chance_bp": 10000,
-        "min_count": 2,
-        "max_count": 4
+        "min_count": 5,
+        "max_count": 10
        }
       ],
       "x_origin": {
@@ -15136,7 +15136,7 @@
        "seed_drop": {
         "monster_id": 77,
         "chance_bp": {
-         "normal": 2000
+         "normal": 3500
         }
        }
       },
@@ -15146,8 +15146,8 @@
         "reward_type": "item",
         "item_key": "powerup_item_2",
         "chance_bp": 10000,
-        "min_count": 2,
-        "max_count": 3
+        "min_count": 5,
+        "max_count": 8
        }
       ],
       "x_origin": {
@@ -15764,7 +15764,7 @@
        "seed_drop": {
         "monster_id": 117,
         "chance_bp": {
-         "normal": 2500
+         "normal": 4000
         }
        }
       },
@@ -15774,8 +15774,8 @@
         "reward_type": "item",
         "item_key": "powerup_item_7",
         "chance_bp": 10000,
-        "min_count": 2,
-        "max_count": 3
+        "min_count": 5,
+        "max_count": 8
        }
       ],
       "x_origin": {
@@ -16546,7 +16546,7 @@
        "seed_drop": {
         "monster_id": 117,
         "chance_bp": {
-         "normal": 3000
+         "normal": 4500
         }
        }
       },
@@ -16556,8 +16556,8 @@
         "reward_type": "item",
         "item_key": "powerup_item_12",
         "chance_bp": 10000,
-        "min_count": 1,
-        "max_count": 2
+        "min_count": 3,
+        "max_count": 5
        }
       ],
       "x_origin": {
@@ -17482,7 +17482,7 @@
        "seed_drop": {
         "monster_id": 117,
         "chance_bp": {
-         "normal": 3000
+         "normal": 5000
         }
        }
       },
@@ -17492,8 +17492,8 @@
         "reward_type": "item",
         "item_key": "powerup_item_12",
         "chance_bp": 10000,
-        "min_count": 2,
-        "max_count": 4
+        "min_count": 5,
+        "max_count": 10
        }
       ],
       "x_origin": {
@@ -17920,7 +17920,7 @@
        "seed_drop": {
         "monster_id": 78,
         "chance_bp": {
-         "normal": 2000
+         "normal": 3500
         }
        }
       },
@@ -17930,8 +17930,8 @@
         "reward_type": "item",
         "item_key": "powerup_item_3",
         "chance_bp": 10000,
-        "min_count": 2,
-        "max_count": 3
+        "min_count": 5,
+        "max_count": 8
        }
       ],
       "x_origin": {
@@ -18548,7 +18548,7 @@
        "seed_drop": {
         "monster_id": 118,
         "chance_bp": {
-         "normal": 2500
+         "normal": 4000
         }
        }
       },
@@ -18558,8 +18558,8 @@
         "reward_type": "item",
         "item_key": "powerup_item_8",
         "chance_bp": 10000,
-        "min_count": 2,
-        "max_count": 3
+        "min_count": 5,
+        "max_count": 8
        }
       ],
       "x_origin": {
@@ -19330,7 +19330,7 @@
        "seed_drop": {
         "monster_id": 118,
         "chance_bp": {
-         "normal": 3000
+         "normal": 4500
         }
        }
       },
@@ -19340,8 +19340,8 @@
         "reward_type": "item",
         "item_key": "powerup_item_13",
         "chance_bp": 10000,
-        "min_count": 1,
-        "max_count": 2
+        "min_count": 3,
+        "max_count": 5
        }
       ],
       "x_origin": {
@@ -20266,7 +20266,7 @@
        "seed_drop": {
         "monster_id": 118,
         "chance_bp": {
-         "normal": 3000
+         "normal": 5000
         }
        }
       },
@@ -20276,8 +20276,8 @@
         "reward_type": "item",
         "item_key": "powerup_item_13",
         "chance_bp": 10000,
-        "min_count": 2,
-        "max_count": 4
+        "min_count": 5,
+        "max_count": 10
        }
       ],
       "x_origin": {
@@ -20704,7 +20704,7 @@
        "seed_drop": {
         "monster_id": 79,
         "chance_bp": {
-         "normal": 2000
+         "normal": 3500
         }
        }
       },
@@ -20714,8 +20714,8 @@
         "reward_type": "item",
         "item_key": "powerup_item_4",
         "chance_bp": 10000,
-        "min_count": 2,
-        "max_count": 3
+        "min_count": 5,
+        "max_count": 8
        }
       ],
       "x_origin": {
@@ -21332,7 +21332,7 @@
        "seed_drop": {
         "monster_id": 83,
         "chance_bp": {
-         "normal": 2500
+         "normal": 4000
         }
        }
       },
@@ -21342,8 +21342,8 @@
         "reward_type": "item",
         "item_key": "powerup_item_9",
         "chance_bp": 10000,
-        "min_count": 2,
-        "max_count": 3
+        "min_count": 5,
+        "max_count": 8
        }
       ],
       "x_origin": {
@@ -22114,7 +22114,7 @@
        "seed_drop": {
         "monster_id": 83,
         "chance_bp": {
-         "normal": 3000
+         "normal": 4500
         }
        }
       },
@@ -22124,8 +22124,8 @@
         "reward_type": "item",
         "item_key": "powerup_item_14",
         "chance_bp": 10000,
-        "min_count": 1,
-        "max_count": 2
+        "min_count": 3,
+        "max_count": 5
        }
       ],
       "x_origin": {
@@ -23050,7 +23050,7 @@
        "seed_drop": {
         "monster_id": 83,
         "chance_bp": {
-         "normal": 3000
+         "normal": 5000
         }
        }
       },
@@ -23060,8 +23060,8 @@
         "reward_type": "item",
         "item_key": "powerup_item_14",
         "chance_bp": 10000,
-        "min_count": 2,
-        "max_count": 4
+        "min_count": 5,
+        "max_count": 10
        }
       ],
       "x_origin": {
@@ -23159,7 +23159,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 165
            },
            {
             "key": "guild_asset",
@@ -23181,7 +23181,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 164
            },
            {
             "key": "guild_asset",
@@ -23203,7 +23203,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 164
            },
            {
             "key": "guild_asset",
@@ -23225,7 +23225,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 165
            },
            {
             "key": "guild_asset",
@@ -23249,7 +23249,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 164
            },
            {
             "key": "guild_asset",
@@ -23271,7 +23271,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 165
            },
            {
             "key": "guild_asset",
@@ -23293,7 +23293,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 164
            },
            {
             "key": "guild_asset",
@@ -23315,7 +23315,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 165
            },
            {
             "key": "guild_asset",
@@ -23337,7 +23337,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 164
            },
            {
             "key": "guild_asset",
@@ -23361,7 +23361,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 165
            },
            {
             "key": "guild_asset",
@@ -23383,7 +23383,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 164
            },
            {
             "key": "guild_asset",
@@ -23405,7 +23405,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 164
            },
            {
             "key": "guild_asset",
@@ -23427,7 +23427,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 164
            },
            {
             "key": "guild_asset",
@@ -23449,7 +23449,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 164
            },
            {
             "key": "guild_asset",
@@ -23471,7 +23471,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 66
+            "count": 164
            },
            {
             "key": "guild_asset",
@@ -23488,7 +23488,7 @@
        "seed_drop": {
         "monster_id": 78,
         "chance_bp": {
-         "normal": 2000
+         "normal": 3500
         }
        }
       },
@@ -23580,7 +23580,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 132
+            "count": 330
            },
            {
             "key": "guild_asset",
@@ -23602,7 +23602,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 131
+            "count": 328
            },
            {
             "key": "guild_asset",
@@ -23624,7 +23624,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 131
+            "count": 328
            },
            {
             "key": "guild_asset",
@@ -23646,7 +23646,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 132
+            "count": 330
            },
            {
             "key": "guild_asset",
@@ -23668,7 +23668,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 132
+            "count": 329
            },
            {
             "key": "guild_asset",
@@ -23690,7 +23690,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 131
+            "count": 328
            },
            {
             "key": "guild_asset",
@@ -23714,7 +23714,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 131
+            "count": 328
            },
            {
             "key": "guild_asset",
@@ -23736,7 +23736,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 132
+            "count": 330
            },
            {
             "key": "guild_asset",
@@ -23758,7 +23758,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 132
+            "count": 329
            },
            {
             "key": "guild_asset",
@@ -23780,7 +23780,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 132
+            "count": 330
            },
            {
             "key": "guild_asset",
@@ -23802,7 +23802,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 131
+            "count": 328
            },
            {
             "key": "guild_asset",
@@ -23824,7 +23824,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 131
+            "count": 328
            },
            {
             "key": "guild_asset",
@@ -23846,7 +23846,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 131
+            "count": 328
            },
            {
             "key": "guild_asset",
@@ -23868,7 +23868,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 131
+            "count": 328
            },
            {
             "key": "guild_asset",
@@ -23892,7 +23892,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 132
+            "count": 330
            },
            {
             "key": "guild_asset",
@@ -23914,7 +23914,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 132
+            "count": 329
            },
            {
             "key": "guild_asset",
@@ -23936,7 +23936,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 131
+            "count": 328
            },
            {
             "key": "guild_asset",
@@ -23958,7 +23958,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 132
+            "count": 329
            },
            {
             "key": "guild_asset",
@@ -23980,7 +23980,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 131
+            "count": 328
            },
            {
             "key": "guild_asset",
@@ -24002,7 +24002,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 131
+            "count": 328
            },
            {
             "key": "guild_asset",
@@ -24024,7 +24024,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 131
+            "count": 328
            },
            {
             "key": "guild_asset",
@@ -24046,7 +24046,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 131
+            "count": 328
            },
            {
             "key": "guild_asset",
@@ -24068,7 +24068,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 132
+            "count": 331
            },
            {
             "key": "guild_asset",
@@ -24090,7 +24090,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 132
+            "count": 329
            },
            {
             "key": "guild_asset",
@@ -24107,7 +24107,7 @@
        "seed_drop": {
         "monster_id": 118,
         "chance_bp": {
-         "normal": 2500
+         "normal": 4000
         }
        }
       },
@@ -24199,7 +24199,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 198
+            "count": 495
            },
            {
             "key": "guild_asset",
@@ -24221,7 +24221,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -24243,7 +24243,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -24265,7 +24265,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 198
+            "count": 495
            },
            {
             "key": "guild_asset",
@@ -24287,7 +24287,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 197
+            "count": 493
            },
            {
             "key": "guild_asset",
@@ -24309,7 +24309,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -24331,7 +24331,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 198
+            "count": 495
            },
            {
             "key": "guild_asset",
@@ -24353,7 +24353,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -24377,7 +24377,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -24399,7 +24399,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 198
+            "count": 495
            },
            {
             "key": "guild_asset",
@@ -24421,7 +24421,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 197
+            "count": 493
            },
            {
             "key": "guild_asset",
@@ -24443,7 +24443,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 198
+            "count": 495
            },
            {
             "key": "guild_asset",
@@ -24465,7 +24465,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -24487,7 +24487,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -24509,7 +24509,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -24531,7 +24531,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -24553,7 +24553,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -24575,7 +24575,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 197
+            "count": 493
            },
            {
             "key": "guild_asset",
@@ -24599,7 +24599,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 198
+            "count": 495
            },
            {
             "key": "guild_asset",
@@ -24621,7 +24621,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 197
+            "count": 493
            },
            {
             "key": "guild_asset",
@@ -24643,7 +24643,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -24665,7 +24665,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 197
+            "count": 493
            },
            {
             "key": "guild_asset",
@@ -24687,7 +24687,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -24709,7 +24709,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -24731,7 +24731,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -24753,7 +24753,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -24775,7 +24775,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 199
+            "count": 497
            },
            {
             "key": "guild_asset",
@@ -24797,7 +24797,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 197
+            "count": 493
            },
            {
             "key": "guild_asset",
@@ -24819,7 +24819,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 197
+            "count": 493
            },
            {
             "key": "guild_asset",
@@ -24841,7 +24841,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -24863,7 +24863,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 196
+            "count": 491
            },
            {
             "key": "guild_asset",
@@ -24880,7 +24880,7 @@
        "seed_drop": {
         "monster_id": 118,
         "chance_bp": {
-         "normal": 3000
+         "normal": 4500
         }
        }
       },
@@ -24972,7 +24972,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 264
+            "count": 660
            },
            {
             "key": "guild_asset",
@@ -24994,7 +24994,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -25016,7 +25016,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -25038,7 +25038,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 264
+            "count": 660
            },
            {
             "key": "guild_asset",
@@ -25060,7 +25060,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 263
+            "count": 658
            },
            {
             "key": "guild_asset",
@@ -25082,7 +25082,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -25104,7 +25104,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 264
+            "count": 660
            },
            {
             "key": "guild_asset",
@@ -25126,7 +25126,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -25148,7 +25148,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 264
+            "count": 660
            },
            {
             "key": "guild_asset",
@@ -25170,7 +25170,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -25194,7 +25194,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -25216,7 +25216,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 264
+            "count": 660
            },
            {
             "key": "guild_asset",
@@ -25238,7 +25238,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 263
+            "count": 658
            },
            {
             "key": "guild_asset",
@@ -25260,7 +25260,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 264
+            "count": 660
            },
            {
             "key": "guild_asset",
@@ -25282,7 +25282,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -25304,7 +25304,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -25326,7 +25326,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -25348,7 +25348,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -25370,7 +25370,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -25392,7 +25392,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 263
+            "count": 658
            },
            {
             "key": "guild_asset",
@@ -25414,7 +25414,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -25436,7 +25436,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -25460,7 +25460,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 264
+            "count": 660
            },
            {
             "key": "guild_asset",
@@ -25482,7 +25482,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 263
+            "count": 658
            },
            {
             "key": "guild_asset",
@@ -25504,7 +25504,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -25526,7 +25526,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 263
+            "count": 658
            },
            {
             "key": "guild_asset",
@@ -25548,7 +25548,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -25570,7 +25570,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -25592,7 +25592,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -25614,7 +25614,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -25636,7 +25636,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 265
+            "count": 662
            },
            {
             "key": "guild_asset",
@@ -25658,7 +25658,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 263
+            "count": 658
            },
            {
             "key": "guild_asset",
@@ -25680,7 +25680,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 263
+            "count": 658
            },
            {
             "key": "guild_asset",
@@ -25702,7 +25702,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -25724,7 +25724,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 262
+            "count": 655
            },
            {
             "key": "guild_asset",
@@ -25746,7 +25746,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 264
+            "count": 660
            },
            {
             "key": "guild_asset",
@@ -25768,7 +25768,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 263
+            "count": 658
            },
            {
             "key": "guild_asset",
@@ -25790,7 +25790,7 @@
           "rewards": [
            {
             "key": "gacha_point",
-            "count": 264
+            "count": 660
            },
            {
             "key": "guild_asset",
@@ -25807,7 +25807,7 @@
        "seed_drop": {
         "monster_id": 81,
         "chance_bp": {
-         "normal": 3000
+         "normal": 5000
         }
        }
       },

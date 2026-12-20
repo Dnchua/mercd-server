@@ -330,12 +330,25 @@ func seedSoloGuildTx(tx *sql.Tx, seq int, opponent bool) error {
 	return nil
 }
 
+// npcDefenseScale 为 NPC 防卫魔宠生成确定性体型字符串（1.250–1.600）。
+func npcDefenseScale(npcID string, slot int) string {
+	h := slot * 31
+	for i := 0; i < len(npcID); i++ {
+		h = h*17 + int(npcID[i])
+	}
+	if h < 0 {
+		h = -h
+	}
+	m := 1250 + (h % 351)
+	return fmt.Sprintf("%d.%03d", m/1000, m%1000)
+}
+
 // defenseSnapshotTx 目标公会防卫快照（真人成员 + NPC 成员合并；出战冻结用）。
 // NPC 防卫不带玩家魔宠实例：MonsterUUID 用 "npc:<npc_id>:<slot>" 合成，
 // 只用于战斗表现与快照，不进入任何玩家库存/资产链。
 func defenseSnapshotTx(tx *sql.Tx, guildID string) ([]cn35game.GWDefenseMonster, error) {
 	out := []cn35game.GWDefenseMonster{}
-	rows, err := tx.Query(`SELECT d.user_id,d.slot,d.monster_uuid,m.monster_id,m.level
+	rows, err := tx.Query(`SELECT d.user_id,d.slot,d.monster_uuid,m.monster_id,m.level,m.scale,m.real_scale
 		FROM cn35_guild_defense d
 		JOIN cn35_player_monsters m ON m.user_id=d.user_id AND m.uuid=d.monster_uuid
 		JOIN cn35_guild_members mem ON mem.user_id=d.user_id
@@ -345,10 +358,13 @@ func defenseSnapshotTx(tx *sql.Tx, guildID string) ([]cn35game.GWDefenseMonster,
 	}
 	for rows.Next() {
 		var d cn35game.GWDefenseMonster
-		if err = rows.Scan(&d.OwnerUserID, &d.Slot, &d.MonsterUUID, &d.MonsterID, &d.Level); err != nil {
+		var scale, realScale sql.NullString
+		if err = rows.Scan(&d.OwnerUserID, &d.Slot, &d.MonsterUUID, &d.MonsterID, &d.Level, &scale, &realScale); err != nil {
 			rows.Close()
 			return nil, err
 		}
+		d.Scale = nullStrPtr(scale)
+		d.RealScale = nullStrPtr(realScale)
 		d.GuildID = guildID
 		out = append(out, d)
 	}
@@ -369,6 +385,9 @@ func defenseSnapshotTx(tx *sql.Tx, guildID string) ([]cn35game.GWDefenseMonster,
 		}
 		d.OwnerUserID = npcID
 		d.MonsterUUID = fmt.Sprintf("npc:%s:%d", npcID, d.Slot)
+		sc := npcDefenseScale(npcID, d.Slot)
+		d.Scale = &sc
+		d.RealScale = &sc
 		d.GuildID = guildID
 		d.IsNPC = true
 		out = append(out, d)

@@ -12,6 +12,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"math"
 	"sort"
 	"strconv"
 	"strings"
@@ -975,8 +976,22 @@ func (s *Store) Invest(userID, typeID string, value int64, opKey string) (*cn35g
 }
 
 // DefenseOf /guilds/deck 读面。
+//
+// 读取当前玩家设定的防卫魔宠（保留真实 scale/real_scale/scale_limit/is_rare/
+// fusion_degrees/protected，避免编队页全员降级成 1.000）；若玩家本人尚未设防且
+// 身处单机 NPC 公会（普通成员无法编辑防卫卡组），则回退展示该 NPC 公会前 5 槽防卫，
+// 让加入 NPC 公会的玩家也能看到防卫编队并开启公会战演习。
 func (s *Store) DefenseOf(userID string) ([]cn35game.GWDefenseSlot, error) {
-	rows, err := s.db.Query(`SELECT d.slot,d.monster_uuid,m.monster_id,m.level,d.batch
+	withSize := s.monsterSizeColumns()
+	withFusion := s.monsterFusionColumn()
+	cols := `d.slot,d.monster_uuid,m.monster_id,m.level,d.batch,m.protected`
+	if withSize {
+		cols += `,m.scale,m.real_scale,m.scale_limit,m.is_rare`
+	}
+	if withFusion {
+		cols += `,m.fusion_degrees`
+	}
+	rows, err := s.db.Query(`SELECT `+cols+`
 		FROM cn35_guild_defense d JOIN cn35_player_monsters m
 		ON m.user_id=d.user_id AND m.uuid=d.monster_uuid
 		WHERE d.user_id=? ORDER BY d.slot`, userID)
@@ -987,15 +1002,78 @@ func (s *Store) DefenseOf(userID string) ([]cn35game.GWDefenseSlot, error) {
 	out := []cn35game.GWDefenseSlot{}
 	for rows.Next() {
 		var d cn35game.GWDefenseSlot
-		if err = rows.Scan(&d.Slot, &d.MonsterUUID, &d.MonsterID, &d.Level, &d.Batch); err != nil {
+		var prot int
+		var scale, realScale, scaleLimit sql.NullString
+		var isRare sql.NullInt64
+		dest := []any{&d.Slot, &d.MonsterUUID, &d.MonsterID, &d.Level, &d.Batch, &prot}
+		if withSize {
+			dest = append(dest, &scale, &realScale, &scaleLimit, &isRare)
+		}
+		if withFusion {
+			dest = append(dest, &d.FusionDegrees)
+		}
+		if err = rows.Scan(dest...); err != nil {
 			return nil, err
+		}
+		d.Protected = prot != 0
+		d.Scale = nullStrPtr(scale)
+		d.RealScale = nullStrPtr(realScale)
+		d.ScaleLimit = nullStrPtr(scaleLimit)
+		if isRare.Valid {
+			b := isRare.Int64 != 0
+			d.IsRare = &b
 		}
 		if d.Batch == 0 {
 			d.Batch = cn35game.MonsterBatch(d.MonsterID)
 		}
 		out = append(out, d)
 	}
-	return out, rows.Err()
+	if err = rows.Err(); err != nil {
+		return nil, err
+	}
+	if len(out) > 0 {
+		return out, nil
+	}
+	// 兜底：玩家未设防但身处 NPC 公会时，投影公会 NPC 防卫前 5 槽供展示与演习。
+	var gid, source string
+	if err := s.db.QueryRow(`SELECT g.guild_id, COALESCE(g.source,'player')
+		FROM cn35_guild_members m JOIN cn35_guilds g ON g.guild_id=m.guild_id
+		WHERE m.user_id=?`, userID).Scan(&gid, &source); err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return out, nil
+		}
+		return nil, err
+	}
+	if source != "npc" {
+		return out, nil
+	}
+	npcRows, err := s.db.Query(`SELECT n.npc_id, COALESCE(i.name,''), n.slot, n.monster_id, n.level
+		FROM cn35_guild_npc_defense n
+		LEFT JOIN cn35_npc_identities i ON i.npc_id=n.npc_id
+		WHERE n.guild_id=? ORDER BY n.npc_id, n.slot LIMIT 5`, gid)
+	if err != nil {
+		return nil, err
+	}
+	defer npcRows.Close()
+	for npcRows.Next() {
+		var npcID, npcName string
+		var origSlot, mid, lvl int
+		if err = npcRows.Scan(&npcID, &npcName, &origSlot, &mid, &lvl); err != nil {
+			return nil, err
+		}
+		sc := npcDefenseScale(npcID, origSlot)
+		out = append(out, cn35game.GWDefenseSlot{
+			Slot:        len(out),
+			MonsterUUID: fmt.Sprintf("npc:%s:%d", npcID, origSlot),
+			MonsterID:   mid,
+			Level:       lvl,
+			Batch:       cn35game.MonsterBatch(mid),
+			Scale:       &sc,
+			RealScale:   &sc,
+			OwnerName:   npcName,
+		})
+	}
+	return out, npcRows.Err()
 }
 
 // DefenseSnapshot 目标公会全在籍成员防卫快照（真人 + NPC 合并；出战冻结用）。
@@ -1364,9 +1442,13 @@ func (s *Store) ensureGWSessionTx(tx *sql.Tx, guildID string, local time.Time) (
 }
 
 // GWState 先结算，再匹配；窗外保留最近场次结果。
+//
+// SeedPowerup 口径（对齐原服 1.mlk /battles/pray 与 GuildTop.cs:530-536）：
+// 库列 cn35_gw_participants.seed_powerup_rate 存小数比率（0.0、0.02、0.04…），
+// 对外读面投影为百分比数值（0、2、4…），供客户端渲染「防御+{2}%」。
 func (s *Store) GWState(userID string, now time.Time) (*cn35game.GWView, error) {
 	local := now.In(guildLoc)
-	view := &cn35game.GWView{FieldIndex: cn35game.GuildActableFieldIndex(local), SeedPowerup: 1}
+	view := &cn35game.GWView{FieldIndex: cn35game.GuildActableFieldIndex(local), SeedPowerup: 0}
 	err := s.withTx(func(tx *sql.Tx) error {
 		if err := s.settleDueSessionsTx(tx, now); err != nil {
 			return err
@@ -1400,10 +1482,11 @@ func (s *Store) GWState(userID string, now time.Time) (*cn35game.GWView, error) 
 		}
 		view.Session = sess
 		view.Actable = sess.Status == "open" && sess.DateKey == local.Format("2006-01-02") && sess.FieldIndex == view.FieldIndex
-		if err := tx.QueryRow(`SELECT initial_sp,seed_powerup_rate,help_count,pray_count FROM cn35_gw_participants WHERE session_id=? AND guild_id=?`, sess.SessionID, gid).Scan(&view.Power, &view.SeedPowerup, &view.HelpCount, &view.PrayCount); err != nil {
+		var rawRate float64
+		if err := tx.QueryRow(`SELECT initial_sp,seed_powerup_rate,help_count,pray_count FROM cn35_gw_participants WHERE session_id=? AND guild_id=?`, sess.SessionID, gid).Scan(&view.Power, &rawRate, &view.HelpCount, &view.PrayCount); err != nil {
 			return err
 		}
-		view.SeedPowerup += 1
+		view.SeedPowerup = math.Round(rawRate*1000) / 10
 		pr, err := tx.Query(`SELECT p.guild_id,g.name,p.color,g.rank_id,p.gp,p.rank_in_group
    FROM cn35_gw_participants p JOIN cn35_guilds g ON g.guild_id=p.guild_id
    WHERE p.session_id=? ORDER BY p.gp DESC,p.guild_id`, sess.SessionID)
@@ -1633,7 +1716,7 @@ func (s *Store) GWAttackOpen(userID, targetGuildID string, extraTargets []string
 			}
 			effects := cn35game.GWEffects{
 				Version:       2,
-				InitialSP:     500 + sp,
+				InitialSP:     cn35game.BattleMinInitialPower + sp,
 				UnitHP:        1,
 				UnitAT:        1,
 				UnitToughness: 1,

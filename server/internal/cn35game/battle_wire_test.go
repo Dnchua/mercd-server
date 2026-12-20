@@ -21,8 +21,9 @@ import (
 )
 
 // battleServer 装配战斗链全依赖（真实 SQLite + catalog + 战斗写面）。
+// seed=1 首次 Intn(10000)=8081 >= 5000（即使 very_hard 5000bp 也不掉），保证不测掉落路径时确定化。
 func battleServer(t *testing.T, stateDir string) (*httptest.Server, *cn35store.Store) {
-	return battleServerSeed(t, stateDir, 0)
+	return battleServerSeed(t, stateDir, 1)
 }
 
 // battleServerSeed 同 battleServer，可指定战斗摇奖 rand 源 seed
@@ -56,7 +57,7 @@ func battleServerTZ(t *testing.T, stateDir string, randSeed int64, tz cn35game.B
 		Catalog:    cat,
 		ServerHost: "127.0.0.1:18091",
 		AssetsDir:  filepath.Join("..", "..", "assets", "cn350"),
-		// 固定 seed：剧情 seed 掉落（seed0 首次 Intn(10000)=3274 ≥ 200 不掉）
+		// 固定 seed：剧情 seed 掉落（seed=1 首次 Intn(10000)=8081 ≥ 5000 不掉）
 		// 与随机背景确定化，避免回放测试随概率抖动。
 		BattleRand:     mathrand.New(mathrand.NewSource(randSeed)),
 		BattleTimezone: tz,
@@ -787,5 +788,37 @@ func TestBossAppearMarkerNoRewards(t *testing.T) {
 	}
 	if !foundGold {
 		t.Fatalf("难度固定金币奖励应落在 Boss 怪位: %v", bossEntry)
+	}
+}
+
+// TestBattleWireAPToBPAndInitialSP 验证主线战斗线层：
+//   - execute 下发 quest.initial_power >= 25000（开局满士气）；
+//   - /quests/use_ap 扣除 AP 同时按 1 AP → 5 BP 恢复个人 BP 并在响应 user.bp 中立即可见。
+func TestBattleWireAPToBPAndInitialSP(t *testing.T) {
+	ts, st := battleServer(t, t.TempDir())
+	defer ts.Close()
+	defer st.Close()
+	uid, sk, s0, s1 := establishSession(t, ts.URL, "dev-b-apbp-sp")
+	seedBattleUnits(t, st, uid)
+	if _, err := st.DB().Exec(`UPDATE cn35_player_profiles SET max_ap=100,ap=50,max_bp=200,bp=100 WHERE user_id=?`, uid); err != nil {
+		t.Fatal(err)
+	}
+
+	doc := gameJSON(t, ts.URL, "/quests/execute/1.json", uid, sk, s0, s1,
+		"mode=quest&id=1&difficulty_id=normal&party_id=001&unit_ids=336,348&page_message=name%3DQuestSelect", "_method=GET")
+	q := doc["quest"].(map[string]any)
+	if gotSP := int(q["initial_power"].(float64)); gotSP < cn35game.BattleMinInitialPower {
+		t.Fatalf("story quest initial_power = %d, want >= %d", gotSP, cn35game.BattleMinInitialPower)
+	}
+	useAP := int(q["use_ap"].(float64))
+	if useAP <= 0 {
+		t.Fatalf("use_ap = %d", useAP)
+	}
+	bid := strings.SplitN(doc["ap_use_url"].(string), "bid=", 2)[1]
+	paid := gameJSON(t, ts.URL, "/quests/use_ap", uid, sk, s0, s1, "bid="+bid, "_method=GET")
+	u := paid["data"].(map[string]any)["user"].(map[string]any)
+	wantBP := 100 + useAP*cn35game.BattleAPToBPRate
+	if gotBP := int(u["bp"].(float64)); gotBP != wantBP {
+		t.Fatalf("use_ap 后 user.bp = %d, want %d (useAP=%d × 5)", gotBP, wantBP, useAP)
 	}
 }

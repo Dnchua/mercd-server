@@ -853,6 +853,136 @@ func (s *Store) DropActiveConfigGoods(author, note string, keys ...string) (int6
 	return version, digest, found, nil
 }
 
+// boostedResourceDrops0059 返回 0059 迁移对常驻素材本/金币本的目标掉落表。
+// 非 mat_*/gold_* 关卡返回 nil, false（保持原快照不变）。
+func boostedResourceDrops0059(questKey string) ([]cn35game.ResourceDrop, bool) {
+	switch questKey {
+	case "gold_1":
+		return []cn35game.ResourceDrop{{Seq: 1, RewardType: "gacha_point", ChanceBP: 10000, MinCount: 1500, MaxCount: 1500}}, true
+	case "gold_2":
+		return []cn35game.ResourceDrop{{Seq: 1, RewardType: "gacha_point", ChanceBP: 10000, MinCount: 6000, MaxCount: 6000}}, true
+	case "gold_3":
+		return []cn35game.ResourceDrop{{Seq: 1, RewardType: "gacha_point", ChanceBP: 10000, MinCount: 18000, MaxCount: 18000}}, true
+	case "gold_4":
+		return []cn35game.ResourceDrop{{Seq: 1, RewardType: "gacha_point", ChanceBP: 10000, MinCount: 45000, MaxCount: 45000}}, true
+	}
+	if !strings.HasPrefix(questKey, "mat_") {
+		return nil, false
+	}
+	parts := strings.Split(questKey, "_")
+	if len(parts) != 3 {
+		return nil, false
+	}
+	elemIdx := map[string]int{"fire": 1, "aqua": 2, "wind": 3, "light": 4, "dark": 5}[parts[1]]
+	if elemIdx == 0 {
+		return nil, false
+	}
+	seedKey := fmt.Sprintf("powerup_item_%d", elemIdx)
+	budKey := fmt.Sprintf("powerup_item_%d", elemIdx+5)
+	flowerKey := fmt.Sprintf("powerup_item_%d", elemIdx+10)
+	switch parts[2] {
+	case "1":
+		return []cn35game.ResourceDrop{
+			{Seq: 1, RewardType: "item", ItemKey: seedKey, ChanceBP: 10000, MinCount: 5, MaxCount: 8},
+			{Seq: 2, RewardType: "item", ItemKey: budKey, ChanceBP: 6500, MinCount: 1, MaxCount: 1},
+		}, true
+	case "2":
+		return []cn35game.ResourceDrop{
+			{Seq: 1, RewardType: "item", ItemKey: seedKey, ChanceBP: 10000, MinCount: 8, MaxCount: 10},
+			{Seq: 2, RewardType: "item", ItemKey: budKey, ChanceBP: 10000, MinCount: 2, MaxCount: 3},
+			{Seq: 3, RewardType: "item", ItemKey: flowerKey, ChanceBP: 2500, MinCount: 1, MaxCount: 1},
+		}, true
+	case "3":
+		return []cn35game.ResourceDrop{
+			{Seq: 1, RewardType: "item", ItemKey: seedKey, ChanceBP: 10000, MinCount: 10, MaxCount: 15},
+			{Seq: 2, RewardType: "item", ItemKey: budKey, ChanceBP: 10000, MinCount: 5, MaxCount: 8},
+			{Seq: 3, RewardType: "item", ItemKey: flowerKey, ChanceBP: 10000, MinCount: 1, MaxCount: 1},
+		}, true
+	case "4":
+		return []cn35game.ResourceDrop{
+			{Seq: 1, RewardType: "item", ItemKey: seedKey, ChanceBP: 10000, MinCount: 15, MaxCount: 20},
+			{Seq: 2, RewardType: "item", ItemKey: budKey, ChanceBP: 10000, MinCount: 8, MaxCount: 10},
+			{Seq: 3, RewardType: "item", ItemKey: flowerKey, ChanceBP: 10000, MinCount: 3, MaxCount: 5},
+		}, true
+	default:
+		return nil, false
+	}
+}
+
+func resourceDropsEqual(a, b []cn35game.ResourceDrop) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := range a {
+		if a[i] != b[i] {
+			return false
+		}
+	}
+	return true
+}
+
+// UpgradeActiveResourceDropsAndSP 对已发布存量快照一次性套用 0059 素材/金币本掉落上调
+// 与资源副本初始 SP 保底（>= BattleMinInitialPower），并作为新不可变版本生效；
+// 不经过管理员草稿校验，避免未完成草稿阻断升级启动。
+func (s *Store) UpgradeActiveResourceDropsAndSP(author, note string) (int64, string, bool, error) {
+	var version int64
+	var digest string
+	changed := false
+	err := s.withTx(func(tx *sql.Tx) error {
+		cfg, err := activeResourceConfigTx(tx)
+		if err != nil || cfg == nil {
+			return err
+		}
+		quests := make([]cn35game.ResourceQuestDraft, len(cfg.Quests))
+		copy(quests, cfg.Quests)
+		for i := range quests {
+			if quests[i].InitialPower < cn35game.BattleMinInitialPower {
+				quests[i].InitialPower = cn35game.BattleMinInitialPower
+				changed = true
+			}
+			if wantDrops, ok := boostedResourceDrops0059(quests[i].QuestKey); ok {
+				if !resourceDropsEqual(quests[i].Drops, wantDrops) {
+					quests[i].Drops = wantDrops
+					changed = true
+				}
+			}
+		}
+		if !changed {
+			return nil
+		}
+		body, err := json.Marshal(resourceSnapshot{Quests: quests, Goods: cfg.Goods})
+		if err != nil {
+			return err
+		}
+		sum := sha256.Sum256(body)
+		digest = hex.EncodeToString(sum[:])
+		ctx := context.Background()
+		if err := tx.QueryRowContext(ctx,
+			`SELECT COALESCE(MAX(version),0)+1 FROM cn35_resource_config_versions`).
+			Scan(&version); err != nil {
+			return err
+		}
+		if _, err := tx.ExecContext(ctx, `INSERT INTO cn35_resource_config_versions
+			(version,snapshot_json,sha256,author,note,created_at) VALUES (?,?,?,?,?,?)`,
+			version, string(body), digest, author, note, nowUTC()); err != nil {
+			return err
+		}
+		if _, err := tx.ExecContext(ctx, `INSERT INTO cn35_resource_config_release
+			(id,version,updated_at) VALUES (1,?,?)
+			ON CONFLICT(id) DO UPDATE SET version=excluded.version,updated_at=excluded.updated_at`,
+			version, nowUTC()); err != nil {
+			return err
+		}
+		return auditTx(tx, author, "resource.upgrade_0059",
+			fmt.Sprintf("version=%d", version),
+			fmt.Sprintf(`{"sha256":%q,"note":%q}`, digest, note))
+	})
+	if err != nil {
+		return 0, "", false, err
+	}
+	return version, digest, changed, nil
+}
+
 // ActivateResourceVersion 见 cn35game.ResourceAdminStore。
 func (s *Store) ActivateResourceVersion(version int64, actor, note string) error {
 	return s.withTx(func(tx *sql.Tx) error {

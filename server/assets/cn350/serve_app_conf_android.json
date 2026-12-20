@@ -32817,7 +32817,7 @@
             "activity_icon": "monster/monster_square_861",
             "activity_name": "「暴走魔宠活动！」",
             "activity_desc": "穆西穆 出现！",
-            "activity_time": "9月21日 10:00结束"
+            "activity_time": "常驻开放"
           },
           "banner_raid_info": {
             "asset_name": "common/banner_event_s_170914",
@@ -32830,10 +32830,11 @@
             "activity_icon": "monster/monster_square_861",
             "activity_name": "「暴走魔宠活动说明！」",
             "activity_desc": "查看暴走规则与击退奖励",
-            "activity_time": "9月21日 10:00结束"
+            "activity_time": "常驻开放"
           },
           "banner_raid_pt": {
             "asset_name": "common/bnr_raidboss_exchange_170914",
+            "big_assetname": "common/bnr_raidboss_exchange_170914",
             "OnClick": {
               "method": "ShowPage",
               "message": "name=ShowRaidPtExchange2&method=Stack",
@@ -32841,8 +32842,8 @@
             },
             "activity_icon": "common/activity_icon",
             "activity_name": "击退pt交换所",
-            "activity_desc": "暴走魔宠击退pt交换所",
-            "activity_time": "9月24日24:00结束 "
+            "activity_desc": "暴走魔宠击退pt交换所（徽章/金币/素材/招募信笺）",
+            "activity_time": "常驻开放"
           },
           "banner_collection": {
             "big_assetname": "common/banner_event_170126",

@@ -663,7 +663,8 @@ func guildDeckHandler(dep Deps) httpapi.Handler {
 		if err != nil {
 			return nil, err
 		}
-		deck, err := guildDefenseDeckDoc(dep, slots)
+		ownerName := guildUserDisplayName(dep, req.UserID)
+		deck, err := guildDefenseDeckDoc(dep, slots, ownerName)
 		if err != nil {
 			return nil, err
 		}
@@ -671,38 +672,64 @@ func guildDeckHandler(dep Deps) httpapi.Handler {
 			"cn35": true, "uid": req.UserID, "endpoint": "guilds_deck",
 			"slots": len(slots),
 		}
+		lastEdit := ""
+		if len(slots) > 0 {
+			lastEdit = ownerName
+			if slots[0].OwnerName != "" {
+				lastEdit = slots[0].OwnerName
+			}
+		}
 		return cn35wire.MarshalJSON(map[string]any{
 			"data": map[string]any{
 				"guild_deck":      deck,
-				"guild_deck_data": guildDeckDataDoc(),
-				// my_shared_monsters：协力战共用魔宠槽（原服 /guilds/deck 有该键，
-				// 协力战未恢复，下空对象而非缺键——契约 want:"object"）。
+				"guild_deck_data": guildDeckDataDoc(lastEdit),
+				// my_shared_monsters：原服成员共享 2 格占位；本项目备选池直取
+				// 玩家全量魔宠，避免单人最多提供 2 只导致无法满编训练机。
 				"my_shared_monsters": map[string]any{},
 			},
 		})
 	})
 }
 
+// guildUserDisplayName 取当前账号展示名（供防卫编队 owner_name/last_edit_name 使用）。
+func guildUserDisplayName(dep Deps, userID string) string {
+	if dep.Accounts == nil {
+		return ""
+	}
+	snap, err := dep.Accounts.Snapshot(userID)
+	if err != nil || snap == nil {
+		return ""
+	}
+	name, _ := snap.User["name"].(string)
+	return name
+}
+
 // guildDeckDataDoc guild_deck_data 旁路文档：powerup_rate[5] 槽位倍率与
 // last_edit_name 为客户端 GuildDeckListParts 必读键，缺失抛
-// ArgumentOutOfRangeException 致编队页空白。倍率与槽位加成待数值下发，
-// 占位全 1.0。
-func guildDeckDataDoc() map[string]any {
+// ArgumentOutOfRangeException 致编队页空白。按原服 1.mlk 实证下发
+// [1.0, 1.2, 1.4, 1.6, 1.8]。
+func guildDeckDataDoc(lastEditName string) map[string]any {
+	rates := make([]any, len(GuildRules.DefenseSlotRates))
+	for i, r := range GuildRules.DefenseSlotRates {
+		rates[i] = r
+	}
 	return map[string]any{
-		"powerup_rate":   []any{1.0, 1.0, 1.0, 1.0, 1.0},
-		"last_edit_name": "",
+		"powerup_rate":   rates,
+		"last_edit_name": lastEditName,
 	}
 }
 
 // guildDefenseSlotDoc 防卫槽位行：展示字段同 guild_monsters 魔宠行（名称/
-// 属性/数值/贴图），否则已设防槽显示属性 0、无图标。
-func guildDefenseSlotDoc(dep Deps, s GWDefenseSlot) (map[string]any, error) {
+// 属性/真实体型与面板/贴图），否则已设防槽显示属性 0、无图标或体型降级 1.000。
+func guildDefenseSlotDoc(dep Deps, s GWDefenseSlot, defaultOwner string) (map[string]any, error) {
 	m, err := dep.Catalog.Monster(s.MonsterID)
 	if err != nil {
 		return nil, fmt.Errorf("防卫魔宠模板缺失 %d: %w", s.MonsterID, err)
 	}
 	doc, err := buildMonsterDoc(MonsterRecord{
 		UUID: s.MonsterUUID, MonsterID: s.MonsterID, Level: s.Level,
+		Scale: s.Scale, RealScale: s.RealScale, ScaleLimit: s.ScaleLimit,
+		IsRare: s.IsRare, FusionDegrees: s.FusionDegrees, Protected: s.Protected,
 	}, m)
 	if err != nil {
 		return nil, err
@@ -712,14 +739,21 @@ func guildDefenseSlotDoc(dep Deps, s GWDefenseSlot) (map[string]any, error) {
 	} else {
 		doc["batch"] = MonsterBatch(s.MonsterID)
 	}
+	owner := s.OwnerName
+	if owner == "" {
+		owner = defaultOwner
+	}
+	if owner != "" {
+		doc["owner_name"] = owner
+	}
 	return doc, nil
 }
 
 // guildDefenseDeckDoc 防卫卡组文档（5 槽 map）。
-func guildDefenseDeckDoc(dep Deps, slots []GWDefenseSlot) (map[string]any, error) {
+func guildDefenseDeckDoc(dep Deps, slots []GWDefenseSlot, defaultOwner string) (map[string]any, error) {
 	deck := map[string]any{}
 	for _, s := range slots {
-		doc, err := guildDefenseSlotDoc(dep, s)
+		doc, err := guildDefenseSlotDoc(dep, s, defaultOwner)
 		if err != nil {
 			return nil, err
 		}
@@ -729,13 +763,15 @@ func guildDefenseDeckDoc(dep Deps, slots []GWDefenseSlot) (map[string]any, error
 }
 
 // guildMonstersHandler GET /guilds/monsters：可选防卫魔宠列表（账号魔宠
-// 全量，客户端按 guild_deck 已选 uuid 及非负 batch 排除；普通魔宠 batch=-1）。
+// 全量，不走原服每人限分享 2 只的共享池，保证单人可编满 5 槽防卫卡组与训练机；
+// 客户端按 guild_deck 已选 uuid 及非负 batch 排除；普通魔宠 batch=-1）。
 func guildMonstersHandler(dep Deps) httpapi.Handler {
 	return gameHandler(dep, func(c *httpapi.Ctx, req *cn35wire.GameRequest) ([]byte, error) {
 		records, err := dep.Inventory.Monsters(req.UserID)
 		if err != nil {
 			return nil, err
 		}
+		ownerName := guildUserDisplayName(dep, req.UserID)
 		list := []any{}
 		for _, r := range records {
 			m, merr := dep.Catalog.Monster(r.MonsterID)
@@ -746,6 +782,9 @@ func guildMonstersHandler(dep Deps) httpapi.Handler {
 			if derr != nil {
 				return nil, derr
 			}
+			if ownerName != "" {
+				doc["owner_name"] = ownerName
+			}
 			list = append(list, doc)
 		}
 		// /guilds/monsters 原服同时下发已设防卡组（客户端编队页据此排除已选、
@@ -754,9 +793,16 @@ func guildMonstersHandler(dep Deps) httpapi.Handler {
 		if serr != nil {
 			return nil, serr
 		}
-		deck, derr := guildDefenseDeckDoc(dep, slots)
+		deck, derr := guildDefenseDeckDoc(dep, slots, ownerName)
 		if derr != nil {
 			return nil, derr
+		}
+		lastEdit := ""
+		if len(slots) > 0 {
+			lastEdit = ownerName
+			if slots[0].OwnerName != "" {
+				lastEdit = slots[0].OwnerName
+			}
 		}
 		c.Decoded = map[string]any{
 			"cn35": true, "uid": req.UserID, "endpoint": "guilds_monsters",
@@ -766,7 +812,7 @@ func guildMonstersHandler(dep Deps) httpapi.Handler {
 			"data": map[string]any{
 				"guild_monsters":  list,
 				"guild_deck":      deck,
-				"guild_deck_data": guildDeckDataDoc(),
+				"guild_deck_data": guildDeckDataDoc(lastEdit),
 			},
 		})
 	})
@@ -1396,12 +1442,13 @@ func guildSetDefenseHandler(dep Deps) httpapi.Handler {
 		if err != nil {
 			return nil, err
 		}
-		deck, err := guildDefenseDeckDoc(dep, slots)
+		ownerName := guildUserDisplayName(dep, req.UserID)
+		deck, err := guildDefenseDeckDoc(dep, slots, ownerName)
 		if err != nil {
 			return nil, err
 		}
 		return cn35wire.MarshalJSON(map[string]any{
-			"data": map[string]any{"guild_deck": deck, "guild_deck_data": guildDeckDataDoc()},
+			"data": map[string]any{"guild_deck": deck, "guild_deck_data": guildDeckDataDoc(ownerName)},
 		})
 	})
 }
@@ -1417,12 +1464,17 @@ func guildRemoveDefenseHandler(dep Deps) httpapi.Handler {
 		if err != nil {
 			return nil, err
 		}
-		deck, err := guildDefenseDeckDoc(dep, slots)
+		ownerName := guildUserDisplayName(dep, req.UserID)
+		deck, err := guildDefenseDeckDoc(dep, slots, ownerName)
 		if err != nil {
 			return nil, err
 		}
+		lastEdit := ""
+		if len(slots) > 0 {
+			lastEdit = ownerName
+		}
 		return cn35wire.MarshalJSON(map[string]any{
-			"data": map[string]any{"guild_deck": deck, "guild_deck_data": guildDeckDataDoc()},
+			"data": map[string]any{"guild_deck": deck, "guild_deck_data": guildDeckDataDoc(lastEdit)},
 		})
 	})
 }

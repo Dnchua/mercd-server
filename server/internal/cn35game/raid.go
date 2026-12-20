@@ -180,7 +180,7 @@ type RaidLvReward struct {
 // RaidPtShopGood 击退 pt 交换所商品条目（reconstruction）。
 type RaidPtShopGood struct {
 	SlotID        string
-	RewardKind    string // monster | item | gacha_point
+	RewardKind    string // monster | item | gacha_point | medal | coin | guild_asset
 	RewardKey     string
 	MonsterID     int
 	UnitAmount    int
@@ -350,7 +350,9 @@ func RaidLvBonusCatalog(bossMonsterID int, bossName string) []RaidLvReward {
 	}
 }
 
-// RaidPtShopCatalog 击退 pt 交换所商品表（8 项商品，wire 层两两成行按 _0/_1 下发）。
+// RaidPtShopCatalog 击退 pt 交换所商品表（26 项商品，wire 层两两成行按 _0/_1 下发，共 13 行无空槽）。
+// 参考日服（Gamerch/Yugalab）与国服暴走活动「撃退pt交換所」经典清单，保留既有 slot_1..slot_8 键位兼容，
+// 补齐徽章、大额金币、公会资材、钻石、能力互换石、五属性花/花蕾及 ★3~★5 招募信笺（レターピース）。
 func RaidPtShopCatalog(bossMonsterID int, bossName string) []RaidPtShopGood {
 	if bossMonsterID <= 0 {
 		bossMonsterID = RaidDefaultBossID
@@ -361,13 +363,31 @@ func RaidPtShopCatalog(bossMonsterID int, bossName string) []RaidPtShopGood {
 	bossIcon := fmt.Sprintf("monster/monster_square_%d", bossMonsterID)
 	return []RaidPtShopGood{
 		{SlotID: "slot_1", RewardKind: "monster", MonsterID: bossMonsterID, UnitAmount: 1, Name: bossName, Price: 500, Limit: 5, IconAssetName: bossIcon},
-		{SlotID: "slot_2", RewardKind: "item", RewardKey: "ap_potion", UnitAmount: 1, Name: "元气之水", Price: 100, Limit: 10, IconAssetName: "common_icon/item_67"},
-		{SlotID: "slot_3", RewardKind: "item", RewardKey: "awakening_book_2", UnitAmount: 1, Name: "二星觉醒书", Price: 300, Limit: 5, IconAssetName: "common_icon/item_1"},
-		{SlotID: "slot_4", RewardKind: "item", RewardKey: "awakening_book_3", UnitAmount: 1, Name: "三星觉醒书", Price: 800, Limit: 3, IconAssetName: "common_icon/item_2"},
-		{SlotID: "slot_5", RewardKind: "item", RewardKey: "awakening_book_4", UnitAmount: 1, Name: "四星觉醒书", Price: 2000, Limit: 2, IconAssetName: "common_icon/item_3"},
-		{SlotID: "slot_6", RewardKind: "item", RewardKey: "awakening_book_5", UnitAmount: 1, Name: "五星觉醒书", Price: 5000, Limit: 1, IconAssetName: "common_icon/item_4"},
-		{SlotID: "slot_7", RewardKind: "item", RewardKey: "powerup_item_14", UnitAmount: 1, Name: "光之花", Price: 150, Limit: 10, IconAssetName: "common_icon/powerup_item_14"},
-		{SlotID: "slot_8", RewardKind: "gacha_point", RewardKey: "gacha_point", UnitAmount: 10000, Name: "金币 ×10,000", Price: 50, Limit: 50, IconAssetName: "common_icon/gold"},
+		{SlotID: "slot_2", RewardKind: "item", RewardKey: "ap_potion", UnitAmount: 1, Name: "元气之水", Price: 100, Limit: 20, IconAssetName: "common_icon/item_67"},
+		{SlotID: "slot_3", RewardKind: "item", RewardKey: "awakening_book_2", UnitAmount: 1, Name: "二星觉醒书", Price: 300, Limit: 10, IconAssetName: "common_icon/item_1"},
+		{SlotID: "slot_4", RewardKind: "item", RewardKey: "awakening_book_3", UnitAmount: 1, Name: "三星觉醒书", Price: 800, Limit: 5, IconAssetName: "common_icon/item_2"},
+		{SlotID: "slot_5", RewardKind: "item", RewardKey: "awakening_book_4", UnitAmount: 1, Name: "四星觉醒书", Price: 2000, Limit: 3, IconAssetName: "common_icon/item_3"},
+		{SlotID: "slot_6", RewardKind: "item", RewardKey: "awakening_book_5", UnitAmount: 1, Name: "五星觉醒书", Price: 5000, Limit: 2, IconAssetName: "common_icon/item_4"},
+		{SlotID: "slot_7", RewardKind: "item", RewardKey: "powerup_item_14", UnitAmount: 5, Name: "光之花 ×5", Price: 150, Limit: 20, IconAssetName: "common_icon/powerup_item_14"},
+		{SlotID: "slot_8", RewardKind: "gacha_point", RewardKey: "gacha_point", UnitAmount: 10000, Name: "金币 ×10,000", Price: 50, Limit: 100, IconAssetName: "common_icon/gold"},
+		{SlotID: "slot_9", RewardKind: "medal", RewardKey: "medal", UnitAmount: 50, Name: "徽章 ×50", Price: 200, Limit: 20, IconAssetName: "common_icon/medal"},
+		{SlotID: "slot_10", RewardKind: "medal", RewardKey: "medal", UnitAmount: 200, Name: "徽章 ×200", Price: 750, Limit: 10, IconAssetName: "common_icon/medal"},
+		{SlotID: "slot_11", RewardKind: "gacha_point", RewardKey: "gacha_point", UnitAmount: 100000, Name: "金币 ×100,000", Price: 450, Limit: 50, IconAssetName: "common_icon/gold"},
+		{SlotID: "slot_12", RewardKind: "guild_asset", RewardKey: "guild_asset", UnitAmount: 5000, Name: "公会资材 ×5,000", Price: 80, Limit: 50, IconAssetName: "common_icon/material"},
+		{SlotID: "slot_13", RewardKind: "coin", RewardKey: "coin", UnitAmount: 1, Name: "钻石 ×1", Price: 1000, Limit: 10, IconAssetName: "common_icon/diamond"},
+		{SlotID: "slot_14", RewardKind: "item", RewardKey: "power_stone", UnitAmount: 1, Name: "能力互换石", Price: 1200, Limit: 5, IconAssetName: "common_icon/item_200016"},
+		{SlotID: "slot_15", RewardKind: "item", RewardKey: "powerup_item_11", UnitAmount: 5, Name: "火之花 ×5", Price: 150, Limit: 20, IconAssetName: "common_icon/powerup_item_11"},
+		{SlotID: "slot_16", RewardKind: "item", RewardKey: "powerup_item_12", UnitAmount: 5, Name: "水之花 ×5", Price: 150, Limit: 20, IconAssetName: "common_icon/powerup_item_12"},
+		{SlotID: "slot_17", RewardKind: "item", RewardKey: "powerup_item_13", UnitAmount: 5, Name: "风之花 ×5", Price: 150, Limit: 20, IconAssetName: "common_icon/powerup_item_13"},
+		{SlotID: "slot_18", RewardKind: "item", RewardKey: "powerup_item_15", UnitAmount: 5, Name: "暗之花 ×5", Price: 150, Limit: 20, IconAssetName: "common_icon/powerup_item_15"},
+		{SlotID: "slot_19", RewardKind: "item", RewardKey: "powerup_item_6", UnitAmount: 10, Name: "火之花蕾 ×10", Price: 100, Limit: 20, IconAssetName: "common_icon/powerup_item_6"},
+		{SlotID: "slot_20", RewardKind: "item", RewardKey: "powerup_item_7", UnitAmount: 10, Name: "水之花蕾 ×10", Price: 100, Limit: 20, IconAssetName: "common_icon/powerup_item_7"},
+		{SlotID: "slot_21", RewardKind: "item", RewardKey: "powerup_item_8", UnitAmount: 10, Name: "风之花蕾 ×10", Price: 100, Limit: 20, IconAssetName: "common_icon/powerup_item_8"},
+		{SlotID: "slot_22", RewardKind: "item", RewardKey: "powerup_item_9", UnitAmount: 10, Name: "光之花蕾 ×10", Price: 100, Limit: 20, IconAssetName: "common_icon/powerup_item_9"},
+		{SlotID: "slot_23", RewardKind: "item", RewardKey: "powerup_item_10", UnitAmount: 10, Name: "暗之花蕾 ×10", Price: 100, Limit: 20, IconAssetName: "common_icon/powerup_item_10"},
+		{SlotID: "slot_24", RewardKind: "item", RewardKey: "gacha_ticket_11", UnitAmount: 1, Name: "★3 招募信笺", Price: 500, Limit: 5, IconAssetName: "common_icon/gacha_ticket_11"},
+		{SlotID: "slot_25", RewardKind: "item", RewardKey: "gacha_ticket_12", UnitAmount: 1, Name: "★4 招募信笺", Price: 1500, Limit: 5, IconAssetName: "common_icon/gacha_ticket_12"},
+		{SlotID: "slot_26", RewardKind: "item", RewardKey: "gacha_ticket_13", UnitAmount: 1, Name: "★5 招募信笺", Price: 4000, Limit: 5, IconAssetName: "common_icon/gacha_ticket_13"},
 	}
 }
 

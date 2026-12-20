@@ -15,6 +15,7 @@
 package cn35game
 
 import (
+	mathrand "math/rand"
 	"regexp"
 	"sort"
 	"strconv"
@@ -23,21 +24,78 @@ import (
 	"github.com/Dnchua/mercd-server/server/internal/cardcatalog"
 )
 
-// MonsterDropScaleM 掉落体型千分比区间【PROPOSED·数值占位】。
+// MonsterDropScaleM 掉落体型千分比总区间【REBALANCE / PROPOSED】。
 // 原作普通魔宠强化封顶 1.70（客户端 scaleTable[2]），掉落可越界
-// （玩家口径"突破上限只能靠掉落"）。稀有（is_rare/scale_limit）
+// （玩家口径"天然规格外只能靠掉落"）。稀有（is_rare/scale_limit）
 // 路径未取证，不参与本摇奖。
 var MonsterDropScaleM = struct {
 	Min int
 	Max int
 }{Min: 1000, Max: 1800}
 
+// MonsterDropScaleTier 魔宠掉落体型分段权重（千分比体型闭区间 + 万分比权重）。
+type MonsterDropScaleTier struct {
+	Name     string
+	MinM     int
+	MaxM     int
+	WeightBP int
+}
+
+// MonsterDropScaleTiers 魔宠掉落体型四档分布【REBALANCE / PROPOSED】，
+// 与客户端 ScaleCategory 常量边界（1.35 / 1.55 / 1.70 / 1.80）严格对齐：
+//   - 普通（1.000–1.350）：49%
+//   - 大型（1.351–1.550）：35%
+//   - 特大型（1.551–1.700）：15%
+//   - 顶格规格外（1.701–1.800）：1%（控制顶格体型爆率为 1%）
+//
+// 档内按千分比均匀抽取；四档权重合计 10000 bp。
+var MonsterDropScaleTiers = []MonsterDropScaleTier{
+	{Name: "normal", MinM: 1000, MaxM: 1350, WeightBP: 4900},
+	{Name: "large", MinM: 1351, MaxM: 1550, WeightBP: 3500},
+	{Name: "extra_large", MinM: 1551, MaxM: 1700, WeightBP: 1500},
+	{Name: "oversize", MinM: 1701, MaxM: 1800, WeightBP: 100},
+}
+
 // RollMonsterDropScale 摇一个掉落体型并返回读面形态的三位小数字符串
-// （"1.000"–"1.800"，均匀分布占位）。每次调用新建加密种子源（与
-// 掉落判定同口径，非预测要求低）。
+// （"1.000"–"1.800"，按 MonsterDropScaleTiers 分段加权分布，顶格规格外 1%）。
+// 每次调用新建加密种子源（与掉落判定同口径，非预测要求低）。
 func RollMonsterDropScale() string {
-	m := MonsterDropScaleM.Min + newDropRand().Intn(MonsterDropScaleM.Max-MonsterDropScaleM.Min+1)
-	return scaleMString(m)
+	return RollMonsterDropScaleWithRand(newDropRand())
+}
+
+// RollMonsterDropScaleWithRand 使用指定随机源按 MonsterDropScaleTiers 抽取掉落体型
+// （供固定 seed 蒙特卡洛回归测试与业务调用共用）。
+func RollMonsterDropScaleWithRand(rnd *mathrand.Rand) string {
+	if rnd == nil {
+		rnd = newDropRand()
+	}
+	total := 0
+	for _, tier := range MonsterDropScaleTiers {
+		if tier.WeightBP > 0 {
+			total += tier.WeightBP
+		}
+	}
+	if total <= 0 {
+		m := MonsterDropScaleM.Min + rnd.Intn(MonsterDropScaleM.Max-MonsterDropScaleM.Min+1)
+		return scaleMString(m)
+	}
+	roll := rnd.Intn(total)
+	acc := 0
+	for _, tier := range MonsterDropScaleTiers {
+		if tier.WeightBP <= 0 {
+			continue
+		}
+		acc += tier.WeightBP
+		if roll < acc {
+			span := tier.MaxM - tier.MinM + 1
+			if span <= 1 {
+				return scaleMString(tier.MinM)
+			}
+			return scaleMString(tier.MinM + rnd.Intn(span))
+		}
+	}
+	last := MonsterDropScaleTiers[len(MonsterDropScaleTiers)-1]
+	return scaleMString(last.MinM + rnd.Intn(last.MaxM-last.MinM+1))
 }
 
 func scaleMString(m int) string {

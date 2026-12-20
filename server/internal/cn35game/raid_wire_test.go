@@ -180,8 +180,8 @@ func TestRaidWireEndToEndAndScreenshotAnchors(t *testing.T) {
 	if int(execDoc["main_character"].(map[string]any)["hp"].(float64)) != 37000 {
 		t.Fatalf("raid main_character.hp = %v, want 37000 (Lv.90)", execDoc["main_character"].(map[string]any)["hp"])
 	}
-	if int(execDoc["quest"].(map[string]any)["initial_power"].(float64)) != 3500 {
-		t.Fatalf("raid Lv.1 initial_power + Lv.100 altar = %v, want 3500", execDoc["quest"].(map[string]any)["initial_power"])
+	if int(execDoc["quest"].(map[string]any)["initial_power"].(float64)) != cn35game.BattleMinInitialPower+2500 {
+		t.Fatalf("raid Lv.1 initial_power + Lv.100 altar = %v, want %d", execDoc["quest"].(map[string]any)["initial_power"], cn35game.BattleMinInitialPower+2500)
 	}
 	bossAppear := execDoc["boss_appear_table"].(map[string]any)["1"].([]any)[0].(map[string]any)
 	if bossAppear["calc_damage_key"] != "raid" {
@@ -245,21 +245,64 @@ func TestRaidWireEndToEndAndScreenshotAnchors(t *testing.T) {
 		t.Fatalf("Lv.1 bonus should show chara_clear: %+v", lvRows[0])
 	}
 
-	if _, err := st.DB().Exec(`UPDATE cn35_raid_profiles SET raid_pt=1000 WHERE user_id=?`, uidA); err != nil {
+	if _, err := st.DB().Exec(`UPDATE cn35_raid_profiles SET raid_pt=10000 WHERE user_id=?`, uidA); err != nil {
 		t.Fatal(err)
 	}
 	ptBonus := gameJSON(t, ts.URL, "/raid_monsters/pt_bonus", uidA, skA, s0A, s1A, "", "_method=GET")
-	ptRows := ptBonus["data"].(map[string]any)["raid_pt_bonus"].([]any)
-	if len(ptRows) != 4 {
-		t.Fatalf("pt_bonus row count = %d, want 4", len(ptRows))
+	ptBonusData := ptBonus["data"].(map[string]any)
+	ptRows := ptBonusData["raid_pt_bonus"].([]any)
+	if len(ptRows) != 13 {
+		t.Fatalf("pt_bonus row count = %d, want 13", len(ptRows))
+	}
+	if int(ptBonusData["raid_condition"].(map[string]any)["pt"].(float64)) != 10000 {
+		t.Fatalf("pt_bonus should refresh raid_condition.pt: %+v", ptBonusData["raid_condition"])
 	}
 	row0 := ptRows[0].(map[string]any)
 	if row0["icon_asset_name_0"] == nil || row0["exchange_url_1"] == nil || !strings.Contains(row0["exchange_url_1"].(string), "slot_id=slot_2") {
 		t.Fatalf("pt_bonus _0/_1 keys malformed: %+v", row0)
 	}
 	exDoc := gameJSON(t, ts.URL, "/raid_monsters/exchange", uidA, skA, s0A, s1A, "slot_id=slot_2&count=2", "_method=GET")
-	if exDoc["status"] != "success" || int(exDoc["data"].(map[string]any)["raid_condition"].(map[string]any)["pt"].(float64)) != 800 {
+	if exDoc["status"] != "success" || int(exDoc["data"].(map[string]any)["raid_condition"].(map[string]any)["pt"].(float64)) != 9800 {
 		t.Fatalf("exchange = %+v", exDoc)
+	}
+	// 验证新增商品兑换：徽章（含 ItemCountSelectModal 空+实双 count 参数）、金币、公会资材、钻石、属性花、招募信笺。
+	var medal0, gp0, asset0, coin0 int64
+	_ = st.DB().QueryRow(`SELECT amount FROM cn35_player_balances WHERE user_id=? AND currency='medal'`, uidA).Scan(&medal0)
+	_ = st.DB().QueryRow(`SELECT amount FROM cn35_player_balances WHERE user_id=? AND currency='gacha_point'`, uidA).Scan(&gp0)
+	_ = st.DB().QueryRow(`SELECT amount FROM cn35_player_balances WHERE user_id=? AND currency='guild_asset'`, uidA).Scan(&asset0)
+	_ = st.DB().QueryRow(`SELECT amount FROM cn35_player_balances WHERE user_id=? AND currency='coin'`, uidA).Scan(&coin0)
+
+	exMedal := gameJSON(t, ts.URL, "/raid_monsters/exchange", uidA, skA, s0A, s1A, "slot_id=slot_9&count=&count=2", "_method=GET")
+	if exMedal["status"] != "success" || int64(exMedal["data"].(map[string]any)["user"].(map[string]any)["medal"].(float64)) != medal0+100 {
+		t.Fatalf("exchange medal slot_9 x2 = %+v (before=%d)", exMedal, medal0)
+	}
+	exGold := gameJSON(t, ts.URL, "/raid_monsters/exchange", uidA, skA, s0A, s1A, "slot_id=slot_11&count=1", "_method=GET")
+	if exGold["status"] != "success" || int64(exGold["data"].(map[string]any)["user"].(map[string]any)["gacha_point"].(float64)) != gp0+100000 {
+		t.Fatalf("exchange gold slot_11 = %+v (before=%d)", exGold, gp0)
+	}
+	exAsset := gameJSON(t, ts.URL, "/raid_monsters/exchange", uidA, skA, s0A, s1A, "slot_id=slot_12&count=1", "_method=GET")
+	var assetAfter int64
+	_ = st.DB().QueryRow(`SELECT amount FROM cn35_player_balances WHERE user_id=? AND currency='guild_asset'`, uidA).Scan(&assetAfter)
+	if exAsset["status"] != "success" || assetAfter != asset0+5000 {
+		t.Fatalf("exchange guild_asset slot_12 = %+v (before=%d after=%d)", exAsset, asset0, assetAfter)
+	}
+	exCoin := gameJSON(t, ts.URL, "/raid_monsters/exchange", uidA, skA, s0A, s1A, "slot_id=slot_13&count=1", "_method=GET")
+	if exCoin["status"] != "success" || int64(exCoin["data"].(map[string]any)["user_coin"].(map[string]any)["amount"].(float64)) != coin0+1 {
+		t.Fatalf("exchange coin slot_13 = %+v (before=%d)", exCoin, coin0)
+	}
+	exFlower := gameJSON(t, ts.URL, "/raid_monsters/exchange", uidA, skA, s0A, s1A, "slot_id=slot_15&count=1", "_method=GET")
+	if exFlower["status"] != "success" {
+		t.Fatalf("exchange flower slot_15 = %+v", exFlower)
+	}
+	exTicket := gameJSON(t, ts.URL, "/raid_monsters/exchange", uidA, skA, s0A, s1A, "slot_id=slot_24&count=1", "_method=GET")
+	if exTicket["status"] != "success" {
+		t.Fatalf("exchange ticket slot_24 = %+v", exTicket)
+	}
+	var flowerQty, ticketQty int
+	_ = st.DB().QueryRow(`SELECT COALESCE(SUM(quantity),0) FROM cn35_player_items WHERE user_id=? AND item_key='powerup_item_11'`, uidA).Scan(&flowerQty)
+	_ = st.DB().QueryRow(`SELECT COALESCE(SUM(quantity),0) FROM cn35_player_items WHERE user_id=? AND item_key='gacha_ticket_11'`, uidA).Scan(&ticketQty)
+	if flowerQty < 5 || ticketQty < 1 {
+		t.Fatalf("exchange item inventory: powerup_item_11=%d gacha_ticket_11=%d", flowerQty, ticketQty)
 	}
 
 	// 6. 新遭遇 -> giveup 未确认弹窗 & confirmed=true 放走。
@@ -483,11 +526,11 @@ func TestRaidWireReviewRegression(t *testing.T) {
 		t.Fatalf("history log after defeat should have attacked=true: %+v", logs)
 	}
 
-	// 5. /raid_monsters/pt_bonus 双槽键完整（4 行 × 2 槽）。
+	// 5. /raid_monsters/pt_bonus 双槽键完整（13 行 × 2 槽，26 项商品无空槽）。
 	ptBonusDoc := gameJSON(t, ts.URL, "/raid_monsters/pt_bonus", uidA, skA, s0A, s1A, "", "_method=GET")
 	ptRows := ptBonusDoc["data"].(map[string]any)["raid_pt_bonus"].([]any)
-	if len(ptRows) != 4 {
-		t.Fatalf("pt_bonus rows = %d, want 4", len(ptRows))
+	if len(ptRows) != 13 {
+		t.Fatalf("pt_bonus rows = %d, want 13", len(ptRows))
 	}
 	slotPrefixes := []string{
 		"icon_asset_name", "name", "description", "pt_str",

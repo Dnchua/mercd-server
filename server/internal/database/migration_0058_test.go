@@ -26,21 +26,22 @@ func TestStoryQuestIDRemap0058(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	last := names[len(names)-1]
-	if !strings.HasPrefix(last, "0058_") {
-		t.Fatalf("最新迁移应为 0058，实际 %s", last)
-	}
-	// 模拟旧库：只应用 0058 之前的迁移。
+	// 模拟旧库：只应用 0058 之前的迁移（兼容后续新增的 0059+ 迁移）。
+	has0058 := false
 	pre := fstest.MapFS{}
 	for _, n := range names {
-		if n == last {
-			continue
+		if strings.HasPrefix(n, "0058_") {
+			has0058 = true
+			break
 		}
 		raw, rerr := fs.ReadFile(src, n)
 		if rerr != nil {
 			t.Fatal(rerr)
 		}
 		pre[n] = &fstest.MapFile{Data: raw}
+	}
+	if !has0058 {
+		t.Fatalf("未找到 0058_ 迁移文件: %v", names)
 	}
 	if err = migrate(ctx, db, pre); err != nil {
 		t.Fatal(err)

@@ -12,18 +12,20 @@ func TestDailyFreeDiamondShop(t *testing.T) {
 	defer st.Close()
 	uid, sk, s0, s1 := establishSession(t, ts.URL, "dev-daily-shop")
 
-	// 列表：每日免费钻石行（0 元购、未购）+ 店铺信息刷新倒计时。
+	// 列表：每日免费钻石行（id=1，100 钻）+ 每日免费徽章行（id=2，300 徽章）+ 刷新倒计时。
 	data := gameData(t, ts.URL, "/red_diamond_shop/", uid, sk, s0, s1, "")
 	rows := data["red_diamond_shop"].([]any)
-	if len(rows) != 1 {
-		t.Fatalf("商品行 = %v", rows)
+	if len(rows) != 2 {
+		t.Fatalf("商品行数量 = %d, want 2: %v", len(rows), rows)
 	}
 	row := rows[0].(map[string]any)
-	if row["cost"] != float64(0) || row["cost_type"] != float64(0) {
-		t.Fatalf("0 元购价格字段: %v", row)
+	if row["id"] != float64(1) || row["cost"] != float64(0) || row["cost_type"] != float64(0) || row["bought"] != false {
+		t.Fatalf("每日钻石行字段: %v", row)
 	}
-	if row["bought"] != false {
-		t.Fatalf("未购行 bought 应为 false: %v", row)
+	medalRow := rows[1].(map[string]any)
+	if medalRow["id"] != float64(2) || medalRow["type_name"] != "medal" || medalRow["count"] != float64(300) ||
+		medalRow["cost"] != float64(0) || medalRow["cost_type"] != float64(0) || medalRow["bought"] != false {
+		t.Fatalf("每日徽章行字段: %v", medalRow)
 	}
 	info := data["red_diamond_shop_info"].(map[string]any)
 	if info["refresh_time"].(float64) <= 0 {
@@ -37,7 +39,7 @@ func TestDailyFreeDiamondShop(t *testing.T) {
 		t.Fatalf("未知商品应 result=false: %v", bad)
 	}
 
-	// 领取：result:true、回推行集 bought=true、user_coin 入账 100。
+	// 领取 id=1（钻石）：result:true、回推行集 id=1 bought=true / id=2 仍 false、user_coin 入账 100。
 	buy := gameJSON(t, ts.URL, "/red_diamond_shop/buy", uid, sk, s0, s1,
 		"id=1", "_method=GET")
 	if buy["result"] != true {
@@ -47,12 +49,12 @@ func TestDailyFreeDiamondShop(t *testing.T) {
 	if bdata["user_coin"].(map[string]any)["amount"] != float64(100) {
 		t.Fatalf("入账金额: %v", bdata["user_coin"])
 	}
-	brow := bdata["red_diamond_shop"].([]any)[0].(map[string]any)
-	if brow["bought"] != true {
-		t.Fatalf("购买后行应为已购: %v", brow)
+	brows := bdata["red_diamond_shop"].([]any)
+	if brows[0].(map[string]any)["bought"] != true || brows[1].(map[string]any)["bought"] != false {
+		t.Fatalf("购买钻石后行状态: %v", brows)
 	}
 
-	// 同周期再领 → result:false（客户端弹 msg），余额不重复入账。
+	// 同周期再领 id=1 → result:false（客户端弹 msg），余额不重复入账。
 	again := gameJSON(t, ts.URL, "/red_diamond_shop/buy", uid, sk, s0, s1,
 		"id=1", "_method=GET")
 	if again["result"] != false || again["msg"] == nil {
@@ -63,10 +65,41 @@ func TestDailyFreeDiamondShop(t *testing.T) {
 		t.Fatalf("重复领取后余额 = %v", coin)
 	}
 
-	// 重读列表：bought 标记持久化（4 点周期内已购置灰）。
-	row2 := gameData(t, ts.URL, "/red_diamond_shop/", uid, sk, s0, s1, "")["red_diamond_shop"].([]any)[0].(map[string]any)
-	if row2["bought"] != true {
-		t.Fatalf("重读行应为已购: %v", row2)
+	// 领取 id=2（每日 300 徽章）：user.medal +300，user_coin 仍为 100（不得被徽章余额覆写）。
+	var medalBefore int64
+	_ = st.DB().QueryRow(`SELECT amount FROM cn35_player_balances WHERE user_id=? AND currency='medal'`, uid).Scan(&medalBefore)
+	buyMedal := gameJSON(t, ts.URL, "/red_diamond_shop/buy", uid, sk, s0, s1,
+		"id=2", "_method=GET")
+	if buyMedal["result"] != true {
+		t.Fatalf("徽章首购失败: %v", buyMedal)
+	}
+	mdata := buyMedal["data"].(map[string]any)
+	if mdata["user_coin"].(map[string]any)["amount"] != float64(100) {
+		t.Fatalf("领取徽章后 user_coin 不得被覆写: %v", mdata["user_coin"])
+	}
+	if gotMedal := int64(mdata["user"].(map[string]any)["medal"].(float64)); gotMedal != medalBefore+300 {
+		t.Fatalf("领取徽章后 user.medal = %d, want %d", gotMedal, medalBefore+300)
+	}
+	mrows := mdata["red_diamond_shop"].([]any)
+	if mrows[0].(map[string]any)["bought"] != true || mrows[1].(map[string]any)["bought"] != true {
+		t.Fatalf("两项均应为已购: %v", mrows)
+	}
+	// 同周期再领 id=2 → result:false，徽章余额不变。
+	againMedal := gameJSON(t, ts.URL, "/red_diamond_shop/buy", uid, sk, s0, s1,
+		"id=2", "_method=GET")
+	if againMedal["result"] != false || againMedal["msg"] == nil {
+		t.Fatalf("重复领徽章应 result=false+msg: %v", againMedal)
+	}
+	var medalAfter int64
+	_ = st.DB().QueryRow(`SELECT amount FROM cn35_player_balances WHERE user_id=? AND currency='medal'`, uid).Scan(&medalAfter)
+	if medalAfter != medalBefore+300 {
+		t.Fatalf("重复领徽章后余额 = %d, want %d", medalAfter, medalBefore+300)
+	}
+
+	// 重读列表：两项 bought 标记均持久化（4 点周期内已购置灰）。
+	reread := gameData(t, ts.URL, "/red_diamond_shop/", uid, sk, s0, s1, "")["red_diamond_shop"].([]any)
+	if reread[0].(map[string]any)["bought"] != true || reread[1].(map[string]any)["bought"] != true {
+		t.Fatalf("重读行应均为已购: %v", reread)
 	}
 
 	// 主人公日常入口：function_portal_list 五入口（对齐原版），面包店行

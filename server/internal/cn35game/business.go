@@ -215,6 +215,9 @@ func presetDataHandler(dep Deps) httpapi.Handler {
 			if dep.PvP != nil {
 				pvpInjectConsts(consts)
 			}
+			// GUILD350：开放公会战演习（训练机）开关（原服 1.mlk preset_data 同值 true，
+			// DataCache.cs:370 → GuildDeck.cs:91 控制 selfSimulateButton.isEnabled）。
+			consts["guild_battle_self_simulate"] = true
 			// GUILD350：会战难度行说明（BattleQuestSelectParts 读
 			// consts.battle_difficulty.<diff>.{interval,rate} 两个字符串
 			// 拼 "\n{interval}\nGP {rate}%"）。展示面；实际波次间隔与

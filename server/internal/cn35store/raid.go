@@ -563,7 +563,7 @@ func grantRaidRewardTx(tx *sql.Tx, userID, rewardKind, rewardKey string, monster
 		return nil
 	}
 	switch rewardKind {
-	case "gacha_point", "medal", "coin":
+	case "gacha_point", "medal", "coin", "guild_asset":
 		return creditBalanceTx(tx, userID, rewardKind, int64(amount))
 	case "item":
 		return creditItemTx(tx, userID, rewardKey, amount)
