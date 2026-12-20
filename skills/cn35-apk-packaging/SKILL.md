@@ -45,7 +45,7 @@ ipconfig | iconv -f GBK -t UTF-8 | grep -iE "IPv4|适配器"        # 取形如 
 ipconfig getifaddr en0   # 或 ip route get 1 | awk '{print $7; exit}'
 ```
 
-- 取**物理网卡**（以太网/WLAN）的 IPv4，例如 `192.168.50.92`；不要取 `172.x` 的 vEthernet/Hyper-V 虚拟网卡，也不要取 `127.0.0.1`。
+- 取**物理网卡**（以太网/WLAN）的 IPv4，例如 `192.168.x.y`；不要取 `172.x` 的 vEthernet/Hyper-V 虚拟网卡，也不要取 `127.0.0.1`。
 - 全套示例把 `<LAN_IP>` 替换为该地址，端口沿用 18091：`<LAN_IP>:18091`。
 - 服务端须绑定 `0.0.0.0:18091`（或该 LAN IP），仅绑 `127.0.0.1` 时局域网设备连不上（Windows 防火墙可能还需放行 18091）。
 - 后续统一口径：`MERCD_ADDR=<LAN_IP>:18091`、`MERCD_SERVER_HOST=<LAN_IP>:18091`、gsp.txt 第 6 字段 `<LAN_IP>:18091`。**三处不一致是"请求连不上/卡登录"的常见根因。**

@@ -38,7 +38,7 @@ python3 -m tools.cn350_poco.m10_pvp_acceptance check
 
 ## 4. 实机验收（2026-11-21，模拟器手动驱动 + Poco 读树）
 
-环境：MuMu 192.168.1.44:16416（Android 12，x86_64 + houdini），模式 A（服务端 + APK，gsp `192.168.1.69:18091`、第 8 字段 `false`），客户端 DLL 未改；Poco 通过 decoded 树内既有 `MainActivity$PocoLoader` 加载私有 `files/` 下测试桥（so `7cc5b328…`、dll `5053f468…`）。服务端为同日构建的 `mercd35`，state 为 `accept-m5m8-20261119` 的一致性备份副本 `state/accept-m10-20261121`（账号 test001，Lv100）。证据（截图/树/请求日志）留在仓库外 `output/poco/m10_inspect/` 与 state 目录，不入库。本轮为手动驱动，候选选择器仍未校准写入 `selectors.*.local.json`，`implementation_ready` 保持 `false`。
+环境：MuMu 模拟器（Android 12，x86_64 + houdini），模式 A（服务端 + APK，gsp `<LAN_IP>:18091`、第 8 字段 `false`），客户端 DLL 未改；Poco 通过 decoded 树内既有 `MainActivity$PocoLoader` 加载私有 `files/` 下测试桥（so `7cc5b328…`、dll `5053f468…`）。服务端为同日构建的 `mercd35`，state 为 `accept-m5m8-20261119` 的一致性备份副本 `state/accept-m10-20261121`（账号 test001，Lv100）。证据（截图/树/请求日志）留在仓库外 `output/poco/m10_inspect/` 与 state 目录，不入库。本轮为手动驱动，候选选择器仍未校准写入 `selectors.*.local.json`，`implementation_ready` 保持 `false`。
 
 | 用例 | 结果 | 证据要点 |
 |---|---|---|

@@ -159,17 +159,31 @@ class Converter:
 
 def main() -> int:
     repo = Path(__file__).resolve().parents[2]
-    extract = Path.home() / "Desktop/个人工作区/梅露可物语工程资源提取/output/analysis/story"
+    env_extract = os.environ.get("MERCD_MEMORIAL_STORY_DIR", "").strip()
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--scenes", type=Path, default=extract / "scenes")
-    ap.add_argument("--catalog", type=Path, default=extract / "story_catalog.json")
-    ap.add_argument("--gap-report", type=Path, default=extract / "gap_report.json")
+    ap.add_argument("--extract-dir", type=Path, default=Path(env_extract) if env_extract else None,
+                    help="base dir of extracted story analysis (or set MERCD_MEMORIAL_STORY_DIR)")
+    ap.add_argument("--scenes", type=Path, default=None)
+    ap.add_argument("--catalog", type=Path, default=None)
+    ap.add_argument("--gap-report", type=Path, default=None)
     ap.add_argument("--main-catalog", type=Path, default=repo / "server/tools/cn350_main_story_catalog.json")
     ap.add_argument("--assets-dir", type=Path, default=repo / "server/assets/cn350")
     ap.add_argument("--extra-unity-dir", type=Path, action="append",
                     help="overlay unity3d dirs (remote_assets / client/decoded/assets/unity); repeatable")
     ap.add_argument("--out", type=Path, default=repo / "server/assets/cn350/stories")
     a = ap.parse_args()
+    if a.extract_dir is not None:
+        a.scenes = a.scenes or (a.extract_dir / "scenes")
+        a.catalog = a.catalog or (a.extract_dir / "story_catalog.json")
+        a.gap_report = a.gap_report or (a.extract_dir / "gap_report.json")
+    missing_args = [flag for flag, val in (
+        ("--scenes", a.scenes), ("--catalog", a.catalog), ("--gap-report", a.gap_report),
+    ) if val is None]
+    if missing_args:
+        ap.error(
+            f"missing required input(s): {', '.join(missing_args)} "
+            "(pass --extract-dir / MERCD_MEMORIAL_STORY_DIR or specify explicitly)"
+        )
     overlays = a.extra_unity_dir or [repo / "client/decoded/assets/unity"]
 
     accepted: set[str] = set()

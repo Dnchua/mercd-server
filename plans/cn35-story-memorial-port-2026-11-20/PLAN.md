@@ -1,7 +1,7 @@
 # CN3.5 剧情移植计划：纪念版剧本结构化移植与素材补齐
 
 > 文档状态：**阶段 1–5 已完成**（解码、转换、素材构建、部署、服务端校验与 Go 测试全部通过，见 §八）；**阶段 6 实机抽检 2026-11-21 已执行**（见 §8.5）。范围决策 D1–D8 已全部确认。
-> 证据底稿：[主线剧情移植与特殊招募说明](../../docs/16-主线剧情移植与特殊招募说明.md)（下称「doc16」）；纪念版提取工程 `~/Desktop/个人工作区/梅露可物语工程资源提取/`（下称「提取工程」，仓库外）。
+> 证据底稿：[主线剧情移植与特殊招募说明](../../docs/16-主线剧情移植与特殊招募说明.md)（下称「doc16」）；纪念版提取工程 `<提取工程目录>/`（下称「提取工程」，仓库外）。
 > 来源标记沿用 doc16：「原作观测」= 纪念版/CN3.5 文件实测，「重建值」= 服务端补出的值，「推断」= 未经实机验证的判断。
 > 硬约束：不修改客户端 DLL；剧情正文、APK、`.unity3d`、纪念版提取素材都不入库；新资源只放运行时叠加目录 `remote_assets/`，不进 `client/decoded/`。
 
@@ -138,7 +138,7 @@ CN 客户端原生支持的演出直接下发（原作观测，`StoryViewer.Effe
 
 二选一，以产物与 CN 原包的格式、容器名一致为准：
 
-- **A：Unity 4 无头模式**（`~/Desktop/ss4bridge`，Windows VM 中的 Unity 4.3.4f1，参数 `-batchmode -nographics`）。在 `SS4Builder.Icons` 的基础上新增 `story` 任务类型，TextureImporter 输出 RGBA4444 / RGB565。
+- **A：Unity 4 无头模式**（`<unity4-bridge 目录>`，Windows VM 中的 Unity 4.3.4f1，参数 `-batchmode -nographics`）。在 `SS4Builder.Icons` 的基础上新增 `story` 任务类型，TextureImporter 输出 RGBA4444 / RGB565。
 - **B：UnityPy 模板克隆**（已做 PoC：`/tmp/storyaudit/poc/`，读回结构正确、像素差为 0）。需要自写 16 位像素打包；不打包的话 UnityPy 会降为 RGBA32，显存占用变成 4 倍。
 
 ### 阶段 4：BGM 打包（22 首） ✅
@@ -169,7 +169,7 @@ CN 客户端原生支持的演出直接下发（原作观测，`StoryViewer.Effe
 ## 七、复现
 
 ```bash
-cd ~/Desktop/个人工作区/梅露可物语工程资源提取
+cd <提取工程目录>
 python3 tools/parse_story_yaml.py          # → output/analysis/story/scenes/
 python3 tools/parse_story_master.py        # → output/analysis/story/story_catalog.json
 python3 tools/story_gap_report.py          # → output/analysis/story/gap_report.json（含逐篇 scope/class/gaps 与素材清单）
@@ -179,7 +179,7 @@ python3 tools/story_gap_report.py          # → output/analysis/story/gap_repor
 
 ### 8.1 素材构建（阶段 3/4）
 
-- 选用 Unity 4 无头模式（方案 A）。`~/Desktop/ss4bridge` 新增 `SS4Builder.Story` 入口；`build.ps1` 检测到 `story.json` 时自动调用它。
+- 选用 Unity 4 无头模式（方案 A）。`<unity4-bridge 目录>` 新增 `SS4Builder.Story` 入口；`build.ps1` 检测到 `story.json` 时自动调用它。
 - 任务由提取工程的 `tools/story_asset_job.py` 根据 gap_report 生成。
 - 校验：`tools/verify_story_bundles.py` 检查对象构成、container、格式/过滤/包裹、像素差与 AudioClip 设置，结果 **498/498 通过**。
 
@@ -232,5 +232,5 @@ python3 tools/story_gap_report.py          # → output/analysis/story/gap_repor
 ### 8.5 实机抽检（2026-11-21）
 
 - 缺陷：立绘左上方多出一块裁切的表情图。根因（客户端源码）：`Navi/Actress.SetFaceSprite` 仅在 `expression=="tujo"` 时隐藏表情层，转换器输出 `expression:""` 时 NGUI 空 spriteName 回退到图集首个 sprite。修复：转换器与 `extract_cn350_stories.py` 默认 `tujo`；`validateStoryDoc` 拒收非 scoutactress 的空 expression；重新生成 1860 话（stats 与 §8.2 一致）。
-- 修复后抽检（模拟器 192.168.50.92，模式 A）：主线第 1 话（navi 梅露可、主人公）无多余贴片；活动「歌乐坛之王与鸟笼的歌姬」第 11 话：新背景 219_3、新立绘 893/895 与新 BGM B-108 均 200 下载并显示，非说话人变暗正常，无异常日志（BGM 仅确认音频轨活跃，未人耳确认曲目）；同伴故事「[花冠弓手]琦珂」scoutactress 立绘正常。
+- 修复后抽检（模拟器，模式 A）：主线第 1 话（navi 梅露可、主人公）无多余贴片；活动「歌乐坛之王与鸟笼的歌姬」第 11 话：新背景 219_3、新立绘 893/895 与新 BGM B-108 均 200 下载并显示，非说话人变暗正常，无异常日志（BGM 仅确认音频轨活跃，未人耳确认曲目）；同伴故事「[花冠弓手]琦珂」scoutactress 立绘正常。
 - 主线第 1 话首场景含 `Earthquake`，播放正常；`shout`、`text_size` 等其余演出未逐项抽检；D8 可选项未做。
